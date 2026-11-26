@@ -319,3 +319,12 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
   .mani { grid-template-columns: 1fr 1fr; align-items: center; gap: 80px; }
 }
 @media (prefers-reduced-motion: reduce) { .firma text { animation: none; fill: var(--nero); stroke-width: 0; } .link-voce { animation: none; opacity: 1; transform: none; } }
+
+/* Le dimensioni scritte sulle immagini servono solo a riservare lo spazio: l'altezza la decide sempre lo stile */
+img { height: auto; }
+
+/* Carte dei servizi tutte della stessa altezza, con il collegamento allineato in fondo */
+.carte { align-items: stretch; }
+.carta { display: flex; flex-direction: column; gap: 12px; }
+.carta p.grigio { flex: 1; }
+.carta .link { margin-top: auto; padding-top: 8px; }
