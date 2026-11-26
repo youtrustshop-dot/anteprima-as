@@ -328,3 +328,9 @@ img { height: auto; }
 .carta { display: flex; flex-direction: column; gap: 12px; }
 .carta p.grigio { flex: 1; }
 .carta .link { margin-top: auto; padding-top: 8px; }
+
+/* Firma: nera fin dall'inizio, si scopre da sinistra a destra come una penna */
+.firma text { fill: var(--nero) !important; stroke: none !important; animation: none !important; }
+.firma { clip-path: inset(0 100% 0 0); animation: scopri 1s var(--morbido) .1s forwards; }
+@keyframes scopri { to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .firma { clip-path: none; animation: none; } }
