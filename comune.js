@@ -41,7 +41,7 @@
   segna('.voce', 'filo'); segna('.collage img', 'tenda');
   segna('.foto-sipario', 'sipario'); segna('.foto-zoom', 'zoom');
   segna('.tre-passi li', 'conta'); segna('.domanda', 'cascata'); segna('.griglia figure', 'alza');
-  segna('.modulo', 'cascata');
+  segna('.modulo', 'cascata'); segna('.fasi li', 'scala'); segna('.salti a', 'cascata');
 
   const gruppi = new Map();
   $$('.rivela, [data-entra]').forEach((el) => {
