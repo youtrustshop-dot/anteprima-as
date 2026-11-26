@@ -9,22 +9,22 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Host+Grotesk:wght@300;400;500&display=swap">
 <style>
   /* Direzione 1: Bodoni Moda dritto per i titoli, Host Grotesk per il testo. Bianco, nero morbido, nessun accento. */
-  :root { --nero: #121212; --grigio: #66615d; --filo: #e6e2de; --tinta: #f7f3f0; --serif: 'Bodoni Moda', serif; --sans: 'Host Grotesk', sans-serif; }
+  :root { --nero: #121212; --grigio: #66615d; --filo: #e6e2de; --tinta: #f7f3f0; --serif: 'Bodoni Moda', Georgia, serif; --sans: 'Host Grotesk', system-ui, sans-serif; }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   html { scroll-behavior: smooth; }
-  body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: #fff; }
   body { margin: 0; background: #fff; color: var(--nero); font: 300 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; padding-bottom: 76px; }
-  img { display: block; max-width: 100%; }
+  body::before { content: ''; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: #fff; }
+  img, video { display: block; max-width: 100%; }
   a, button, label { cursor: pointer; }
   :focus-visible { outline: 1.5px solid var(--nero); outline-offset: 3px; }
   h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.015em; line-height: 1.04; margin: 0; text-wrap: balance; }
   h1 { font-size: clamp(42px, 5.6vw, 86px); }
   h2 { font-size: clamp(32px, 3.6vw, 56px); }
-  h3 { font-size: 24px; }
   p { margin: 0; text-wrap: pretty; }
   .piccolo { font-size: 13px; letter-spacing: 0.03em; color: var(--grigio); }
   .grigio { color: var(--grigio); }
+  .avviso { margin: 0; background: var(--nero); color: #fff; font: 400 12px/1.4 var(--sans); padding: 8px 16px; text-align: center; }
   .bottone { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; background: var(--nero); color: #fff; text-decoration: none; font: 500 15px var(--sans); letter-spacing: 0.01em; border-radius: 2px; border: 1px solid var(--nero); }
   .bottone--chiaro { background: #fff; color: var(--nero); }
   .link { color: var(--nero); font-weight: 400; font-size: 15px; text-underline-offset: 6px; text-decoration-thickness: 1px; display: inline-flex; min-height: 44px; align-items: center; }
@@ -36,9 +36,8 @@
   nav { display: none; gap: 26px; font-size: 14px; }
   nav a { color: var(--nero); text-decoration: none; }
 
-  /* 1. apertura */
   .apertura figure { margin: 0; position: relative; }
-  .apertura img, .apertura .segnaposto { width: 100%; height: 52svh; object-fit: cover; object-position: 50% 30%; }
+  .apertura video { width: 100%; height: 48svh; object-fit: cover; object-position: 50% 32%; background: var(--tinta); }
   .etichetta-foto { position: absolute; left: 12px; bottom: 12px; background: #fff; font-size: 12px; padding: 5px 9px; border-radius: 2px; }
   .apertura .testo { padding: 26px 20px 40px; display: grid; gap: 16px; }
   .azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
@@ -48,51 +47,43 @@
   section { padding: 64px 20px; }
   .testa { display: grid; gap: 12px; margin-bottom: 28px; max-width: 34rem; }
 
-  /* 2. mappatura */
+  .confronti { display: grid; gap: 28px; }
+  .confronto { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--tinta); touch-action: pan-y; }
+  .confronto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .confronto .dopo { clip-path: inset(0 0 0 50%); }
+  .confronto .linea { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: #fff; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.25); }
+  .confronto .maniglia { position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 13px; box-shadow: 0 1px 6px rgba(0,0,0,0.18); }
+  .confronto input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; }
+  .didascalie { display: flex; justify-content: space-between; font-size: 13px; color: var(--grigio); padding-top: 10px; }
+
   .mappatura { border-top: 1px solid var(--filo); }
-  .mappatura img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 35%; }
+  .mappatura img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 40%; }
   .passi { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 14px; counter-reset: p; }
   .passi li { display: grid; grid-template-columns: 34px 1fr; gap: 2px 12px; counter-increment: p; }
   .passi li::before { content: counter(p); grid-row: span 2; width: 28px; height: 28px; border: 1px solid var(--nero); border-radius: 50%; display: grid; place-items: center; font: 400 13px var(--sans); }
   .passi b { font-weight: 500; }
 
-  /* 3. labbra prima e guarito */
-  .confronto { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--tinta); }
-  .confronto .lato { position: absolute; inset: 0; }
-  .confronto .dopo { clip-path: inset(0 0 0 50%); background: #efe9e4; }
-  .confronto .linea { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--nero); }
-  .confronto .maniglia { position: absolute; top: 50%; left: 50%; width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 50%; background: #fff; border: 1px solid var(--nero); display: grid; place-items: center; font-size: 13px; }
-  .confronto input { position: absolute; inset: 0; width: 100%; opacity: 0; }
-  .didascalie { display: flex; justify-content: space-between; font-size: 13px; color: var(--grigio); padding-top: 10px; }
-
-  /* 4. prova sul tuo viso */
   .prova { background: var(--tinta); display: grid; gap: 28px; }
   .telefono { width: min(78%, 300px); margin: 0 auto; border-radius: 34px; overflow: hidden; border: 8px solid var(--nero); background: #fff; }
-  .telefono img { width: 100%; }
 
-  /* 5. il mio lavoro: nastro verticale tipo reel */
   .nastro { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 0 20px 6px; scrollbar-width: none; }
   .nastro figure { margin: 0; flex: 0 0 62%; scroll-snap-align: start; }
-  .nastro img { width: 100%; aspect-ratio: 9 / 14; object-fit: cover; }
+  .nastro img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; }
   .nastro figcaption { font-size: 12px; color: var(--grigio); padding-top: 6px; }
 
-  /* 6. come funziona */
   .come { border-top: 1px solid var(--filo); }
-  .tappe { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--filo); }
+  .tappe { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--filo); }
   .tappe li { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--filo); }
   .tappe span { font-family: var(--serif); font-size: 20px; }
 
-  /* 7. recensioni */
   .recensioni { background: var(--tinta); }
-  .voce { padding: 22px 0; border-top: 1px solid var(--filo); display: grid; gap: 10px; }
+  .voce { margin: 0; padding: 22px 0; border-top: 1px solid var(--filo); display: grid; gap: 10px; }
   .voce blockquote { margin: 0; font-family: var(--serif); font-size: 23px; line-height: 1.3; }
 
-  /* 8. sposa */
   .sposa .coppia { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 22px; }
-  .sposa .coppia img { aspect-ratio: 3 / 4; object-fit: cover; width: 100%; }
+  .sposa .coppia img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
   .sposa .coppia img:last-child { margin-top: 36px; }
 
-  /* 9. chi sono e dove */
   .chi { border-top: 1px solid var(--filo); display: grid; gap: 22px; }
   .chi .segnaposto { aspect-ratio: 4 / 5; }
   .dove { background: var(--nero); color: #fff; display: grid; gap: 18px; }
@@ -100,43 +91,41 @@
   .dove .bottone { background: #fff; color: var(--nero); border-color: #fff; justify-self: start; }
   .dove .link { color: #fff; }
   footer { padding: 26px 20px 40px; font-size: 12px; color: var(--grigio); }
-
   .barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.96); border-top: 1px solid var(--filo); }
-  .avviso { margin: 0; background: #121212; color: #fff; font: 400 12px/1.4 var(--sans); padding: 8px 16px; text-align: center; }
-  .bozza { position: fixed; top: 64px; right: 8px; z-index: 25; background: var(--nero); color: #fff; font: 500 11px var(--sans); padding: 4px 8px; border-radius: 2px; }
 
   @media (min-width: 900px) {
     body { padding-bottom: 0; }
     header { padding: 20px 56px; }
     nav { display: flex; }
     .barra { display: none; }
-    .apertura { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 66px); }
+    .apertura { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 100px); }
     .apertura figure { order: 2; }
-    .apertura img, .apertura .segnaposto { height: 100%; }
+    .apertura video { height: 100%; }
     .apertura .testo { align-content: center; padding: 40px 72px 40px 56px; gap: 22px; }
     section { padding: 112px 56px; }
+    .confronti { grid-template-columns: 1fr 1fr; gap: 40px; }
     .mappatura, .prova, .chi { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
-    .labbra { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
     .nastro { margin: 0; padding: 0; }
     .nastro figure { flex-basis: 23%; }
     .come { display: grid; grid-template-columns: 1fr 1.2fr; gap: 72px; }
     .recensioni .lista { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
     .sposa { display: grid; grid-template-columns: 1.1fr 1fr; gap: 72px; align-items: center; }
   }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 <p class="avviso">Anteprima privata del prototipo per Alessandra Suppor. Non è il sito ufficiale: i bottoni non contattano nessuno.</p>
 <header>
   <a class="marchio" href="#">Alessandra Suppor</a>
-  <nav><a href="#mappatura">Sopracciglia</a><a href="#labbra">Labbra</a><a href="#sposa">Sposa</a><a href="#dove">Dove</a></nav>
+  <nav><a href="#prima-dopo">Sopracciglia</a><a href="#mappatura">Metodo</a><a href="#sposa">Sposa</a><a href="#dove">Dove</a></nav>
 </header>
 
 <main>
   <section class="apertura" style="padding:0">
     <figure>
-      <img src="img/g24.webp" alt="Trucco di Alessandra Suppor" />
-      <span class="etichetta-foto">Qui il caso di sopracciglia guarito, da Instagram</span>
+      <video src="img/apertura.mp4" poster="img/apertura.webp" autoplay muted loop playsinline preload="metadata" aria-label="Sopracciglia ombreggiate fatte da Alessandra Suppor"></video>
+      <span class="etichetta-foto">Sopracciglia ombreggiate, appena fatte</span>
     </figure>
     <div class="testo">
       <p class="piccolo">Trucco permanente · Palermo, Politeama</p>
@@ -147,8 +136,37 @@
     </div>
   </section>
 
+  <section id="prima-dopo">
+    <div class="testa">
+      <p class="piccolo">Sopracciglia</p>
+      <h2>Prima e subito dopo</h2>
+      <p class="grigio">Trascina la linea sul viso. Stessa cliente, stessa luce, appena finito il lavoro.</p>
+    </div>
+    <div class="confronti">
+      <div>
+        <div class="confronto">
+          <img src="img/brow1-prima.webp" alt="Sopracciglia prima del trattamento" width="900" height="1125">
+          <img class="dopo" src="img/brow1-dopo.webp" alt="Sopracciglia subito dopo il trattamento" width="900" height="1125">
+          <span class="linea"></span><span class="maniglia">‹ ›</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Sposta la linea tra prima e dopo">
+        </div>
+        <div class="didascalie"><span>Prima</span><span>Subito dopo</span></div>
+      </div>
+      <div>
+        <div class="confronto">
+          <img src="img/brow2-prima.webp" alt="Sopracciglia prima del trattamento" width="900" height="1125" loading="lazy">
+          <img class="dopo" src="img/brow2-dopo.webp" alt="Sopracciglia ombreggiate subito dopo il trattamento" width="900" height="1125" loading="lazy">
+          <span class="linea"></span><span class="maniglia">‹ ›</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Sposta la linea tra prima e dopo">
+        </div>
+        <div class="didascalie"><span>Prima</span><span>Subito dopo, ombreggiate</span></div>
+      </div>
+    </div>
+    <p class="piccolo" style="margin-top:16px">Qui andranno anche le foto a guarigione avvenuta e i casi di labbra.</p>
+  </section>
+
   <section class="mappatura" id="mappatura">
-    <img src="img/mappa.webp" alt="Le linee della mappatura disegnate su un viso" />
+    <img src="img/mappa.webp" alt="Le linee della mappatura disegnate sulle sopracciglia di una cliente" loading="lazy">
     <div>
       <div class="testa">
         <p class="piccolo">Il metodo</p>
@@ -163,24 +181,6 @@
     </div>
   </section>
 
-  <section class="labbra" id="labbra">
-    <div class="testa">
-      <p class="piccolo">Labbra</p>
-      <h2>Il colore, dopo la guarigione</h2>
-      <p class="grigio">Trascina e guarda la stessa bocca prima e a guarigione avvenuta.</p>
-      <a class="link" href="#">Chiedimi delle labbra</a>
-    </div>
-    <div>
-      <div class="confronto" id="confronto">
-        <div class="lato segnaposto">Prima<br />caso vero da Instagram</div>
-        <div class="lato dopo segnaposto">Guarito<br />stessa cliente, stessa luce</div>
-        <span class="linea"></span><span class="maniglia">‹ ›</span>
-        <input type="range" min="0" max="100" value="50" aria-label="Sposta il confronto tra prima e guarito" />
-      </div>
-      <div class="didascalie"><span>Prima</span><span>Guarito, dopo [settimane]</span></div>
-    </div>
-  </section>
-
   <section class="prova" id="prova">
     <div class="testa" style="margin:0">
       <p class="piccolo">Provalo adesso</p>
@@ -188,7 +188,7 @@
       <p class="grigio">Un selfie e ti mostro dove iniziano, dove sta l'arco e dove finiscono. La foto resta sul tuo telefono.</p>
       <div class="azioni"><a class="bottone" href="#">Scatta o carica un selfie</a></div>
     </div>
-    <div class="telefono"><img src="img/storia.webp" alt="Esempio di immagine salvata con le linee" /></div>
+    <div class="telefono"><img src="img/storia.webp" alt="Esempio di immagine salvata con le linee" loading="lazy"></div>
   </section>
 
   <section>
@@ -197,13 +197,12 @@
       <h2>Volti veri, nessun filtro</h2>
     </div>
     <div class="nastro">
-      <figure><img src="img/g26.webp" alt="" /><figcaption>Trucco sposa</figcaption></figure>
-      <figure><img src="img/r03.webp" alt="" /><figcaption>Sposa, 2021</figcaption></figure>
-      <figure><img src="img/g36.webp" alt="" /><figcaption>Mamma della sposa</figcaption></figure>
-      <figure><img src="img/g44.webp" alt="" /><figcaption>Trucco cerimonia</figcaption></figure>
-      <figure><img src="img/g20.webp" alt="" /><figcaption>Sposa</figcaption></figure>
+      <figure><img src="img/lav-emozionata.webp" alt="" loading="lazy"><figcaption>Sopracciglia, "Sono emozionata"</figcaption></figure>
+      <figure><img src="img/lav-glam.webp" alt="" loading="lazy"><figcaption>Make-up</figcaption></figure>
+      <figure><img src="img/lav-giorgia.webp" alt="" loading="lazy"><figcaption>La sposa Giorgia</figcaption></figure>
+      <figure><img src="img/lav-giuliana.webp" alt="" loading="lazy"><figcaption>La sposa Giuliana</figcaption></figure>
+      <figure><img src="img/sposa-3.webp" alt="" loading="lazy"><figcaption>Servizio sposa</figcaption></figure>
     </div>
-    <p class="piccolo" style="margin-top:14px">Qui andranno anche i reel recenti di sopracciglia e labbra.</p>
   </section>
 
   <section class="come">
@@ -223,15 +222,15 @@
   <section class="recensioni">
     <div class="testa"><p class="piccolo">Recensioni</p><h2>Lo dicono loro</h2></div>
     <div class="lista">
-      <figure class="voce" style="margin:0"><blockquote>Mi ha guidata passo passo nel periodo di preparazione del matrimonio.</blockquote><figcaption class="piccolo">Laura, Matrimonio.com, ottobre 2021</figcaption></figure>
-      <figure class="voce" style="margin:0"><blockquote>Mi sono sentita a mio agio e valorizzata.</blockquote><figcaption class="piccolo">Giulia, Matrimonio.com, ottobre 2025</figcaption></figure>
-      <figure class="voce" style="margin:0"><blockquote>Ha creato un trucco perfetto senza stravolgere i nostri connotati.</blockquote><figcaption class="piccolo">Ornella, Matrimonio.com, settembre 2023</figcaption></figure>
-      <figure class="voce" style="margin:0"><blockquote>Il giorno delle nozze è stata puntualissima e ha saputo trasmettermi calma.</blockquote><figcaption class="piccolo">Lara, Matrimonio.com, settembre 2021</figcaption></figure>
+      <figure class="voce"><blockquote>Mi ha guidata passo passo nel periodo di preparazione del matrimonio.</blockquote><figcaption class="piccolo">Laura, Matrimonio.com, ottobre 2021</figcaption></figure>
+      <figure class="voce"><blockquote>Mi sono sentita a mio agio e valorizzata.</blockquote><figcaption class="piccolo">Giulia, Matrimonio.com, ottobre 2025</figcaption></figure>
+      <figure class="voce"><blockquote>Ha creato un trucco perfetto senza stravolgere i nostri connotati.</blockquote><figcaption class="piccolo">Ornella, Matrimonio.com, settembre 2023</figcaption></figure>
+      <figure class="voce"><blockquote>Il giorno delle nozze è stata puntualissima e ha saputo trasmettermi calma.</blockquote><figcaption class="piccolo">Lara, Matrimonio.com, settembre 2021</figcaption></figure>
     </div>
   </section>
 
   <section class="sposa" id="sposa">
-    <div class="coppia"><img src="img/g29.webp" alt="" /><img src="img/r04.webp" alt="" /></div>
+    <div class="coppia"><img src="img/sposa-1.webp" alt="Ritratto di sposa truccata da Alessandra Suppor" loading="lazy"><img src="img/sposa-2.webp" alt="" loading="lazy"></div>
     <div class="testa" style="margin:0">
       <p class="piccolo">Ti sposi?</p>
       <h2>Il trucco sposa, con calma</h2>
@@ -260,8 +259,10 @@
 <footer>Alessandra Suppor, Palermo · Anteprima privata, testi e prezzi da confermare con lei</footer>
 <div class="barra"><a class="bottone" href="#">Scrivimi su WhatsApp</a><a class="bottone bottone--chiaro" href="#">Chiama</a></div>
 <script>
-  const c = document.getElementById('confronto'), r = c.querySelector('input');
-  r.addEventListener('input', () => { const v = r.value; c.querySelector('.dopo').style.clipPath = `inset(0 0 0 ${v}%)`; c.querySelector('.linea').style.left = v + '%'; c.querySelector('.maniglia').style.left = v + '%'; });
+  for (const c of document.querySelectorAll('.confronto')) {
+    const r = c.querySelector('input'), d = c.querySelector('.dopo'), l = c.querySelector('.linea'), m = c.querySelector('.maniglia');
+    r.addEventListener('input', () => { const v = r.value; d.style.clipPath = 'inset(0 0 0 ' + v + '%)'; l.style.left = v + '%'; m.style.left = v + '%'; });
+  }
 </script>
 </body>
 </html>
