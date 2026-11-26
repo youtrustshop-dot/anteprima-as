@@ -10,7 +10,7 @@
   let visto = false; try { visto = sessionStorage.getItem('ingresso') === '1'; sessionStorage.setItem('ingresso', '1'); } catch { /* niente */ }
   if (!ing) pronto();
   else if (ridotto || visto) { ing.remove(); pronto(); }
-  else setTimeout(() => { pronto(); ing.classList.add('via'); setTimeout(() => ing.remove(), 800); }, 380);
+  else setTimeout(() => { pronto(); ing.classList.add('via'); setTimeout(() => ing.remove(), 800); }, 1350);
 
   // menu del telefono
   const menu = $('#menu'), nav = $('#nav');
@@ -41,12 +41,12 @@
   segna('.voce', 'filo'); segna('.collage img', 'tenda');
   segna('.foto-sipario', 'sipario'); segna('.foto-zoom', 'zoom');
   segna('.tre-passi li', 'conta'); segna('.domanda', 'cascata'); segna('.griglia figure', 'alza');
-  segna('.modulo', 'cascata'); segna('.fasi li', 'scala'); segna('.salti a', 'cascata');
+  segna('.modulo', 'cascata'); segna('.fasi li', 'scala'); segna('.tre-tempi figure', 'alza'); segna('.video-mani', 'sipario'); segna('.salti a', 'cascata');
 
   const gruppi = new Map();
   $$('.rivela, [data-entra]').forEach((el) => {
     const mascherato = el.classList.contains('rivela') || ['sipario', 'tenda'].includes(el.dataset.entra);
-    const bersaglio = el.closest('.carte, .nastro, .confronti, .collage, .griglia') || (mascherato ? el.parentElement : el);
+    const bersaglio = el.closest('.carte, .nastro, .confronti, .collage, .griglia, .tre-tempi') || (mascherato ? el.parentElement : el);
     if (!gruppi.has(bersaglio)) gruppi.set(bersaglio, []);
     gruppi.get(bersaglio).push(el);
   });
