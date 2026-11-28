@@ -37,10 +37,10 @@
   // un tipo di entrata per ogni tipo di contenuto
   const segna = (sel, tipo) => $$(sel).forEach((el) => { el.dataset.entra = tipo; el.style.setProperty('--i', [...el.parentElement.children].filter((c) => c.matches(sel)).indexOf(el)); });
   segna('.passi li', 'scala'); segna('.dove-righe > *', 'lato'); segna('.prove > span', 'cascata');
-  segna('.carta', 'scivola'); segna('.nastro figure', 'alza');
+  segna('.carta', 'appare'); segna('.nastro figure', 'appare');
   segna('.voce', 'filo'); segna('.collage img', 'tenda');
   segna('.foto-sipario', 'sipario'); segna('.foto-zoom', 'zoom');
-  segna('.tre-passi li', 'conta'); segna('.domanda', 'cascata'); segna('.griglia figure', 'alza');
+  segna('.tre-passi li', 'cascata'); segna('.domanda', 'cascata'); segna('.griglia figure', 'alza');
   segna('.modulo', 'cascata'); segna('.fasi li', 'scala'); segna('.tre-tempi figure', 'alza'); segna('.video-mani', 'sipario'); segna('.salti a', 'cascata');
 
   const gruppi = new Map();

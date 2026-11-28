@@ -191,10 +191,14 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 .confronto input:focus-visible ~ .maniglia { outline: 2px solid var(--nero); outline-offset: 3px; }
 
 /* Cosa succede dopo che mi scrivi */
-.tre-passi { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--filo); counter-reset: t; }
-.tre-passi li { counter-increment: t; display: grid; grid-template-columns: 48px 1fr; gap: 4px 14px; padding: 20px 0; border-bottom: 1px solid var(--filo); }
-.tre-passi li::before { content: counter(t); grid-row: span 2; font-family: var(--serif); font-size: 34px; line-height: 1; }
-.tre-passi b { font-weight: 500; }
+/* niente numeri grandi: il titolo del passaggio in serif fa da guida */
+.tre-passi { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--filo); }
+.tre-passi li { display: grid; gap: 6px; padding: 18px 0; border-bottom: 1px solid var(--filo); }
+.tre-passi b { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.15; }
+
+/* dentro i caroselli orizzontali (carte, nastro) solo dissolvenza: niente spostamenti che fanno riagganciare lo scorrimento su iPhone */
+[data-entra="appare"] { opacity: 0; transition: opacity .7s var(--morbido); transition-delay: calc(var(--i, 0) * 90ms); }
+[data-entra="appare"].visto { opacity: 1; }
 
 /* Galleria a griglia e a tutto schermo */
 .griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
