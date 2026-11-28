@@ -111,7 +111,8 @@
     if (v('note')) righe.push('Note: ' + v('note'));
     righe.push('', 'Mi dici se la data è libera?');
     const testo = righe.join('\n');
-    const esito = $('#esito-preventivo'); $('pre', esito).textContent = testo; esito.hidden = false; esito.scrollIntoView({ behavior: ridotto ? 'auto' : 'smooth', block: 'center' }); $('h3', esito).focus();
+    const esito = $('#esito-preventivo'); $('pre', esito).textContent = testo;
+    if (document.body.dataset.wa) $('a.bottone', esito).href = 'https://wa.me/' + document.body.dataset.wa + '?text=' + encodeURIComponent(testo); esito.hidden = false; esito.scrollIntoView({ behavior: ridotto ? 'auto' : 'smooth', block: 'center' }); $('h3', esito).focus();
   });
 
   // scorrimento: frase, collage, barra in basso. Un solo ascoltatore.
