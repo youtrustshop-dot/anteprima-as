@@ -57,7 +57,7 @@
 
   /* Frase che si colora parola per parola */
   .frase { font-family: var(--serif); font-size: clamp(30px, 4.4vw, 60px); line-height: 1.14; letter-spacing: -0.015em; max-width: 22ch; }
-  .frase .w { color: var(--chiaro); transition: color .35s; }
+  .frase .w { color: #8f8984; transition: color .35s; } /* grigio spento con contrasto 3,4:1 (testo grande), dal controllo Lighthouse del 30/11 */
   .frase .w.on { color: var(--nero); }
 
   /* Metodo: la foto, poi le linee compaiono come disegnate da sinistra a destra */
