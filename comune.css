@@ -338,3 +338,21 @@ img { height: auto; }
 .firma { clip-path: inset(0 100% 0 0); animation: scopri 1s var(--morbido) .1s forwards; }
 @keyframes scopri { to { clip-path: inset(0 0 0 0); } }
 @media (prefers-reduced-motion: reduce) { .firma { clip-path: none; animation: none; } }
+
+/* Guide (30/11) */
+.elenco { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+.guide-elenco { padding: 44px 20px; }
+.guide-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+@media (min-width: 900px) { .guide-elenco { padding: 72px 56px; } }
+
+/* Prova sul selfie (30/11) */
+.prova-selfie { padding: 8px 20px 56px; max-width: 34rem; display: grid; gap: 16px; }
+.palco { position: relative; aspect-ratio: 3 / 4; background: var(--tinta); overflow: hidden; }
+.palco canvas, .palco video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.palco__vuoto { position: absolute; inset: 0; display: grid; place-content: center; gap: 12px; padding: 24px; }
+.palco__vuoto .bottone { position: relative; overflow: hidden; }
+.palco__vuoto input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.stato { position: absolute; left: 12px; right: 12px; bottom: 12px; margin: 0; background: rgba(18, 18, 18, .86); color: #fff; padding: 12px 14px; font-size: 15px; }
+.prova-azioni { display: grid; gap: 10px; }
+button.link { background: none; border: 0; padding: 0; min-height: 44px; font: inherit; color: var(--nero); cursor: pointer; justify-self: start; }
+@media (min-width: 900px) { .prova-selfie { padding: 16px 56px 96px; } }
