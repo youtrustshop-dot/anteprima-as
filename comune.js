@@ -107,7 +107,7 @@
     if (!v('luogo')) segnala('luogo', 'Scrivi dove ti prepari.');
     if (err.length) { err[0].focus(); return; }
     const data = d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
-    const righe = ['Ciao Alessandra, sono ' + v('nome') + '. Vorrei un preventivo per il trucco sposa.', '', 'Data: ' + data, 'Dove mi preparo: ' + v('luogo'), 'Persone da truccare: ' + v('persone'), 'Prova trucco: ' + v('prova')];
+    const righe = ['Ciao Alessandra, sono ' + v('nome') + '. Vorrei un preventivo per il make-up sposa.', '', 'Data: ' + data, 'Dove mi preparo: ' + v('luogo'), 'Persone da truccare: ' + v('persone'), 'Prova trucco: ' + v('prova')];
     if (v('note')) righe.push('Note: ' + v('note'));
     righe.push('', 'Mi dici se la data è libera?');
     const testo = righe.join('\n');
