@@ -115,6 +115,22 @@
     if (document.body.dataset.wa) $('a.bottone', esito).href = 'https://wa.me/' + document.body.dataset.wa + '?text=' + encodeURIComponent(testo); esito.hidden = false; esito.scrollIntoView({ behavior: ridotto ? 'auto' : 'smooth', block: 'center' }); $('h3', esito).focus();
   });
 
+  // sposa: dalla data delle nozze, quando fare la prima seduta delle sopracciglia (due o tre mesi prima)
+  const sData = $('#s-data'), sEsito = $('#s-esito');
+  if (sData && sEsito) ['input', 'change'].forEach((ev) => sData.addEventListener(ev, () => {
+    if (!sData.value) { sEsito.hidden = true; return; }
+    const nozze = new Date(sData.value + 'T00:00:00'), oggi = new Date(); oggi.setHours(0, 0, 0, 0);
+    const meno = (m) => { const d = new Date(nozze); d.setMonth(d.getMonth() - m); return d; };
+    const f = (d) => d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+    const dal = meno(3), al = meno(2);
+    if (nozze < oggi) sEsito.textContent = 'La data è già passata: controlla l\'anno.';
+    else if (al < oggi) sEsito.textContent = 'Per le sopracciglia permanenti il tempo è poco: scrivimi e vediamo insieme.';
+    else if (dal < oggi) sEsito.textContent = 'La prima seduta delle sopracciglia va fissata entro il ' + f(al) + '.';
+    else sEsito.textContent = 'La prima seduta delle sopracciglia va fissata tra il ' + f(dal) + ' e il ' + f(al) + '.';
+    sEsito.hidden = false;
+    const pData = $('#p-data'); if (pData && !pData.value && nozze >= oggi) pData.value = sData.value;
+  }));
+
   // scorrimento: frase, collage, barra in basso. Un solo ascoltatore.
   const collage = $('#collage'), barra = $('#barra');
   const avanz = (el, a, b) => { const r = el.getBoundingClientRect(), h = innerHeight; return Math.min(Math.max((h * a - r.top) / (h * (a - b)), 0), 1); };

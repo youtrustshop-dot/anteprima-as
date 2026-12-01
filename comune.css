@@ -356,3 +356,9 @@ img { height: auto; }
 .prova-azioni { display: grid; gap: 10px; }
 button.link { background: none; border: 0; padding: 0; min-height: 44px; font: inherit; color: var(--nero); cursor: pointer; justify-self: start; }
 @media (min-width: 900px) { .prova-selfie { padding: 16px 56px 96px; } }
+/* I miei impegni (sopracciglia) e calcolo della data (sposa) */
+.impegni { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.impegni li { padding-left: 22px; position: relative; color: var(--grigio, #5c5650); }
+.impegni li::before { content: ''; position: absolute; left: 0; top: .62em; width: 10px; height: 1px; background: var(--nero); }
+.calcolo { margin: 0 0 20px; max-width: 34ch; }
+.calcolo p { margin: 4px 0 0; }
