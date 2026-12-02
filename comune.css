@@ -377,3 +377,236 @@ button.link { background: none; border: 0; padding: 0; min-height: 44px; font: i
   .coppie { grid-template-columns: 1fr 1fr; gap: 40px; }
   .chi:has(.lei--grande) { grid-template-columns: 5fr 4fr; }
 }
+
+/* ===== Revisione del 3/12/2026 (docs/PIANO_REVISIONE.md): leggibilità, foto mai tagliate, angoli arrotondati,
+   bottoni a pillola con l'icona WhatsApp, cerchio verde fisso, tre sole entrate, transizioni tra pagine e zoom. ===== */
+:root { --testo: #2b2826; --servizio: #5f5a55; --raggio: 8px; --wa: #25d366; }
+
+/* Testo: peso 400, 18 px sul telefono, quasi nero. Il grigio resta per le righe di servizio. */
+body { font: 400 18px/1.55 var(--sans); color: var(--nero); padding-bottom: 0; }
+.grigio, .domanda .risposta, .impegni li, .fasi span, .tre-tempi figcaption span { color: var(--testo); }
+.piccolo { font-size: 15px; letter-spacing: 0.01em; color: var(--servizio); }
+.dove .grigio { color: #d8d3ce; }
+h1, h2, h3 { hyphens: manual; overflow-wrap: break-word; }
+h1 i, h2 i, h3 i, .righe span i, [data-entra] .p i { font-style: normal; } /* mai corsivo, nemmeno quello finto del browser */
+h1 { font-size: clamp(34px, 8.8vw, 84px); }
+.intro h1 { font-size: clamp(36px, 9.4vw, 72px); }
+h2 { font-size: clamp(30px, 7.6vw, 54px); }
+.link { font-size: 16px; }
+.piede { font-size: 15px; color: var(--servizio); }
+.piede .legale { font-size: 14px; }
+
+/* iPhone: niente link automatici su indirizzi e telefoni (davano i puntini e «Caltanissetta 9, mi» attaccato) */
+a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font: inherit !important; }
+
+/* Bottoni: pillola, icona WhatsApp bianca su nero */
+.bottone { border-radius: 999px; gap: 10px; font: 500 16px var(--sans); padding: 0 26px; min-height: 54px; }
+.bottone svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
+.bottone--chiaro { border-color: var(--nero); }
+.cta-sposa { border-radius: 999px; }
+.salti a { border-radius: 999px; }
+.dove .bottone { justify-self: start; }
+
+/* Testata: il bottone Menu ha larghezza fissa e non sposta niente; sul telefono resta solo il menu */
+.menu-btn { width: 76px; text-align: right; padding: 0; }
+@media (max-width: 899px) { .testata-destra .cta-sposa { display: none; } }
+#nav.aperta { top: 100%; position: absolute; }
+header { position: sticky; }
+.testata-destra .bottone { min-height: 44px; padding: 0 18px; font-size: 14px; }
+.testata-destra .bottone svg { width: 17px; height: 17px; }
+@media (max-width: 899px) { .testata-destra .bottone { display: none; } }
+
+/* Foto: angoli arrotondati, proporzioni vere. Un taglio toglie al massimo lo scarto tra 2:3 e 4:5. */
+.foto, .confronto, .coppia-foto img, .griglia img, .intro-foto, .intro-foto img, .chi .lei, .chi .lei img, .collage img, .servizio-foto, .striscia img, .montaggio img, .apertura figure { border-radius: var(--raggio); }
+.intro-foto { overflow: hidden; }
+.intro-foto img { height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.intro-foto--alta img { aspect-ratio: auto; }
+.intro-foto--larga img { aspect-ratio: 4 / 3; }
+.chi .lei img { aspect-ratio: auto; height: auto; object-fit: initial; }
+.chi .lei--grande img { aspect-ratio: auto; }
+
+/* Mosaico: colonne con le proporzioni vere delle foto, nessun ritaglio */
+.griglia { display: block; columns: 2; column-gap: 8px; }
+.griglia figure, .griglia figure:nth-child(3n) { break-inside: avoid; margin: 0 0 8px; grid-column: auto; }
+.griglia img, .griglia figure:nth-child(3n) img { aspect-ratio: auto; height: auto; object-fit: initial; width: 100%; }
+.griglia figcaption { font-size: 15px; color: var(--servizio); padding: 6px 2px 4px; }
+@media (min-width: 900px) { .griglia { columns: 3; column-gap: 14px; } .griglia figure { margin-bottom: 14px; } }
+
+/* Foto che si aprono a tutto schermo: tutte quelle con data-piena */
+button.zoomabile { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--raggio); }
+button.zoomabile img { width: 100%; }
+
+/* Prima e dopo: etichette bianche sulla foto, una sola riga sotto */
+.confronto .etichetta, .coppia-foto .etichetta { position: absolute; top: 12px; z-index: 2; background: rgba(255,255,255,.92); color: var(--nero); font: 500 15px var(--sans); padding: 5px 12px; border-radius: 999px; pointer-events: none; }
+.confronto .etichetta--prima, .coppia-foto .etichetta--prima { left: 12px; }
+.confronto .etichetta--dopo, .coppia-foto .etichetta--dopo { right: 12px; }
+.coppia-foto { position: relative; }
+.coppia-foto > div { position: relative; }
+.coppia-foto > div .etichetta { left: 10px; right: auto; }
+.pd-nota { font-size: 15px; color: var(--servizio); margin-top: 18px; max-width: 46ch; }
+.confronti, .coppie { display: grid; gap: 24px; }
+@media (min-width: 900px) { .confronti, .coppie { grid-template-columns: 1fr 1fr; gap: 36px; max-width: 1040px; } }
+
+/* Servizi in home: due carte con la foto */
+.servizi { display: grid; gap: 28px; }
+.servizio { display: grid; gap: 12px; align-content: start; }
+.servizio-foto { overflow: hidden; display: block; }
+.servizio-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.servizio h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; margin: 4px 0 0; }
+@media (min-width: 900px) { .servizi { grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1040px; } }
+
+/* Striscia orizzontale per le foto nate orizzontali (studio) */
+.striscia { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 0 20px 6px; scroll-padding-inline: 20px; scrollbar-width: none; }
+.striscia figure { flex: 0 0 86%; margin: 0; scroll-snap-align: start; }
+.striscia img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+@media (min-width: 900px) { .striscia { margin: 0; padding: 0; overflow: visible; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 1040px; } }
+
+/* Home: foto d'apertura più bassa, bottone e prova nella prima schermata del telefono */
+/* Telefono: foto a tutta altezza e intera, titolo e bottone sopra la foto su una sfumatura scura */
+.apertura .testo-sopra, .apertura .testo-sotto { display: grid; gap: 14px; }
+@media (max-width: 899px) {
+  .apertura { display: grid; grid-template-areas: "foto" "sotto"; }
+  .apertura figure { grid-area: foto; height: calc(100svh - 110px); min-height: 440px; max-height: 760px; position: relative; }
+  .apertura figure::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(to bottom, rgba(10,10,10,0), rgba(10,10,10,.78)); pointer-events: none; }
+  .apertura .testo { display: contents; }
+  .apertura .testo-sopra { grid-area: foto; align-self: end; position: relative; z-index: 2; padding: 0 20px 24px; color: #fff; }
+  .apertura .testo-sopra h1 { color: #fff; text-shadow: 0 1px 18px rgba(0,0,0,.25); }
+  .apertura .testo-sopra .bottone { background: #fff; color: var(--nero); border-color: #fff; }
+  .apertura .testo-sopra .prove, .apertura .testo-sopra .prove a, .apertura .testo-sopra .stelle { color: #fff; }
+  .apertura .testo-sotto { grid-area: sotto; padding: 22px 20px 34px; }
+}
+.apertura figure img { object-position: 50% 28%; }
+.apertura .testo { gap: 14px; padding: 22px 20px 36px; }
+@media (min-width: 900px) { .apertura .testo { padding: 40px 64px 40px 56px; gap: 20px; } .apertura h1 { font-size: clamp(48px, 5.2vw, 76px); } .chi .lei--grande { max-width: 520px; } .chi .lei img { max-height: 86vh; width: auto; max-width: 100%; } }
+.apertura .sotto { font-size: 18px; max-width: 36ch; color: var(--testo); }
+.prove { font-size: 16px; color: var(--testo); border-top: 0; padding-top: 0; flex-wrap: wrap; gap: 6px 10px; }
+.prove a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+.stelle { letter-spacing: 2px; color: var(--nero); }
+@media (min-width: 900px) { .apertura figure { height: calc(100vh - 100px); max-height: 860px; border-radius: 0; } }
+
+/* Recensioni leggibili */
+.voce blockquote { font-size: 21px; line-height: 1.35; }
+.voce figcaption, .voce .piccolo { font-size: 15px; color: var(--servizio); }
+.voce--grande blockquote { font-size: clamp(24px, 3vw, 32px); }
+.citazione { margin: 18px 0 0; padding: 18px 0 0; border-top: 1px solid var(--filo); }
+.citazione blockquote { margin: 0; font-family: var(--serif); font-size: 21px; line-height: 1.35; color: var(--nero); }
+.citazione figcaption { font-size: 15px; color: var(--servizio); margin-top: 8px; }
+
+/* Chi sono: la sua frase grande */
+.frase-lei { font-size: clamp(24px, 3vw, 32px); }
+
+/* Pagine interne: testo e foto affiancati sul PC */
+.pagina-apertura { display: grid; }
+.pagina-apertura .intro-foto { margin: 28px 20px 0; }
+@media (min-width: 900px) {
+  .pagina-apertura { grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; padding: 56px 56px 0; }
+  .pagina-apertura .intro { padding: 0; }
+  .pagina-apertura .intro-foto { margin: 0; max-height: 82vh; }
+  .pagina-apertura .intro-foto img { max-height: 82vh; width: 100%; }
+  .pagina-apertura .intro-foto--alta img { width: auto; margin-left: auto; }
+}
+
+/* Cerchio WhatsApp fisso: compare quando il bottone della prima schermata esce dallo schermo */
+.wa-fisso { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 30; width: 60px; height: 60px; border-radius: 50%; background: var(--wa); color: #fff; display: grid; place-items: center; box-shadow: 0 6px 22px rgba(0,0,0,.18); opacity: 0; transform: translateY(14px) scale(.9); pointer-events: none; transition: opacity .35s var(--morbido), transform .45s var(--morbido); }
+.wa-fisso svg { width: 32px; height: 32px; fill: #fff; }
+.wa-fisso.su { opacity: 1; transform: none; pointer-events: auto; }
+.barra { display: none !important; }
+
+/* Contatti: prima lei, poi lo studio */
+.contatto { display: grid; gap: 26px; padding: 40px 20px 8px; }
+.contatto .lei { margin: 0; overflow: hidden; border-radius: var(--raggio); max-width: 420px; }
+.contatto .lei img { width: 100%; height: auto; }
+.contatto-testo { display: grid; gap: 14px; align-content: start; }
+.contatto-testo .azioni-colonna { display: grid; gap: 10px; max-width: 380px; margin-top: 6px; }
+@media (min-width: 900px) { .contatto { grid-template-columns: minmax(280px, 40%) 1fr; gap: 64px; padding: 96px 56px 24px; align-items: center; } }
+
+/* Preventivo sposa: due campi facoltativi che scrivono il messaggio WhatsApp */
+.preventivo-wa { display: grid; gap: 16px; max-width: 34rem; }
+.preventivo-wa .campo input { font: 400 17px var(--sans); border-radius: var(--raggio); }
+.preventivo-wa .esito-data { font-size: 16px; color: var(--testo); min-height: 1.5em; }
+
+/* Domande e guide più leggibili */
+.domanda summary { font-size: 21px; }
+.domanda .risposta { font-size: 17px; }
+.da-confermare { font-size: 13px; border-radius: 4px; }
+
+/* Entrate: tre tipi soli. Titoli che salgono da una maschera, testi che salgono di poco, foto che si scoprono dal basso. */
+[data-entra="testo"] { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--morbido), transform .6s var(--morbido); transition-delay: calc(var(--i, 0) * 70ms); }
+[data-entra="testo"].visto { opacity: 1; transform: none; }
+[data-entra="foto"] { clip-path: inset(12% 0 0 0 round var(--raggio)); transition: clip-path .9s var(--morbido); transition-delay: calc(var(--i, 0) * 70ms); overflow: hidden; }
+[data-entra="foto"] img { transform: scale(1.05); transition: transform .9s var(--morbido); transition-delay: calc(var(--i, 0) * 70ms); }
+[data-entra="foto"].visto { clip-path: inset(0 0 0 0 round var(--raggio)); }
+[data-entra="foto"].visto img { transform: none; }
+.rivela { clip-path: none; transition: none; }
+
+/* Cambio pagina: la pagina vecchia sfuma, la nuova sale di poco; testata e cerchio WhatsApp restano fermi */
+@view-transition { navigation: auto; }
+header { view-transition-name: testata; }
+.wa-fisso { view-transition-name: wa-fisso; }
+::view-transition-old(root) { animation: .2s var(--morbido) both pagina-via; }
+::view-transition-new(root) { animation: .38s var(--morbido) .05s both pagina-arriva; }
+::view-transition-group(foto-servizio) { animation-duration: .45s; animation-timing-function: var(--morbido); }
+@keyframes pagina-via { to { opacity: 0; } }
+@keyframes pagina-arriva { from { opacity: 0; transform: translateY(14px); } }
+
+/* Zoom: la foto cresce dalla miniatura fino a tutto schermo, la didascalia entra subito dopo */
+.lb { background: rgba(12,12,12,.94); }
+.lb img { border-radius: var(--raggio); }
+.lb-dida { font-size: 16px; line-height: 1.4; text-align: center; flex: 1; }
+.lb.entra .lb-dida, .lb.entra .lb-alto { animation: lb-testo .35s var(--morbido) .15s both; }
+.lb.entra { animation: lb-fondo .3s var(--morbido) both; }
+.lb.entra.senza-vt img { animation: lb-foto .4s var(--morbido) both; }
+::view-transition-group(foto-zoom) { animation-duration: .42s; animation-timing-function: var(--morbido); }
+@keyframes lb-fondo { from { background: rgba(12,12,12,0); } }
+@keyframes lb-testo { from { opacity: 0; transform: translateY(8px); } }
+@keyframes lb-foto { from { opacity: 0; transform: scale(.92); } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-entra="foto"], [data-entra="foto"] img { clip-path: none !important; transform: none !important; }
+  ::view-transition-old(root), ::view-transition-new(root), ::view-transition-group(*) { animation-duration: .15s !important; animation-name: none; }
+  .wa-fisso { transition: opacity .15s; transform: none; }
+  .lb.entra, .lb.entra * { animation: none !important; }
+}
+@media (min-width: 900px) {
+  body { font-size: 18px; }
+  .testata-destra { gap: 12px; }
+}
+
+/* Le tre misure senza numeri: il nome della misura in serif fa da guida */
+.misure { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--filo); }
+.misure li { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--filo); }
+.misure b { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.1; }
+.impegni li { padding: 14px 0; border-bottom: 1px solid var(--filo); }
+.impegni li::before { content: none; }
+.impegni { border-top: 1px solid var(--filo); gap: 0; }
+
+/* Fascia scura con la foto dello studio */
+.dove-griglia { display: grid; gap: 26px; }
+.dove-foto { max-width: 340px; overflow: hidden; border-radius: var(--raggio); }
+.dove-foto img { width: 100%; height: auto; }
+@media (min-width: 900px) { .dove-griglia { grid-template-columns: minmax(260px, 380px) 1fr; gap: 72px; align-items: center; } }
+
+/* Contatti: studio grande e striscia porta e tè */
+.studio-griglia { display: grid; gap: 14px; }
+.studio-grande { overflow: hidden; border-radius: var(--raggio); max-width: 520px; }
+.studio-grande img { width: 100%; height: auto; }
+@media (min-width: 900px) { .studio-griglia { grid-template-columns: 1fr 1.3fr; gap: 24px; align-items: start; max-width: 1100px; } .studio-griglia .striscia { grid-template-columns: 1fr; } }
+
+/* Labbra: il prima e dopo fa da apertura */
+.intro-foto--coppia { overflow: visible; border-radius: 0; }
+.intro-foto--coppia .coppia-foto img { aspect-ratio: 4 / 5; }
+
+/* Pagina dei link: voci a pillola */
+.link-voce { border-radius: 999px; }
+.link-foto { border-radius: 50%; }
+
+/* Bottoni bianchi nella fascia scura: icona nera */
+.dove .bottone svg { fill: var(--nero); }
+
+/* Niente testo sotto i 15 px: menu del piede, salti delle domande, maniglia del prima e dopo */
+.piede nav, .piede nav a, .salti a, nav a { font-size: 15px; }
+.confronto .maniglia { font-size: 15px; }
+.apertura .testo-sopra .bottone svg { fill: var(--nero); }
+
+/* Bottoni dello zoom a pillola come gli altri */
+.lb button { border-radius: 999px; }
