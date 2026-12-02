@@ -544,28 +544,16 @@ button.zoomabile img { width: 100%; }
 header { view-transition-name: testata; }
 .wa-fisso { view-transition-name: wa-fisso; }
 ::view-transition-old(root) { animation: .2s var(--morbido) both pagina-via; }
-::view-transition-new(root) { animation: .38s var(--morbido) .05s both pagina-arriva; }
+::view-transition-new(root) { animation: .32s var(--morbido) both pagina-arriva; }
 ::view-transition-group(foto-servizio) { animation-duration: .45s; animation-timing-function: var(--morbido); }
 @keyframes pagina-via { to { opacity: 0; } }
-@keyframes pagina-arriva { from { opacity: 0; transform: translateY(14px); } }
+@keyframes pagina-arriva { from { opacity: 0; } }
 
-/* Zoom: la foto cresce dalla miniatura fino a tutto schermo, la didascalia entra subito dopo */
-.lb { background: rgba(12,12,12,.94); }
-.lb img { border-radius: var(--raggio); }
-.lb-dida { font-size: 16px; line-height: 1.4; text-align: center; flex: 1; }
-.lb.entra .lb-dida, .lb.entra .lb-alto { animation: lb-testo .35s var(--morbido) .15s both; }
-.lb.entra { animation: lb-fondo .3s var(--morbido) both; }
-.lb.entra.senza-vt img { animation: lb-foto .4s var(--morbido) both; }
-::view-transition-group(foto-zoom) { animation-duration: .42s; animation-timing-function: var(--morbido); }
-@keyframes lb-fondo { from { background: rgba(12,12,12,0); } }
-@keyframes lb-testo { from { opacity: 0; transform: translateY(8px); } }
-@keyframes lb-foto { from { opacity: 0; transform: scale(.92); } }
 
 @media (prefers-reduced-motion: reduce) {
   [data-entra="foto"], [data-entra="foto"] img { clip-path: none !important; transform: none !important; }
   ::view-transition-old(root), ::view-transition-new(root), ::view-transition-group(*) { animation-duration: .15s !important; animation-name: none; }
   .wa-fisso { transition: opacity .15s; transform: none; }
-  .lb.entra, .lb.entra * { animation: none !important; }
 }
 @media (min-width: 900px) {
   body { font-size: 18px; }
@@ -608,5 +596,51 @@ header { view-transition-name: testata; }
 .confronto .maniglia { font-size: 15px; }
 .apertura .testo-sopra .bottone svg { fill: var(--nero); }
 
-/* Bottoni dello zoom a pillola come gli altri */
-.lb button { border-radius: 999px; }
+
+/* ===== Rifiniture del 4/12 ===== */
+
+/* La pagina compare una volta sola: resta nascosta finché le entrate non sono pronte (classe messa nell'head, tolta da comune.js) */
+.prepara main, .prepara .piede { visibility: hidden; }
+
+/* Zoom a tutto schermo: frecce tonde a metà altezza, chiudi tondo, foto stabile mentre si ingrandisce */
+.lb { position: fixed; inset: 0; z-index: 60; background: rgba(12,12,12,.94); display: grid; grid-template-rows: auto 1fr auto; color: #fff; padding-top: env(safe-area-inset-top, 0px); overscroll-behavior: contain; touch-action: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.lb-alto { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; font-size: 15px; }
+.lb-centro { display: grid; place-items: center; overflow: hidden; padding: 0 12px; min-height: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+.lb-centro img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--raggio); will-change: transform; -webkit-user-drag: none; user-select: none; transform-origin: center center; }
+.lb-basso { padding: 12px 20px calc(16px + env(safe-area-inset-bottom)); text-align: center; }
+.lb-dida { font-size: 16px; line-height: 1.4; display: block; max-width: 40ch; margin: 0 auto; }
+.lb button { border: 0; color: #fff; background: rgba(255,255,255,.14); border-radius: 50%; display: grid; place-items: center; cursor: pointer; padding: 0; -webkit-tap-highlight-color: transparent; transition: background .2s, transform .2s var(--morbido); }
+.lb button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lb-chiudi { width: 46px; height: 46px; min-width: 46px; }
+.lb-freccia { position: absolute; top: 50%; width: 50px; height: 50px; min-width: 50px; margin-top: -25px; z-index: 2; background: rgba(18,18,18,.42) !important; box-shadow: 0 2px 14px rgba(0,0,0,.25); }
+.lb-prec { left: 10px; } .lb-succ { right: 10px; }
+.lb button:active { transform: scale(.94); }
+@media (hover: hover) { .lb button:hover { background: rgba(255,255,255,.26) !important; } }
+@media (min-width: 900px) { .lb-prec { left: 28px; } .lb-succ { right: 28px; } .lb-freccia { width: 56px; height: 56px; margin-top: -28px; } .lb-centro { padding: 0 110px; } }
+.lb.entra .lb-alto, .lb.entra .lb-basso, .lb.entra .lb-freccia { animation: lb-testo .35s var(--morbido) .12s both; }
+@keyframes lb-testo { from { opacity: 0; } }
+
+/* Menu del telefono: tendina che scende morbida, voci che salgono una dopo l'altra; si chiude allo stesso modo */
+@media (max-width: 899px) {
+  #nav, #nav.aperta { display: flex; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: #fff; padding: 6px 20px 26px; border-bottom: 1px solid var(--filo); box-shadow: 0 24px 40px -24px rgba(0,0,0,.18); z-index: 25;
+    visibility: hidden; opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(-6px);
+    transition: clip-path .42s var(--morbido), opacity .3s var(--morbido), transform .42s var(--morbido), visibility 0s linear .42s; }
+  #nav.aperta { visibility: visible; opacity: 1; clip-path: inset(0 0 0 0); transform: none; transition: clip-path .5s var(--morbido), opacity .25s var(--morbido), transform .5s var(--morbido), visibility 0s; }
+  #nav a, #nav.aperta a { font-family: var(--serif); font-size: 26px; padding: 12px 0; border-bottom: 1px solid var(--filo); opacity: 0; transform: translateY(10px); transition: opacity .25s var(--morbido), transform .3s var(--morbido); }
+  #nav.aperta a { opacity: 1; transform: none; transition: opacity .4s var(--morbido), transform .5s var(--morbido); transition-delay: calc(var(--i, 0) * 45ms + 90ms); }
+  .menu-btn { transition: opacity .2s; }
+}
+
+/* Domande: la risposta si apre con un'animazione leggera (in comune.js); il segno + gira dolce */
+.domanda .risposta { overflow: hidden; }
+.domanda summary::after { transition: transform .35s var(--morbido); }
+
+/* Piede in righe ordinate: niente parole spezzate tra un link e l'altro */
+.piede .righe-piede { display: grid; gap: 4px; }
+.piede .righe-piede a { min-height: 44px; display: inline-flex; align-items: center; justify-self: start; }
+@media (prefers-reduced-motion: reduce) { #nav, #nav a { transition: none !important; } .lb.entra * { animation: none !important; } }
+
+/* Preventivo sposa più asciutto: due campi affiancati sul PC, bottone subito sotto */
+.preventivo-wa .campi { display: grid; gap: 14px; }
+.preventivo-wa .bottone { justify-self: start; }
+@media (min-width: 600px) { .preventivo-wa .campi { grid-template-columns: 1fr 1fr; } }

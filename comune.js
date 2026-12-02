@@ -1,21 +1,26 @@
 // Comportamenti comuni a tutte le pagine. Ogni parte controlla che i suoi elementi esistano.
-// Revisione del 3/12: tre sole entrate, zoom animato delle foto, cerchio WhatsApp con il messaggio della sezione, preventivo sposa su WhatsApp.
+// Revisione del 3/12 e rifiniture del 4/12: tre sole entrate senza doppio caricamento, menu e domande che si aprono morbidi,
+// zoom con frecce a metà, scorrimento animato, pizzico stabile e pagina ferma sotto, cerchio WhatsApp con il messaggio della sezione.
 (() => {
   const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  document.documentElement.classList.add('pronto');
+  const radice = document.documentElement;
+  radice.classList.add('pronto');
   const numero = document.body.dataset.wa;
   const linkWa = (t) => 'https://wa.me/' + numero + '?text=' + encodeURIComponent(t);
-  const vt = !ridotto && typeof document.startViewTransition === 'function';
+  const curva = 'cubic-bezier(.2,.7,.1,1)';
+  const anima = (el, k, o) => (ridotto || !el.animate ? { finished: Promise.resolve() } : el.animate(k, { easing: curva, fill: 'none', ...o }));
 
-  // menu del telefono: il bottone ha larghezza fissa, cambia solo la parola
+  // Menu del telefono: si apre e si chiude con una tendina morbida, le voci salgono una dopo l'altra
   const menu = $('#menu'), nav = $('#nav');
   if (menu && nav) {
+    $$('a', nav).forEach((a, i) => a.style.setProperty('--i', i));
     const chiudi = () => { nav.classList.remove('aperta'); menu.setAttribute('aria-expanded', 'false'); menu.textContent = 'Menu'; };
-    menu.addEventListener('click', () => { const a = nav.classList.toggle('aperta'); menu.setAttribute('aria-expanded', String(a)); menu.textContent = a ? 'Chiudi' : 'Menu'; });
+    menu.addEventListener('click', () => { const a = !nav.classList.contains('aperta'); nav.classList.toggle('aperta', a); menu.setAttribute('aria-expanded', String(a)); menu.textContent = a ? 'Chiudi' : 'Menu'; });
     $$('a', nav).forEach((a) => a.addEventListener('click', chiudi));
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('aperta')) { chiudi(); menu.focus(); } });
+    document.addEventListener('click', (e) => { if (nav.classList.contains('aperta') && !e.target.closest('header')) chiudi(); });
   }
 
   // Titoli che salgono parola per parola da una maschera: il testo intero resta leggibile dai lettori di schermo
@@ -43,6 +48,8 @@
   });
   const io = new IntersectionObserver((v) => v.forEach((e) => { if (e.isIntersecting) { gruppi.get(e.target).forEach((el) => el.classList.add('visto')); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -10% 0px' });
   gruppi.forEach((_, b) => io.observe(b));
+  // La pagina era nascosta (classe «prepara» messa nell'head) finché le entrate non erano pronte: così il testo non si vede due volte
+  radice.classList.remove('prepara');
 
   // Prima e dopo: si trascina la linea; all'entrata la maniglia si muove da sola una volta per far capire il gesto
   $$('.confronto').forEach((c) => {
@@ -56,49 +63,141 @@
     o.observe(c);
   });
 
-  // domande a fisarmonica: details nativi, ne resta aperta una sola per gruppo
-  $$('.domande').forEach((g) => $$('details', g).forEach((d) => d.addEventListener('toggle', () => { if (d.open) $$('details', g).forEach((x) => { if (x !== d) x.open = false; }); })));
+  // Domande a fisarmonica: la risposta si apre e si chiude con un'animazione leggera; ne resta aperta una per gruppo
+  const apriDomanda = (d, aperta) => {
+    const r = $('.risposta', d); if (!r || d.dataset.muove) return;
+    if (aperta === d.open) return;
+    d.dataset.muove = '1';
+    if (aperta) {
+      d.open = true;
+      const h = r.offsetHeight;
+      anima(r, [{ height: '0px', opacity: 0, transform: 'translateY(-6px)' }, { height: h + 'px', opacity: 1, transform: 'none' }], { duration: 380 }).finished.finally(() => { delete d.dataset.muove; });
+    } else {
+      const h = r.offsetHeight;
+      anima(r, [{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 300 }).finished.finally(() => { d.open = false; delete d.dataset.muove; });
+    }
+  };
+  $$('.domande').forEach((g) => $$('details', g).forEach((d) => {
+    $('summary', d).addEventListener('click', (e) => {
+      e.preventDefault();
+      const apri = !d.open;
+      if (apri) $$('details[open]', g).forEach((x) => { if (x !== d) apriDomanda(x, false); });
+      apriDomanda(d, apri);
+    });
+  }));
 
-  // Zoom: la miniatura cresce fino a tutto schermo (View Transitions), la didascalia entra subito dopo
+  // Zoom delle foto: la miniatura cresce fino a tutto schermo (solo dopo che la foto grande è pronta), frecce a metà altezza,
+  // scorrimento laterale animato, pizzico e doppio tocco per ingrandire senza scatti, pagina sotto ferma.
   const lb = $('#galleria-piena');
   const foto = $$('[data-piena]');
   let aperta = false;
   if (lb && foto.length) {
-    let i = 0, ritorno = null;
-    const grande = $('img', lb), dida = $('.lb-dida', lb), conta = $('.lb-conta', lb);
+    let i = 0, ritorno = null, yPagina = 0, occupato = false;
+    const centro = $('.lb-centro', lb), grande = $('img', lb), dida = $('.lb-dida', lb), conta = $('.lb-conta', lb);
     const mini = (n) => foto[n].querySelector('img');
-    const mostra = (n) => { i = (n + foto.length) % foto.length; const f = foto[i]; grande.src = f.dataset.piena; grande.alt = mini(i)?.alt || ''; dida.textContent = f.dataset.dida || ''; conta.textContent = (i + 1) + ' / ' + foto.length; };
-    // un nome di transizione alla volta: la miniatura può averne già uno per il cambio pagina, si rimette dopo
-    const conNome = (el, fai) => { const prima = el.style.viewTransitionName; el.style.viewTransitionName = 'foto-zoom'; return () => { el.style.viewTransitionName = prima; }; };
-    const apri = (n) => {
+    const pronta = (url) => new Promise((ok) => { const x = new Image(); x.onload = x.onerror = () => (x.decode ? x.decode().catch(() => {}).then(ok) : ok()); x.src = url; });
+    const precarica = (n) => { [n - 1, n + 1].forEach((k) => pronta(foto[(k + foto.length) % foto.length].dataset.piena)); };
+    const scrivi = (n) => { i = (n + foto.length) % foto.length; const f = foto[i]; grande.src = f.dataset.piena; grande.alt = mini(i)?.alt || ''; dida.textContent = f.dataset.dida || ''; conta.textContent = (i + 1) + ' / ' + foto.length; };
+
+    // ingrandimento con le dita
+    let scala = 1, tx = 0, ty = 0;
+    const applica = (dolce) => { grande.style.transition = dolce ? 'transform .25s ' + curva : 'none'; grande.style.transform = scala === 1 && !tx && !ty ? '' : `translate(${tx}px, ${ty}px) scale(${scala})`; };
+    const azzera = (dolce) => { scala = 1; tx = 0; ty = 0; applica(dolce); };
+    const limita = () => { const r = centro.getBoundingClientRect(), w = grande.offsetWidth * scala, h = grande.offsetHeight * scala; const mx = Math.max(0, (w - r.width) / 2), my = Math.max(0, (h - r.height) / 2); tx = Math.min(mx, Math.max(-mx, tx)); ty = Math.min(my, Math.max(-my, ty)); };
+
+    // pagina sotto ferma: il corpo resta dov'era finché la foto è aperta
+    const blocca = () => { yPagina = scrollY; Object.assign(document.body.style, { position: 'fixed', top: -yPagina + 'px', left: '0', right: '0', width: '100%' }); radice.style.overflow = 'hidden'; };
+    const sblocca = () => { Object.assign(document.body.style, { position: '', top: '', left: '', right: '', width: '' }); radice.style.overflow = ''; scrollTo(0, yPagina); };
+
+    const apri = async (n) => {
+      if (occupato) return; occupato = true;
       ritorno = document.activeElement; aperta = true; aggiornaFisso();
-      const fine = () => { mostra(n); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.classList.add('entra'); $('.lb-chiudi', lb).focus(); };
-      if (!vt) { lb.classList.add('senza-vt'); fine(); return; }
-      const rimetti = conNome(mini(n));
-      const t = document.startViewTransition(() => { rimetti(); grande.style.viewTransitionName = 'foto-zoom'; fine(); });
-      t.finished.finally(() => { grande.style.viewTransitionName = ''; });
+      const da = mini(n).getBoundingClientRect();
+      await pronta(foto[n].dataset.piena);
+      scrivi(n); azzera(false); blocca();
+      lb.hidden = false; lb.classList.add('entra');
+      const a = grande.getBoundingClientRect();
+      if (a.width && da.width) {
+        const s = da.width / a.width;
+        anima(grande, [{ transform: `translate(${da.left + da.width / 2 - (a.left + a.width / 2)}px, ${da.top + da.height / 2 - (a.top + a.height / 2)}px) scale(${s})`, opacity: 0.6 }, { transform: 'none', opacity: 1 }], { duration: 420 });
+      }
+      anima(lb, [{ backgroundColor: 'rgba(12,12,12,0)' }, { backgroundColor: 'rgba(12,12,12,.94)' }], { duration: 320 });
+      $('.lb-chiudi', lb).focus({ preventScroll: true });
+      precarica(n); occupato = false;
     };
-    const chiudi = () => {
-      const fine = () => { lb.hidden = true; lb.classList.remove('entra', 'senza-vt'); document.body.style.overflow = ''; aperta = false; aggiornaFisso(); };
-      if (!vt) { fine(); ritorno?.focus(); return; }
-      grande.style.viewTransitionName = 'foto-zoom';
-      let rimetti = () => {};
-      const t = document.startViewTransition(() => { grande.style.viewTransitionName = ''; rimetti = conNome(mini(i)); fine(); });
-      t.finished.finally(() => { rimetti(); ritorno?.focus(); });
+    const chiudi = async () => {
+      if (occupato || lb.hidden) return; occupato = true;
+      azzera(false);
+      const a = grande.getBoundingClientRect();
+      sblocca();
+      const da = mini(i).getBoundingClientRect();
+      const dentro = da.bottom > 0 && da.top < innerHeight;
+      const k = dentro && a.width ? [{ transform: 'none', opacity: 1 }, { transform: `translate(${da.left + da.width / 2 - (a.left + a.width / 2)}px, ${da.top + da.height / 2 - (a.top + a.height / 2)}px) scale(${da.width / a.width})`, opacity: 0.5 }] : [{ transform: 'none', opacity: 1 }, { transform: 'scale(.94)', opacity: 0 }];
+      const fondo = anima(lb, [{ backgroundColor: 'rgba(12,12,12,.94)' }, { backgroundColor: 'rgba(12,12,12,0)' }], { duration: 320 });
+      $$('.lb-alto, .lb-basso, .lb-freccia', lb).forEach((el) => anima(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 200 }));
+      await Promise.all([anima(grande, k, { duration: 360 }).finished, fondo.finished]);
+      lb.hidden = true; lb.classList.remove('entra'); aperta = false; aggiornaFisso();
+      ritorno?.focus({ preventScroll: true }); occupato = false;
+    };
+    // cambio foto: la vecchia esce di lato, la nuova entra dall'altro lato
+    const vai = async (dir) => {
+      if (occupato) return; occupato = true;
+      const n = (i + dir + foto.length) % foto.length;
+      const caricata = pronta(foto[n].dataset.piena);
+      await anima(grande, [{ transform: grande.style.transform || 'none', opacity: 1 }, { transform: `translateX(${-dir * 18}%)`, opacity: 0 }], { duration: 200 }).finished;
+      await caricata; azzera(false); scrivi(n);
+      await anima(grande, [{ transform: `translateX(${dir * 18}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300 }).finished;
+      anima(dida, [{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+      precarica(n); occupato = false;
     };
     foto.forEach((f, n) => f.addEventListener('click', () => apri(n)));
     $('.lb-chiudi', lb).addEventListener('click', chiudi);
-    $('.lb-prec', lb).addEventListener('click', () => mostra(i - 1));
-    $('.lb-succ', lb).addEventListener('click', () => mostra(i + 1));
-    lb.addEventListener('click', (e) => { if (e.target.classList.contains('lb-centro')) chiudi(); });
-    addEventListener('keydown', (e) => { if (lb.hidden) return; if (e.key === 'Escape') chiudi(); if (e.key === 'ArrowLeft') mostra(i - 1); if (e.key === 'ArrowRight') mostra(i + 1); });
-    let x0 = null, y0 = null;
-    lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-    lb.addEventListener('touchend', (e) => {
-      if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) mostra(i + (dx < 0 ? 1 : -1));
-      else if (dy > 80) chiudi(); // verso il basso per chiudere
+    $('.lb-prec', lb).addEventListener('click', (e) => { e.stopPropagation(); vai(-1); });
+    $('.lb-succ', lb).addEventListener('click', (e) => { e.stopPropagation(); vai(1); });
+    centro.addEventListener('click', (e) => { if (e.target === centro && scala === 1) chiudi(); });
+    addEventListener('keydown', (e) => { if (lb.hidden) return; if (e.key === 'Escape') chiudi(); if (e.key === 'ArrowLeft') vai(-1); if (e.key === 'ArrowRight') vai(1); });
+
+    // gesti: un dito scorre (o sposta la foto ingrandita), due dita ingrandiscono, doppio tocco ingrandisce o torna indietro
+    const dita = new Map(); let inizio = null, ultimoTocco = 0;
+    centro.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      centro.setPointerCapture(e.pointerId); dita.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (dita.size === 2) { const [p, q] = [...dita.values()]; inizio = { tipo: 'pizzico', d: Math.hypot(p.x - q.x, p.y - q.y), scala, tx, ty }; }
+      else if (dita.size === 1) inizio = { tipo: scala > 1 ? 'sposta' : 'scorri', x: e.clientX, y: e.clientY, tx, ty };
     });
+    centro.addEventListener('pointermove', (e) => {
+      if (!dita.has(e.pointerId) || !inizio) return;
+      dita.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (inizio.tipo === 'pizzico' && dita.size === 2) {
+        const [p, q] = [...dita.values()];
+        scala = Math.min(4, Math.max(1, inizio.scala * Math.hypot(p.x - q.x, p.y - q.y) / inizio.d)); limita(); applica(false);
+      } else if (inizio.tipo === 'sposta') {
+        tx = inizio.tx + e.clientX - inizio.x; ty = inizio.ty + e.clientY - inizio.y; limita(); applica(false);
+      } else if (inizio.tipo === 'scorri') {
+        const dx = e.clientX - inizio.x; grande.style.transition = 'none'; grande.style.transform = `translateX(${dx * 0.6}px)`; grande.style.opacity = String(1 - Math.min(Math.abs(dx) / 600, 0.4));
+      }
+    });
+    const fine = (e) => {
+      if (!dita.has(e.pointerId)) return;
+      dita.delete(e.pointerId);
+      if (!inizio) return;
+      if (inizio.tipo === 'pizzico') { if (dita.size === 0) { if (scala < 1.05) azzera(true); inizio = null; } else { const [p] = [...dita.values()]; inizio = { tipo: 'sposta', x: p.x, y: p.y, tx, ty }; } return; }
+      if (inizio.tipo === 'scorri') {
+        const dx = e.clientX - inizio.x, dy = e.clientY - inizio.y;
+        grande.style.opacity = '';
+        const ora = Date.now();
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) { // tocco: doppio tocco ingrandisce
+          if (ora - ultimoTocco < 300) { scala = 2.5; tx = 0; ty = 0; applica(true); ultimoTocco = 0; } else { ultimoTocco = ora; applica(true); }
+        } else if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) { grande.style.transform = ''; vai(dx < 0 ? 1 : -1); }
+        else if (dy > 110 && Math.abs(dy) > Math.abs(dx)) { grande.style.transform = ''; chiudi(); }
+        else applica(true);
+      } else if (inizio.tipo === 'sposta') {
+        const ora = Date.now();
+        if (Math.abs(e.clientX - inizio.x) < 8 && Math.abs(e.clientY - inizio.y) < 8 && ora - ultimoTocco < 300) { azzera(true); ultimoTocco = 0; } else ultimoTocco = ora;
+      }
+      if (dita.size === 0) inizio = null;
+    };
+    centro.addEventListener('pointerup', fine); centro.addEventListener('pointercancel', fine);
   }
 
   // Cerchio WhatsApp: compare quando il bottone della prima schermata esce dallo schermo, sparisce sul piede,
@@ -129,7 +228,7 @@
   const pData = $('#p-data'), pLuogo = $('#p-luogo'), pBtn = $('#wa-preventivo'), sEsito = $('#s-esito');
   if (pBtn && pData) {
     const f = (d) => d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
-    const scrivi = () => {
+    const scriviMsg = () => {
       const oggi = new Date(); oggi.setHours(0, 0, 0, 0);
       const d = pData.value ? new Date(pData.value + 'T00:00:00') : null;
       const luogo = (pLuogo?.value || '').trim();
@@ -147,7 +246,7 @@
       else sEsito.textContent = 'Se pensi alle sopracciglia permanenti, la prima seduta va fissata tra il ' + f(dal) + ' e il ' + f(al) + '.';
       sEsito.hidden = false;
     };
-    [pData, pLuogo].forEach((c) => c && ['input', 'change'].forEach((ev) => c.addEventListener(ev, scrivi)));
+    [pData, pLuogo].forEach((c) => c && ['input', 'change'].forEach((ev) => c.addEventListener(ev, scriviMsg)));
   }
 
   // Scorrimento: collage della sposa e messaggio del cerchio WhatsApp. Un solo ascoltatore.
@@ -156,7 +255,7 @@
   const aggiorna = () => {
     attesa = false;
     if (!ridotto && collage) collage.style.setProperty('--s', (-(collage.getBoundingClientRect().top - innerHeight / 2) / innerHeight).toFixed(3));
-    if (fisso) {
+    if (fisso && !aperta) {
       const m = messaggioInVista();
       if (m && m !== ultimo) { ultimo = m; fisso.href = linkWa(m); fisso.dataset.wa = m; }
       aggiornaFisso();
