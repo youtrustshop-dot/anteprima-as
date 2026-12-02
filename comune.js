@@ -16,8 +16,10 @@
   const menu = $('#menu'), nav = $('#nav');
   if (menu && nav) {
     $$('a', nav).forEach((a, i) => a.style.setProperty('--i', i));
-    const chiudi = () => { nav.classList.remove('aperta'); menu.setAttribute('aria-expanded', 'false'); menu.textContent = 'Menu'; };
-    menu.addEventListener('click', () => { const a = !nav.classList.contains('aperta'); nav.classList.toggle('aperta', a); menu.setAttribute('aria-expanded', String(a)); menu.textContent = a ? 'Chiudi' : 'Menu'; });
+    const velo = document.createElement('div'); velo.className = 'velo-menu'; document.body.appendChild(velo);
+    const chiudi = () => { nav.classList.remove('aperta'); velo.classList.remove('su'); menu.setAttribute('aria-expanded', 'false'); menu.textContent = 'Menu'; };
+    menu.addEventListener('click', () => { const a = !nav.classList.contains('aperta'); nav.classList.toggle('aperta', a); velo.classList.toggle('su', a); menu.setAttribute('aria-expanded', String(a)); menu.textContent = a ? 'Chiudi' : 'Menu'; });
+    velo.addEventListener('click', chiudi);
     $$('a', nav).forEach((a) => a.addEventListener('click', chiudi));
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('aperta')) { chiudi(); menu.focus(); } });
     document.addEventListener('click', (e) => { if (nav.classList.contains('aperta') && !e.target.closest('header')) chiudi(); });
@@ -28,12 +30,12 @@
     if (h.closest('.righe')) return;
     const testo = h.textContent.trim();
     h.setAttribute('aria-label', testo); h.dataset.entra = 'parole';
-    h.innerHTML = testo.split(/\s+/).map((w, j) => '<span class="p" aria-hidden="true"><i style="--j:' + j + '">' + w + '</i></span>').join(' ');
+    h.innerHTML = testo.split(/ +/).map((w, j) => '<span class="p" aria-hidden="true"><i style="--j:' + j + '">' + w + '</i></span>').join(' ');
   });
 
   // Le altre due entrate: testi che salgono di poco, foto che si scoprono dal basso
   const segna = (sel, tipo) => $$(sel).forEach((el) => {
-    if (el.dataset.entra || el.hidden) return; // gli elementi nascosti (come il calcolo della data) compaiono senza entrata
+    if (el.dataset.entra || el.hidden || el.matches('.da-confermare')) return; // gli elementi nascosti (come il calcolo della data) compaiono senza entrata
     el.dataset.entra = tipo;
     el.style.setProperty('--i', [...el.parentElement.children].filter((c) => c.matches(sel)).indexOf(el));
   });
@@ -68,14 +70,11 @@
     const r = $('.risposta', d); if (!r || d.dataset.muove) return;
     if (aperta === d.open) return;
     d.dataset.muove = '1';
-    if (aperta) {
-      d.open = true;
-      const h = r.offsetHeight;
-      anima(r, [{ height: '0px', opacity: 0, transform: 'translateY(-6px)' }, { height: h + 'px', opacity: 1, transform: 'none' }], { duration: 380 }).finished.finally(() => { delete d.dataset.muove; });
-    } else {
-      const h = r.offsetHeight;
-      anima(r, [{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 300 }).finished.finally(() => { d.open = false; delete d.dataset.muove; });
-    }
+    if (aperta) d.open = true;
+    const cs = getComputedStyle(r), h = r.offsetHeight + 'px', pt = cs.paddingTop, pb = cs.paddingBottom, bb = cs.borderBottomWidth;
+    const chiusa = { height: '0px', paddingTop: '0px', paddingBottom: '0px', borderBottomWidth: '0px', opacity: 0 }, piena = { height: h, paddingTop: pt, paddingBottom: pb, borderBottomWidth: bb, opacity: 1 };
+    const a = anima(r, aperta ? [chiusa, piena] : [piena, chiusa], { duration: aperta ? 380 : 300, fill: aperta ? 'none' : 'forwards' });
+    a.finished.finally(() => { if (!aperta) { d.open = false; a.cancel?.(); } delete d.dataset.muove; });
   };
   $$('.domande').forEach((g) => $$('details', g).forEach((d) => {
     $('summary', d).addEventListener('click', (e) => {
@@ -114,6 +113,7 @@
       ritorno = document.activeElement; aperta = true; aggiornaFisso();
       const da = mini(n).getBoundingClientRect();
       await pronta(foto[n].dataset.piena);
+      [lb, grande, ...$$('.lb-alto, .lb-basso, .lb-freccia', lb)].forEach((el) => el.getAnimations?.().forEach((x) => x.cancel()));
       scrivi(n); azzera(false); blocca();
       lb.hidden = false; lb.classList.add('entra');
       const a = grande.getBoundingClientRect();
@@ -133,10 +133,11 @@
       const da = mini(i).getBoundingClientRect();
       const dentro = da.bottom > 0 && da.top < innerHeight;
       const k = dentro && a.width ? [{ transform: 'none', opacity: 1 }, { transform: `translate(${da.left + da.width / 2 - (a.left + a.width / 2)}px, ${da.top + da.height / 2 - (a.top + a.height / 2)}px) scale(${da.width / a.width})`, opacity: 0.5 }] : [{ transform: 'none', opacity: 1 }, { transform: 'scale(.94)', opacity: 0 }];
-      const fondo = anima(lb, [{ backgroundColor: 'rgba(12,12,12,.94)' }, { backgroundColor: 'rgba(12,12,12,0)' }], { duration: 320 });
-      $$('.lb-alto, .lb-basso, .lb-freccia', lb).forEach((el) => anima(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 200 }));
-      await Promise.all([anima(grande, k, { duration: 360 }).finished, fondo.finished]);
+      const uscite = [anima(lb, [{ backgroundColor: 'rgba(12,12,12,.94)' }, { backgroundColor: 'rgba(12,12,12,0)' }], { duration: 340, fill: 'forwards' }), anima(grande, k, { duration: 340, fill: 'forwards' })];
+      $$('.lb-alto, .lb-basso, .lb-freccia', lb).forEach((el) => uscite.push(anima(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' })));
+      await Promise.all(uscite.map((x) => x.finished));
       lb.hidden = true; lb.classList.remove('entra'); aperta = false; aggiornaFisso();
+      uscite.forEach((x) => x.cancel?.());
       ritorno?.focus({ preventScroll: true }); occupato = false;
     };
     // cambio foto: la vecchia esce di lato, la nuova entra dall'altro lato
@@ -144,9 +145,11 @@
       if (occupato) return; occupato = true;
       const n = (i + dir + foto.length) % foto.length;
       const caricata = pronta(foto[n].dataset.piena);
-      await anima(grande, [{ transform: grande.style.transform || 'none', opacity: 1 }, { transform: `translateX(${-dir * 18}%)`, opacity: 0 }], { duration: 200 }).finished;
-      await caricata; azzera(false); scrivi(n);
-      await anima(grande, [{ transform: `translateX(${dir * 18}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300 }).finished;
+      const uscita = anima(grande, [{ transform: grande.style.transform || 'none', opacity: grande.style.opacity || 1 }, { transform: `translateX(${-dir * 22}%)`, opacity: 0 }], { duration: 200, fill: 'forwards' });
+      await uscita.finished; await caricata;
+      scala = 1; tx = 0; ty = 0; grande.style.transition = 'none'; grande.style.transform = ''; grande.style.opacity = '';
+      scrivi(n); uscita.cancel?.();
+      await anima(grande, [{ transform: `translateX(${dir * 22}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300 }).finished;
       anima(dida, [{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
       precarica(n); occupato = false;
     };
@@ -162,7 +165,7 @@
     centro.addEventListener('pointerdown', (e) => {
       if (e.target.closest('button')) return;
       centro.setPointerCapture(e.pointerId); dita.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      if (dita.size === 2) { const [p, q] = [...dita.values()]; inizio = { tipo: 'pizzico', d: Math.hypot(p.x - q.x, p.y - q.y), scala, tx, ty }; }
+      if (dita.size === 2) { const [p, q] = [...dita.values()]; const c = centro.getBoundingClientRect(); inizio = { tipo: 'pizzico', d: Math.hypot(p.x - q.x, p.y - q.y), scala, tx, ty, mx: (p.x + q.x) / 2, my: (p.y + q.y) / 2, cx: c.left + c.width / 2, cy: c.top + c.height / 2 }; }
       else if (dita.size === 1) inizio = { tipo: scala > 1 ? 'sposta' : 'scorri', x: e.clientX, y: e.clientY, tx, ty };
     });
     centro.addEventListener('pointermove', (e) => {
@@ -170,7 +173,10 @@
       dita.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (inizio.tipo === 'pizzico' && dita.size === 2) {
         const [p, q] = [...dita.values()];
-        scala = Math.min(4, Math.max(1, inizio.scala * Math.hypot(p.x - q.x, p.y - q.y) / inizio.d)); limita(); applica(false);
+        scala = Math.min(2.5, Math.max(1, inizio.scala * Math.hypot(p.x - q.x, p.y - q.y) / inizio.d));
+        const mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2, k = scala / inizio.scala; // il punto sotto le dita resta fermo
+        tx = (mx - inizio.cx) - (inizio.mx - inizio.cx - inizio.tx) * k; ty = (my - inizio.cy) - (inizio.my - inizio.cy - inizio.ty) * k;
+        limita(); applica(false);
       } else if (inizio.tipo === 'sposta') {
         tx = inizio.tx + e.clientX - inizio.x; ty = inizio.ty + e.clientY - inizio.y; limita(); applica(false);
       } else if (inizio.tipo === 'scorri') {
@@ -187,9 +193,9 @@
         grande.style.opacity = '';
         const ora = Date.now();
         if (Math.abs(dx) < 8 && Math.abs(dy) < 8) { // tocco: doppio tocco ingrandisce
-          if (ora - ultimoTocco < 300) { scala = 2.5; tx = 0; ty = 0; applica(true); ultimoTocco = 0; } else { ultimoTocco = ora; applica(true); }
-        } else if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) { grande.style.transform = ''; vai(dx < 0 ? 1 : -1); }
-        else if (dy > 110 && Math.abs(dy) > Math.abs(dx)) { grande.style.transform = ''; chiudi(); }
+          if (ora - ultimoTocco < 300) { const c = centro.getBoundingClientRect(); scala = 2.5; tx = (e.clientX - c.left - c.width / 2) * (1 - scala); ty = (e.clientY - c.top - c.height / 2) * (1 - scala); limita(); applica(true); ultimoTocco = 0; } else { ultimoTocco = ora; applica(true); }
+        } else if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) { vai(dx < 0 ? 1 : -1); }
+        else if (dy > 110 && Math.abs(dy) > Math.abs(dx)) { grande.style.transform = ''; grande.style.opacity = ''; chiudi(); }
         else applica(true);
       } else if (inizio.tipo === 'sposta') {
         const ora = Date.now();
@@ -198,6 +204,8 @@
       if (dita.size === 0) inizio = null;
     };
     centro.addEventListener('pointerup', fine); centro.addEventListener('pointercancel', fine);
+    // Safari: con la foto aperta il pizzico non ingrandisce la pagina intera
+    ['gesturestart', 'gesturechange'].forEach((ev) => document.addEventListener(ev, (e) => { if (!lb.hidden) e.preventDefault(); }, { passive: false }));
   }
 
   // Cerchio WhatsApp: compare quando il bottone della prima schermata esce dallo schermo, sparisce sul piede,
@@ -225,16 +233,16 @@
   };
 
   // Preventivo sposa: data e luogo scrivono il messaggio; sotto la data compare quando fare le sopracciglia
-  const pData = $('#p-data'), pLuogo = $('#p-luogo'), pBtn = $('#wa-preventivo'), sEsito = $('#s-esito');
+  const pData = $('#p-data'), pLuogo = $('#p-luogo'), pBtn = $('#wa-preventivo'), sEsito = $('#s-esito'), pAnteprima = $('#anteprima-messaggio');
   if (pBtn && pData) {
     const f = (d) => d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
     const scriviMsg = () => {
       const oggi = new Date(); oggi.setHours(0, 0, 0, 0);
       const d = pData.value ? new Date(pData.value + 'T00:00:00') : null;
       const luogo = (pLuogo?.value || '').trim();
-      let t = 'Ciao Alessandra, vorrei un preventivo per il make-up sposa.' + (luogo ? ' Mi preparo a ' + luogo + '.' : '') + ' Mi dici se la mia data è libera?';
+      let t = 'Ciao Alessandra, vorrei il make-up sposa.' + (luogo ? ' Mi preparo a ' + luogo + '.' : '') + ' Mi dici se la mia data è libera?';
       if (d && d >= oggi) t = 'Ciao Alessandra, mi sposo il ' + f(d) + (luogo ? ' e mi preparo a ' + luogo : '') + ': la data è libera per il make-up sposa?';
-      pBtn.href = linkWa(t); pBtn.dataset.wa = t;
+      pBtn.href = linkWa(t); pBtn.dataset.wa = t; if (pAnteprima) pAnteprima.textContent = t;
       const sez = pBtn.closest('[data-wa-sezione]'); if (sez) sez.dataset.waSezione = t;
       if (!sEsito) return;
       if (!d) { sEsito.hidden = true; return; }
@@ -247,6 +255,8 @@
       sEsito.hidden = false;
     };
     [pData, pLuogo].forEach((c) => c && ['input', 'change'].forEach((ev) => c.addEventListener(ev, scriviMsg)));
+    pData.min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    scriviMsg();
   }
 
   // Scorrimento: collage della sposa e messaggio del cerchio WhatsApp. Un solo ascoltatore.

@@ -644,3 +644,42 @@ header { view-transition-name: testata; }
 .preventivo-wa .campi { display: grid; gap: 14px; }
 .preventivo-wa .bottone { justify-self: start; }
 @media (min-width: 600px) { .preventivo-wa .campi { grid-template-columns: 1fr 1fr; } }
+
+/* ===== Secondo council (4/12) ===== */
+/* Note per Alessandra e avviso dell'anteprima: si vedono solo con ?revisione nell'indirizzo */
+.solo-revisione, .da-confermare { display: none !important; }
+.revisione .solo-revisione { display: block !important; }
+.revisione .da-confermare { display: inline-block !important; }
+@media (min-width: 900px) { .solo-telefono { display: none !important; } }
+
+/* Testata bianca piena (la sfocatura diventava grigia sulle fasce scure) */
+header { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Velo sotto la tendina del menu: copre la pagina e la chiude al tocco */
+.velo-menu { position: fixed; inset: 0; z-index: 15; background: rgba(18,18,18,.28); opacity: 0; pointer-events: none; transition: opacity .35s var(--morbido); }
+.velo-menu.su { opacity: 1; pointer-events: auto; }
+@media (min-width: 900px) { .velo-menu { display: none; } }
+
+/* Ritmo: meno vuoto tra le sezioni sul telefono */
+@media (max-width: 899px) { section { padding: 56px 20px; } }
+.servizio h3 { font-size: 24px; }
+
+/* Pagine interne sul telefono: titolo, foto, poi testo e bottone (il volto nella prima schermata) */
+@media (max-width: 899px) {
+  .pagina-apertura .intro { display: contents; }
+  .pagina-apertura .intro > h1 { order: 1; padding: 36px 20px 0; }
+  .pagina-apertura .intro-foto { order: 2; margin: 22px 20px 0; }
+  .pagina-apertura .intro > p { order: 3; padding: 22px 20px 0; }
+  .pagina-apertura .intro > .azioni { order: 4; padding: 18px 20px 0; }
+  .pagina-apertura .intro > .da-confermare { order: 5; margin: 12px 20px 0; }
+}
+
+/* Preventivo sposa: riquadro tinta, anteprima del messaggio come una nuvoletta di WhatsApp */
+.preventivo-wa { background: var(--tinta); border-radius: var(--raggio); padding: 24px; }
+.preventivo-wa .campo input { background: #fff; }
+.preventivo-wa input[type="date"] { text-align: left; -webkit-appearance: none; appearance: none; }
+.preventivo-wa input::-webkit-date-and-time-value { text-align: left; }
+.anteprima-messaggio { margin: 2px 0 0; background: #fff; border-radius: 16px 16px 16px 4px; padding: 14px 16px; font: 400 16px/1.45 var(--sans); color: var(--testo); box-shadow: 0 1px 2px rgba(0,0,0,.06); max-width: 36ch; }
+.preventivo-wa .esito-data { font-size: 15px; margin-top: 4px; }
+
+/* Carte dei servizi in verticale come le foto (niente tagli) */
+.servizio-foto img { aspect-ratio: 4 / 5; }
