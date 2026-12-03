@@ -542,10 +542,10 @@ button.zoomabile img { width: 100%; }
 }
 
 /* Contatto WhatsApp fisso: compare quando il bottone della prima schermata esce dallo schermo.
-   Direzione F (3/12 sera): pillola verde in basso a destra con icona bianca e «Scrivimi», al posto del cerchio verde
-   da 60 px uguale a quello di Morgana. Stesse regole per comparire e sparire (comune.js), stessa safe area. */
-.wa-fisso { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 30; display: inline-flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 20px 0 15px; border-radius: 999px; background: var(--wa); color: #fff; font: 500 16px/1 var(--sans); text-decoration: none; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.2); opacity: 0; transform: translateY(14px) scale(.9); transform-origin: 100% 100%; pointer-events: none; transition: opacity .35s var(--morbido), transform .45s var(--morbido); }
-.wa-fisso svg { width: 22px; height: 22px; flex: none; fill: #fff; }
+   Direzione F (3/12 sera): pillola in basso a destra con «Scrivimi», al posto del cerchio verde da 60 px uguale a quello
+   di Morgana. Nera con la pastiglia bianca come i bottoni (Giuseppe, 3/12: il verde stonava con la palette). Stesse regole per comparire e sparire (comune.js), stessa safe area. */
+.wa-fisso { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 30; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 20px 0 5px; border-radius: 999px; background: var(--nero); color: #fff; font: 500 16px/1 var(--sans); text-decoration: none; white-space: nowrap; box-shadow: 0 0 0 1px rgba(255,255,255,.22), 0 8px 24px rgba(0,0,0,.24); opacity: 0; transform: translateY(14px) scale(.9); transform-origin: 100% 100%; pointer-events: none; transition: opacity .35s var(--morbido), transform .45s var(--morbido); }
+.wa-fisso svg { width: 42px; height: 42px; padding: 10px; box-sizing: border-box; border-radius: 50%; background: #fff; flex: none; fill: var(--nero); }
 .wa-fisso.su { opacity: 1; transform: none; pointer-events: auto; }
 .barra { display: none !important; }
 
