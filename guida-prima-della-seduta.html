@@ -108,7 +108,8 @@ const velo = document.createElement('div'); velo.className = 'velo-menu'; docume
 const chiudi = () => { nav.classList.remove('aperta'); velo.classList.remove('su'); menu.setAttribute('aria-expanded', 'false'); menu.textContent = 'Menu'; };
 menu.addEventListener('click', () => { const a = !nav.classList.contains('aperta'); nav.classList.toggle('aperta', a); velo.classList.toggle('su', a); menu.setAttribute('aria-expanded', String(a)); menu.textContent = a ? 'Chiudi' : 'Menu'; });
 velo.addEventListener('click', chiudi);
-$$('a', nav).forEach((a) => a.addEventListener('click', chiudi));
+$$('a', nav).forEach((a) => a.addEventListener('click', () => { if (new URL(a.href, location.href).pathname === location.pathname) chiudi(); }));
+addEventListener('pageshow', (e) => { if (!e.persisted || !nav.classList.contains('aperta')) return; const r = document.documentElement; r.classList.add('subito'); chiudi(); requestAnimationFrame(() => requestAnimationFrame(() => r.classList.remove('subito'))); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('aperta')) { chiudi(); menu.focus(); } });
 document.addEventListener('click', (e) => { if (nav.classList.contains('aperta') && !e.target.closest('header')) chiudi(); });
 }
@@ -207,7 +208,7 @@ let scala = 1, tx = 0, ty = 0;
 const applica = (dolce) => { grande.style.transition = dolce ? 'transform .25s ' + curva : 'none'; grande.style.transform = scala === 1 && !tx && !ty ? '' : `translate(${tx}px, ${ty}px) scale(${scala})`; };
 const azzera = (dolce) => { scala = 1; tx = 0; ty = 0; applica(dolce); };
 const limita = () => { const r = centro.getBoundingClientRect(), w = grande.offsetWidth * scala, h = grande.offsetHeight * scala; const mx = Math.max(0, (w - r.width) / 2), my = Math.max(0, (h - r.height) / 2); tx = Math.min(mx, Math.max(-mx, tx)); ty = Math.min(my, Math.max(-my, ty)); };
-const blocca = () => { radice.classList.add('lb-aperta'); yPagina = scrollY; Object.assign(document.body.style, { position: 'fixed', top: -yPagina + 'px', left: '0', right: '0', width: '100%' }); radice.style.overflow = 'hidden'; };
+const blocca = () => { yPagina = scrollY; Object.assign(document.body.style, { position: 'fixed', top: -yPagina + 'px', left: '0', right: '0', width: '100%' }); radice.style.overflow = 'hidden'; };
 const sblocca = () => { Object.assign(document.body.style, { position: '', top: '', left: '', right: '', width: '' }); radice.style.overflow = ''; scrollTo(0, yPagina); };
 const apri = async (n) => {
 if (occupato) return; occupato = true;
@@ -219,16 +220,18 @@ scrivi(n); azzera(false); blocca();
 lb.hidden = false; lb.classList.add('entra');
 const a = grande.getBoundingClientRect();
 if (a.width && da.width) {
-const s = da.width / a.width;
-anima(grande, [{ transform: `translate(${da.left + da.width / 2 - (a.left + a.width / 2)}px, ${da.top + da.height / 2 - (a.top + a.height / 2)}px) scale(${s})`, opacity: 0.6 }, { transform: 'none', opacity: 1 }], { duration: 420 });
+const s = da.width / a.width, dx = da.left + da.width / 2 - (a.left + a.width / 2), dy = da.top + da.height / 2 - (a.top + a.height / 2);
+if (Math.abs(s - 1) < 0.25 && Math.hypot(dx, dy) < innerHeight * 0.2) anima(grande, [{ opacity: 0 }, { opacity: 1 }], { duration: 280 });
+else anima(grande, [{ transform: `translate(${dx}px, ${dy}px) scale(${s})`, opacity: 0.6 }, { transform: 'none', opacity: 1 }], { duration: 420 });
 }
 anima(lb, [{ backgroundColor: 'rgba(12,12,12,0)' }, { backgroundColor: 'rgba(12,12,12,.94)' }], { duration: 320 });
+setTimeout(() => { if (!lb.hidden) radice.classList.add('lb-aperta'); }, 360);
 $('.lb-chiudi', lb).focus({ preventScroll: true });
 precarica(n); occupato = false;
 };
 const chiudi = async () => {
 if (occupato || lb.hidden) return; occupato = true;
-azzera(false);
+azzera(false); radice.classList.remove('lb-aperta');
 const a = grande.getBoundingClientRect();
 sblocca();
 const da = mini(i).getBoundingClientRect();

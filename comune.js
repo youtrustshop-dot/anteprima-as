@@ -19,7 +19,9 @@
     const chiudi = () => { nav.classList.remove('aperta'); velo.classList.remove('su'); menu.setAttribute('aria-expanded', 'false'); menu.textContent = 'Menu'; };
     menu.addEventListener('click', () => { const a = !nav.classList.contains('aperta'); nav.classList.toggle('aperta', a); velo.classList.toggle('su', a); menu.setAttribute('aria-expanded', String(a)); menu.textContent = a ? 'Chiudi' : 'Menu'; });
     velo.addEventListener('click', chiudi);
-    $$('a', nav).forEach((a) => a.addEventListener('click', chiudi));
+    $$('a', nav).forEach((a) => a.addEventListener('click', () => { if (new URL(a.href, location.href).pathname === location.pathname) chiudi(); }));
+    // tornando indietro, la pagina ripresa dalla memoria del browser non deve avere il menu ancora aperto
+    addEventListener('pageshow', (e) => { if (!e.persisted || !nav.classList.contains('aperta')) return; const r = document.documentElement; r.classList.add('subito'); chiudi(); requestAnimationFrame(() => requestAnimationFrame(() => r.classList.remove('subito'))); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('aperta')) { chiudi(); menu.focus(); } });
     document.addEventListener('click', (e) => { if (nav.classList.contains('aperta') && !e.target.closest('header')) chiudi(); });
   }
@@ -141,7 +143,7 @@
     const limita = () => { const r = centro.getBoundingClientRect(), w = grande.offsetWidth * scala, h = grande.offsetHeight * scala; const mx = Math.max(0, (w - r.width) / 2), my = Math.max(0, (h - r.height) / 2); tx = Math.min(mx, Math.max(-mx, tx)); ty = Math.min(my, Math.max(-my, ty)); };
 
     // pagina sotto ferma: il corpo resta dov'era finché la foto è aperta
-    const blocca = () => { radice.classList.add('lb-aperta'); yPagina = scrollY; Object.assign(document.body.style, { position: 'fixed', top: -yPagina + 'px', left: '0', right: '0', width: '100%' }); radice.style.overflow = 'hidden'; };
+    const blocca = () => { yPagina = scrollY; Object.assign(document.body.style, { position: 'fixed', top: -yPagina + 'px', left: '0', right: '0', width: '100%' }); radice.style.overflow = 'hidden'; };
     const sblocca = () => { Object.assign(document.body.style, { position: '', top: '', left: '', right: '', width: '' }); radice.style.overflow = ''; scrollTo(0, yPagina); };
 
     const apri = async (n) => {
@@ -154,16 +156,19 @@
       lb.hidden = false; lb.classList.add('entra');
       const a = grande.getBoundingClientRect();
       if (a.width && da.width) {
-        const s = da.width / a.width;
-        anima(grande, [{ transform: `translate(${da.left + da.width / 2 - (a.left + a.width / 2)}px, ${da.top + da.height / 2 - (a.top + a.height / 2)}px) scale(${s})`, opacity: 0.6 }, { transform: 'none', opacity: 1 }], { duration: 420 });
+        const s = da.width / a.width, dx = da.left + da.width / 2 - (a.left + a.width / 2), dy = da.top + da.height / 2 - (a.top + a.height / 2);
+        // miniatura già grande quasi come la foto aperta: lo spostamento di pochi pixel sembrava un tremolio (video del 3/12), si apre in dissolvenza
+        if (Math.abs(s - 1) < 0.25 && Math.hypot(dx, dy) < innerHeight * 0.2) anima(grande, [{ opacity: 0 }, { opacity: 1 }], { duration: 280 });
+        else anima(grande, [{ transform: `translate(${dx}px, ${dy}px) scale(${s})`, opacity: 0.6 }, { transform: 'none', opacity: 1 }], { duration: 420 });
       }
       anima(lb, [{ backgroundColor: 'rgba(12,12,12,0)' }, { backgroundColor: 'rgba(12,12,12,.94)' }], { duration: 320 });
+      setTimeout(() => { if (!lb.hidden) radice.classList.add('lb-aperta'); }, 360);
       $('.lb-chiudi', lb).focus({ preventScroll: true });
       precarica(n); occupato = false;
     };
     const chiudi = async () => {
       if (occupato || lb.hidden) return; occupato = true;
-      azzera(false);
+      azzera(false); radice.classList.remove('lb-aperta');
       const a = grande.getBoundingClientRect();
       sblocca();
       const da = mini(i).getBoundingClientRect();
