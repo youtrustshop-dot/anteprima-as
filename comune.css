@@ -748,3 +748,10 @@ header { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none;
 
 /* Carte dei servizi in verticale come le foto (niente tagli) */
 .servizio-foto img { aspect-ratio: 4 / 5; }
+
+/* Sottolineati continui (Giuseppe, 3/12): il browser interrompeva la linea sotto le lettere che scendono (p, g, q).
+   La linea non si interrompe più e sta un po' più in basso, sotto le code delle lettere, in tutto il sito. */
+:root { text-decoration-skip-ink: none; -webkit-text-decoration-skip: none; text-decoration-skip: none; }
+a, u { text-underline-offset: 0.3em; }
+.link { text-underline-offset: max(6px, 0.3em); }
+nav a[aria-current="page"] { text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
