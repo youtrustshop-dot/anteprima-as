@@ -802,3 +802,8 @@ html, a, button, summary, label, input, [role="button"] { -webkit-tap-highlight-
   #nav.aperta.esce a { opacity: 0; transform: none; transition: opacity .13s ease-out; transition-delay: 0s; }
 }
 @media (prefers-reduced-motion: reduce) { #nav a::before { transition: none; } .bottone:active { transform: none; } }
+
+/* Tastiera (3/12 notte, audit di accessibilità): link «Vai al contenuto», nascosto finché non arriva il focus */
+.salta { position: absolute; left: 12px; top: -80px; z-index: 100; background: var(--nero); color: #fff; padding: 12px 18px; border-radius: 999px; font: 500 15px var(--sans); text-decoration: none; transition: top .2s var(--morbido); }
+.salta:focus { top: calc(env(safe-area-inset-top, 0px) + 10px); }
+main:focus { outline: none; }

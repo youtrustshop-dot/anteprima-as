@@ -28,6 +28,9 @@
       setTimeout(() => nav.classList.add('esce'), 140);
       setTimeout(() => { location.href = a.href; }, 270);
     }));
+    // tastiera: se il focus esce dalla testata a menu aperto, il menu si chiude (non resta aperto sopra una pagina coperta)
+    const testa = menu.closest('header');
+    testa?.addEventListener('focusout', (e) => { if (nav.classList.contains('aperta') && e.relatedTarget && !testa.contains(e.relatedTarget)) chiudi(); });
     // su iPhone lo stato «premuto» (:active) si vede solo se la pagina ascolta i tocchi
     document.addEventListener('touchstart', () => {}, { passive: true });
     // tornando indietro, la pagina ripresa dalla memoria del browser non deve avere il menu ancora aperto
@@ -156,7 +159,7 @@
   const foto = $$('[data-piena]');
   let aperta = false;
   if (lb && foto.length) {
-    let i = 0, ritorno = null, yPagina = 0, occupato = false;
+    let i = 0, ritorno = null, yPagina = 0, occupato = false, inerti = [];
     const centro = $('.lb-centro', lb), grande = $('img', lb), dida = $('.lb-dida', lb), conta = $('.lb-conta', lb);
     const mini = (n) => foto[n].querySelector('img');
     const pronta = (url) => new Promise((ok) => { const x = new Image(); x.onload = x.onerror = () => (x.decode ? x.decode().catch(() => {}).then(ok) : ok()); x.src = url; });
@@ -200,6 +203,9 @@
       }
       anima(lb, [{ backgroundColor: 'rgba(12,12,12,0)' }, { backgroundColor: 'rgba(12,12,12,.94)' }], { duration: 320 });
       setTimeout(() => { if (!lb.hidden) radice.classList.add('lb-aperta'); }, 360);
+      // la pagina dietro diventa inerte: il tasto Tab e i lettori di schermo restano nella galleria (audit del 3/12 notte)
+      inerti = [...document.body.children].filter((el) => el !== lb && !el.contains(lb) && !el.inert);
+      inerti.forEach((el) => { el.inert = true; });
       $('.lb-chiudi', lb).focus({ preventScroll: true });
       precarica(n); occupato = false;
     };
@@ -215,6 +221,7 @@
       $$('.lb-alto, .lb-basso, .lb-freccia', lb).forEach((el) => uscite.push(anima(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' })));
       await Promise.all(uscite.map((x) => x.finished));
       lb.hidden = true; lb.classList.remove('entra'); radice.classList.remove('lb-aperta'); aperta = false; aggiornaFisso();
+      inerti.forEach((el) => { el.inert = false; }); inerti = [];
       uscite.forEach((x) => x.cancel?.());
       ritorno?.focus({ preventScroll: true }); occupato = false;
     };
@@ -242,7 +249,11 @@
     $('.lb-prec', lb).addEventListener('click', (e) => { e.stopPropagation(); vai(-1); });
     $('.lb-succ', lb).addEventListener('click', (e) => { e.stopPropagation(); vai(1); });
     centro.addEventListener('click', (e) => { if (e.target === centro && scala === 1) chiudi(); });
-    addEventListener('keydown', (e) => { if (lb.hidden) return; if (e.key === 'Escape') chiudi(); if (e.key === 'ArrowLeft') vai(-1); if (e.key === 'ArrowRight') vai(1); });
+    addEventListener('keydown', (e) => {
+      if (lb.hidden) return; if (e.key === 'Escape') chiudi(); if (e.key === 'ArrowLeft') vai(-1); if (e.key === 'ArrowRight') vai(1);
+      // Tab gira dentro la galleria: dall'ultimo bottone si torna al primo, e viceversa
+      if (e.key === 'Tab') { const b = $$('button', lb).filter((x) => x.offsetParent); if (!b.length) return; const p = b[0], u = b[b.length - 1]; if (e.shiftKey && document.activeElement === p) { e.preventDefault(); u.focus(); } else if (!e.shiftKey && document.activeElement === u) { e.preventDefault(); p.focus(); } }
+    });
 
     // gesti: un dito scorre (o sposta la foto ingrandita), due dita ingrandiscono, doppio tocco ingrandisce o torna indietro
     const dita = new Map(); let inizio = null, ultimoTocco = 0;
