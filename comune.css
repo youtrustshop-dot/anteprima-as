@@ -602,6 +602,13 @@ header { view-transition-name: testata; }
 .prepara main, .prepara .piede { visibility: hidden; }
 /* Entrata col nome: solo sulla home e solo alla prima visita. La firma parte quando il carattere è pronto, così non cambia a metà. */
 .senza-ingresso .ingresso { display: none; }
+/* Arrivo da un'altra pagina con la dissolvenza: quello che è in vista compare già al suo posto (vedi comune.js) */
+.subito *, .subito *::before, .subito *::after { transition: none !important; }
+/* Entrate più brevi (3/12): la pagina è pronta subito, il movimento resta ma dura meno */
+[data-entra="parole"] .p i { transition-duration: .7s; transition-delay: calc(var(--j, 0) * 30ms); }
+.righe span i { transition-duration: .8s; }
+[data-entra="testo"] { transition-duration: .5s; transition-delay: calc(var(--i, 0) * 55ms); }
+[data-entra="foto"], [data-entra="foto"] img { transition-duration: .7s; transition-delay: calc(var(--i, 0) * 55ms); }
 /* Raccolta delle guide: righe grandi da toccare, titolo e una riga sotto */
 .guide-raccolta { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; }
 .guide-raccolta a { display: grid; gap: 4px; padding: 18px 20px; border: 1px solid var(--filo); border-radius: var(--raggio); background: #fff; color: var(--nero); text-decoration: none; transition: border-color .25s var(--morbido), transform .25s var(--morbido); }

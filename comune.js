@@ -69,12 +69,21 @@
     let via = false;
     const alza = () => { if (via) return; via = true; svela(); ing.classList.add('via'); setTimeout(() => ing.remove(), 900); };
     ing.addEventListener('click', alza);
-    Promise.race([document.fonts && document.fonts.load ? document.fonts.load('400 1em "Bodoni Moda"').catch(() => {}) : null, aspetta(900)])
-      .then(() => { radice.classList.add('caratteri'); return aspetta(1250); }).then(alza);
+    Promise.race([document.fonts && document.fonts.load ? document.fonts.load('400 1em "Bodoni Moda"').catch(() => {}) : null, aspetta(250)])
+      .then(() => { radice.classList.add('caratteri'); return aspetta(1150); }).then(alza);
     setTimeout(alza, 3200);
   } else {
     ing?.remove();
-    Promise.race([caratteri, aspetta(1200)]).then(svela);
+    // Arrivando da un'altra pagina con la dissolvenza: niente entrate per quello che è già in vista.
+    // Safari, a fine dissolvenza, rifaceva da capo le animazioni partite durante la dissolvenza: il testo si vedeva salire due volte.
+    Promise.all([Promise.race([caratteri, aspetta(250)]), window.__arrivo || null]).then(([, vt]) => {
+      if (vt && vt.finished) {
+        radice.classList.add('subito');
+        const fine = () => setTimeout(() => radice.classList.remove('subito'), 80);
+        vt.finished.then(fine, fine);
+      }
+      svela();
+    });
   }
 
   // Prima e dopo: si trascina la linea; all'entrata la maniglia si muove da sola una volta per far capire il gesto
@@ -297,4 +306,13 @@
   };
   addEventListener('scroll', () => { if (!attesa) { attesa = true; requestAnimationFrame(aggiorna); } }, { passive: true });
   addEventListener('resize', aggiorna); aggiorna();
+
+  // Memoria sul telefono (sw.js): dalla seconda pagina in poi tutto si apre dalla memoria. Se una pubblicazione nuova
+  // arriva mentre la pagina è appena aperta e mostrava la versione vecchia, si ricarica una volta, prima che si tocchi qualcosa.
+  if ('serviceWorker' in navigator && isSecureContext && location.protocol !== 'file:' && !(navigator.connection && navigator.connection.saveData)) {
+    const daMemoria = !!navigator.serviceWorker.controller; let toccato = false;
+    ['pointerdown', 'keydown', 'scroll'].forEach((t) => addEventListener(t, () => { toccato = true; }, { once: true, passive: true }));
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (daMemoria && !toccato && performance.now() < 6000) location.reload(); });
+    addEventListener('load', () => setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => {}), 1200));
+  }
 })();
