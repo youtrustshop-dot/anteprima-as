@@ -141,7 +141,7 @@
     const limita = () => { const r = centro.getBoundingClientRect(), w = grande.offsetWidth * scala, h = grande.offsetHeight * scala; const mx = Math.max(0, (w - r.width) / 2), my = Math.max(0, (h - r.height) / 2); tx = Math.min(mx, Math.max(-mx, tx)); ty = Math.min(my, Math.max(-my, ty)); };
 
     // pagina sotto ferma: il corpo resta dov'era finché la foto è aperta
-    const blocca = () => { yPagina = scrollY; Object.assign(document.body.style, { position: 'fixed', top: -yPagina + 'px', left: '0', right: '0', width: '100%' }); radice.style.overflow = 'hidden'; };
+    const blocca = () => { radice.classList.add('lb-aperta'); yPagina = scrollY; Object.assign(document.body.style, { position: 'fixed', top: -yPagina + 'px', left: '0', right: '0', width: '100%' }); radice.style.overflow = 'hidden'; };
     const sblocca = () => { Object.assign(document.body.style, { position: '', top: '', left: '', right: '', width: '' }); radice.style.overflow = ''; scrollTo(0, yPagina); };
 
     const apri = async (n) => {
@@ -172,7 +172,7 @@
       const uscite = [anima(lb, [{ backgroundColor: 'rgba(12,12,12,.94)' }, { backgroundColor: 'rgba(12,12,12,0)' }], { duration: 340, fill: 'forwards' }), anima(grande, k, { duration: 340, fill: 'forwards' })];
       $$('.lb-alto, .lb-basso, .lb-freccia', lb).forEach((el) => uscite.push(anima(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' })));
       await Promise.all(uscite.map((x) => x.finished));
-      lb.hidden = true; lb.classList.remove('entra'); aperta = false; aggiornaFisso();
+      lb.hidden = true; lb.classList.remove('entra'); radice.classList.remove('lb-aperta'); aperta = false; aggiornaFisso();
       uscite.forEach((x) => x.cancel?.());
       ritorno?.focus({ preventScroll: true }); occupato = false;
     };
