@@ -1,5 +1,5 @@
-// Le pagine principali restano sul telefono: si aprono subito e intanto si aggiornano. Versione v=mx7lvwia.
-const VERSIONE = 'v=mx7lvwia', CACHE = 'as-' + VERSIONE, FOTO = 'as-foto';
+// Le pagine principali restano sul telefono: si aprono subito e intanto si aggiornano. Versione v=mx7mi0w0.
+const VERSIONE = 'v=mx7mi0w0', CACHE = 'as-' + VERSIONE, FOTO = 'as-foto';
 const PAGINE = ["./","index.html","sopracciglia.html","labbra.html","sposa.html","domande.html","contatti.html","guide.html","offline.html","guida-guarigione.html","guida-guarigione-labbra.html","guida-ritocco.html"];
 // una pagina alla volta: se una manca, le altre restano salvate (addAll è tutto o niente)
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => Promise.all(PAGINE.map((p) => c.add(p).catch(() => {}))))); });

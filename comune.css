@@ -755,3 +755,9 @@ header { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none;
 a, u { text-underline-offset: 0.3em; }
 .link { text-underline-offset: max(6px, 0.3em); }
 nav a[aria-current="page"] { text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+
+/* Prova «tutto in Bodoni» (Giuseppe, 3/12 sera): con ?bodoni nell'indirizzo anche testi e bottoni passano al Bodoni,
+   per tutta la visita; ?sans torna com'era. Peso 400: il Bodoni del sito non ha il grassetto. */
+.tutto-bodoni body, .tutto-bodoni body *:not(svg):not(path) { font-family: var(--serif) !important; font-weight: 400 !important; }
+.tutto-bodoni .bottone span, .tutto-bodoni .wa-fisso span { font-size: 17px; letter-spacing: .01em; }
+.prova-caratteri { position: fixed; left: 12px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 31; background: #fff; color: var(--nero); border: 1px solid var(--filo); border-radius: 999px; padding: 8px 14px; font: 400 14px var(--serif); text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,.12); min-height: 44px; display: inline-flex; align-items: center; }

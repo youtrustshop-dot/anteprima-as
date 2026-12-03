@@ -325,6 +325,12 @@
   addEventListener('scroll', () => { if (!attesa) { attesa = true; requestAnimationFrame(aggiorna); } }, { passive: true });
   addEventListener('resize', aggiorna); aggiorna();
 
+  // Prova «tutto in Bodoni» (?bodoni): un avviso piccolo in basso a sinistra per tornare al normale (?sans)
+  if (radice.classList.contains('tutto-bodoni')) {
+    const a = document.createElement('a'); a.className = 'prova-caratteri'; a.href = location.pathname + '?sans'; a.textContent = 'Tutto in Bodoni · torna normale';
+    document.body.appendChild(a);
+  }
+
   // Memoria sul telefono (sw.js): dalla seconda pagina in poi tutto si apre dalla memoria e intanto si aggiorna.
   // Niente ricarica automatica quando arriva una pubblicazione nuova (3/12 sera): ricaricando, il titolo saliva due volte.
   // La versione nuova si vede dalla pagina dopo.
