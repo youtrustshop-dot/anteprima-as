@@ -1,5 +1,5 @@
-// Le pagine principali restano sul telefono: si aprono subito e intanto si aggiornano. Versione v=mx7c5wr2.
-const VERSIONE = 'v=mx7c5wr2', CACHE = 'as-' + VERSIONE, FOTO = 'as-foto';
+// Le pagine principali restano sul telefono: si aprono subito e intanto si aggiornano. Versione v=mx7cs870.
+const VERSIONE = 'v=mx7cs870', CACHE = 'as-' + VERSIONE, FOTO = 'as-foto';
 const PAGINE = ["./","index.html","sopracciglia.html","labbra.html","sposa.html","domande.html","contatti.html","guide.html"];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PAGINE)).catch(() => {})); });
 self.addEventListener('activate', (e) => e.waitUntil((async () => { for (const k of await caches.keys()) if (k !== CACHE && k !== FOTO) await caches.delete(k); await self.clients.claim(); })()));
