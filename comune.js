@@ -181,12 +181,16 @@
       if (occupato) return; occupato = true;
       const n = (i + dir + foto.length) % foto.length;
       const caricata = pronta(foto[n].dataset.piena);
+      // la didascalia esce con la foto vecchia ed entra una volta sola con la nuova (3/12 sera, video di Giuseppe:
+      // prima si scriveva subito, si vedeva, e a foto ferma ripartiva da invisibile: entrava due volte)
       const uscita = anima(grande, [{ transform: grande.style.transform || 'none', opacity: grande.style.opacity || 1 }, { transform: `translateX(${-dir * 22}%)`, opacity: 0 }], { duration: 200, fill: 'forwards' });
+      const uscitaDida = anima(dida, [{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
       await uscita.finished; await caricata;
       scala = 1; tx = 0; ty = 0; grande.style.transition = 'none'; grande.style.transform = ''; grande.style.opacity = '';
-      scrivi(n); uscita.cancel?.();
-      await anima(grande, [{ transform: `translateX(${dir * 22}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300 }).finished;
-      anima(dida, [{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+      const entrata = anima(grande, [{ transform: `translateX(${dir * 22}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300 });
+      anima(dida, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 60, fill: 'backwards' });
+      scrivi(n); uscita.cancel?.(); uscitaDida.cancel?.();
+      await entrata.finished;
       precarica(n); occupato = false;
     };
     foto.forEach((f, n) => f.addEventListener('click', () => apri(n)));
