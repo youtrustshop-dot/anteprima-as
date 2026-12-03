@@ -6,7 +6,6 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const radice = document.documentElement;
-  radice.classList.add('pronto');
   const numero = document.body.dataset.wa;
   const linkWa = (t) => 'https://wa.me/' + numero + '?text=' + encodeURIComponent(t);
   const curva = 'cubic-bezier(.2,.7,.1,1)';
@@ -49,9 +48,34 @@
     gruppi.get(bersaglio).push(el);
   });
   const io = new IntersectionObserver((v) => v.forEach((e) => { if (e.isIntersecting) { gruppi.get(e.target).forEach((el) => el.classList.add('visto')); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -10% 0px' });
-  gruppi.forEach((_, b) => io.observe(b));
-  // La pagina era nascosta (classe «prepara» messa nell'head) finché le entrate non erano pronte: così il testo non si vede due volte
-  radice.classList.remove('prepara');
+
+  // La pagina resta nascosta (classe «prepara» messa nell'head) finché le entrate e i caratteri non sono pronti:
+  // su iPhone il titolo compariva col carattere di riserva e poi cambiava, e sembrava animarsi due volte.
+  const aspetta = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  const caratteri = document.fonts && document.fonts.load
+    ? Promise.all(['400 1em "Bodoni Moda"', '400 1em "Host Grotesk"'].map((f) => document.fonts.load(f))).catch(() => {})
+    : Promise.resolve();
+  let svelata = false;
+  const svela = () => {
+    if (svelata) return; svelata = true;
+    radice.classList.add('pronto', 'caratteri'); radice.classList.remove('prepara');
+    gruppi.forEach((_, b) => io.observe(b));
+  };
+  // Entrata col nome (solo home, prima visita della sessione): il nome si scrive, poi il velo sale e la pagina entra
+  const ing = $('#ingresso');
+  if (ing && !ridotto && !radice.classList.contains('senza-ingresso')) {
+    try { sessionStorage.setItem('ingresso', '1'); } catch { /* niente */ }
+    radice.classList.remove('prepara'); // sotto il velo la pagina si può preparare
+    let via = false;
+    const alza = () => { if (via) return; via = true; svela(); ing.classList.add('via'); setTimeout(() => ing.remove(), 900); };
+    ing.addEventListener('click', alza);
+    Promise.race([document.fonts && document.fonts.load ? document.fonts.load('400 1em "Bodoni Moda"').catch(() => {}) : null, aspetta(900)])
+      .then(() => { radice.classList.add('caratteri'); return aspetta(1250); }).then(alza);
+    setTimeout(alza, 3200);
+  } else {
+    ing?.remove();
+    Promise.race([caratteri, aspetta(1200)]).then(svela);
+  }
 
   // Prima e dopo: si trascina la linea; all'entrata la maniglia si muove da sola una volta per far capire il gesto
   $$('.confronto').forEach((c) => {

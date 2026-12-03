@@ -1,4 +1,4 @@
-@font-face { font-family: 'Bodoni Moda'; src: url(font/bodoni-moda-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Bodoni Moda'; src: url(font/bodoni-moda-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: block; }
 @font-face { font-family: 'Host Grotesk'; src: url(font/host-grotesk-latin-300-normal.woff2) format('woff2'); font-weight: 300; font-display: swap; }
 @font-face { font-family: 'Host Grotesk'; src: url(font/host-grotesk-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
 @font-face { font-family: 'Host Grotesk'; src: url(font/host-grotesk-latin-500-normal.woff2) format('woff2'); font-weight: 500; font-display: swap; }
@@ -545,7 +545,6 @@ header { view-transition-name: testata; }
 .wa-fisso { view-transition-name: wa-fisso; }
 ::view-transition-old(root) { animation: .2s var(--morbido) both pagina-via; }
 ::view-transition-new(root) { animation: .32s var(--morbido) both pagina-arriva; }
-::view-transition-group(foto-servizio) { animation-duration: .45s; animation-timing-function: var(--morbido); }
 @keyframes pagina-via { to { opacity: 0; } }
 @keyframes pagina-arriva { from { opacity: 0; } }
 
@@ -601,6 +600,18 @@ header { view-transition-name: testata; }
 
 /* La pagina compare una volta sola: resta nascosta finché le entrate non sono pronte (classe messa nell'head, tolta da comune.js) */
 .prepara main, .prepara .piede { visibility: hidden; }
+/* Entrata col nome: solo sulla home e solo alla prima visita. La firma parte quando il carattere è pronto, così non cambia a metà. */
+.senza-ingresso .ingresso { display: none; }
+/* Raccolta delle guide: righe grandi da toccare, titolo e una riga sotto */
+.guide-raccolta { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; }
+.guide-raccolta a { display: grid; gap: 4px; padding: 18px 20px; border: 1px solid var(--filo); border-radius: var(--raggio); background: #fff; color: var(--nero); text-decoration: none; transition: border-color .25s var(--morbido), transform .25s var(--morbido); }
+.guide-raccolta b { font-family: var(--serif); font-weight: 400; font-size: 22px; line-height: 1.25; }
+.guide-raccolta span { color: var(--grigio); font-size: 16px; }
+@media (hover: hover) { .guide-raccolta a:hover { border-color: var(--nero); transform: translateY(-2px); } }
+.ingresso { cursor: pointer; }
+.ingresso .firma { animation-play-state: paused; }
+.caratteri .ingresso .firma { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) { .ingresso { display: none; } }
 
 /* Zoom a tutto schermo: frecce tonde a metà altezza, chiudi tondo, foto stabile mentre si ingrandisce */
 .lb { position: fixed; inset: 0; z-index: 60; background: rgba(12,12,12,.94); display: grid; grid-template-rows: auto 1fr auto; color: #fff; padding-top: env(safe-area-inset-top, 0px); overscroll-behavior: contain; touch-action: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
