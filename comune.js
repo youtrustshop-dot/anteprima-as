@@ -38,7 +38,7 @@
     el.dataset.entra = tipo;
     el.style.setProperty('--i', [...el.parentElement.children].filter((c) => c.matches(sel)).indexOf(el));
   });
-  segna('.confronto, .coppia, .griglia figure, .servizio-foto, .chi .lei, .collage img, .striscia figure, .studio-grande, .montaggio, .dove-foto, .contatto .lei', 'foto');
+  segna('.pd, .coppia, .griglia figure, .servizio-foto, .chi .lei, .collage img, .striscia figure, .studio-grande, .montaggio, .dove-foto, .contatto .lei', 'foto');
   segna('main .testa > p, main .due-col .testa > p, .voce, .servizio > h3, .servizio > p, .servizio > .link, .domanda, .impegni li, .misure li, main .azioni, .pd-nota, .citazione, .dove-righe > :not(h2), .contatto-testo > :not(h1), .contatto-racconto > *, .preventivo-wa > *', 'testo');
 
   const gruppi = new Map();
@@ -248,17 +248,27 @@
     ['gesturestart', 'gesturechange'].forEach((ev) => document.addEventListener(ev, (e) => { if (!lb.hidden) e.preventDefault(); }, { passive: false }));
   }
 
-  // Cerchio WhatsApp: compare quando il bottone della prima schermata esce dallo schermo, sparisce sul piede,
+  // Contatto WhatsApp fisso (pillola «Scrivimi» dal 3/12 sera): compare quando il bottone della prima schermata esce dallo schermo, sparisce sul piede,
   // con la tastiera aperta e nella galleria; porta il messaggio della sezione che si sta guardando.
   const fisso = $('#wa-fisso');
   const primo = $('main .bottone[data-wa]');
   const piedePag = $('.piede');
-  let primoVisto = !!primo, piedeVisto = false, campo = false;
+  let primoVisto = !!primo, piedeVisto = false, campo = false, sopraBottone = false;
   function aggiornaFisso() {
     if (!fisso) return;
-    const su = !primoVisto && !piedeVisto && !aperta && !campo && (primo || scrollY > innerHeight * 0.4);
+    const su = !primoVisto && !piedeVisto && !aperta && !campo && !sopraBottone && (primo || scrollY > innerHeight * 0.4);
     fisso.classList.toggle('su', !!su);
   }
+  // La pillola «Scrivimi» è più larga del cerchio di prima (3/12 sera): si fa da parte mentre sotto passa un bottone
+  // o un link della pagina, o le parole prima e dopo sotto le foto, così non ne copre mai la scritta. La zona si misura sul posto fisso, non sull'animazione.
+  const sottoFisso = $$('main .bottone, main .link, main .pd-dida span, main .pd-sotto');
+  const controllaSotto = () => {
+    if (!fisso || !sottoFisso.length) return;
+    const cs = getComputedStyle(fisso), m = 8;
+    const destra = innerWidth - parseFloat(cs.right) + m, basso = innerHeight - parseFloat(cs.bottom) + m;
+    const sinistra = destra - fisso.offsetWidth - 2 * m, alto = basso - fisso.offsetHeight - 2 * m;
+    sopraBottone = sottoFisso.some((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > sinistra && r.left < destra && r.bottom > alto && r.top < basso; });
+  };
   if (fisso) {
     if (primo) new IntersectionObserver((v) => { primoVisto = v[0].isIntersecting || v[0].boundingClientRect.top > 0; aggiornaFisso(); }).observe(primo);
     if (piedePag) new IntersectionObserver((v) => { piedeVisto = v[0].isIntersecting; aggiornaFisso(); }).observe(piedePag);
@@ -308,6 +318,7 @@
     if (fisso && !aperta) {
       const m = messaggioInVista();
       if (m && m !== ultimo) { ultimo = m; fisso.href = linkWa(m); fisso.dataset.wa = m; }
+      controllaSotto();
       aggiornaFisso();
     }
   };
