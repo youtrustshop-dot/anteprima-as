@@ -816,3 +816,15 @@ main:focus { outline: none; }
 ::view-transition-new(testata) { animation: none; }
 /* il pannello aperto sta fuori dal riquadro della testata: il sipario parte da un taglio che lo comprende (-100vh sotto) */
 @keyframes testata-su { from { clip-path: inset(0 0 -100vh 0); } to { clip-path: inset(0 0 100% 0); } }
+
+/* Cambio pagina (3/12 notte, Giuseppe: «un leggerissimo effetto quando apro una nuova pagina»): la pagina nuova entra
+   salendo di 14 px mentre sfuma, lenta e morbida. Testata e pillola «Scrivimi» restano ferme (hanno un loro nome). */
+::view-transition-new(root) { animation: .55s cubic-bezier(.2, .7, .2, 1) .04s both pagina-arriva; }
+@keyframes pagina-arriva { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-new(root) { animation: none; } }
+
+/* Niente pagina più larga dello schermo (4/12): su sopracciglia «Dermopigmentazione» nel titolo superava il telefono di 3 px,
+   la pagina si allargava e il browser annullava la dissolvenza tra le pagine (entrando e uscendo da sopracciglia).
+   Titolo con una parola lunga un filo più piccolo sul telefono; e nessuna colonna si allarga per una parola. */
+.intro h1.titolo-lungo { font-size: clamp(26px, 8.4vw, 72px); } /* 26 px sui telefoni piccoli (320 px, iPhone SE) */
+.pagina-apertura > *, .intro { min-width: 0; }
