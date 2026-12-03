@@ -784,8 +784,10 @@ html.lb-aperta, html.lb-aperta body { background: #0c0c0c; }
 }
 
 /* Tocchi (3/12 notte, Giuseppe): niente riquadro grigio di Safari quando si tocca un link o un bottone (sembrava un errore,
-   ed è lo stesso di Morgana). Ogni tocco ha un segno suo: la voce del menu fa entrare un trattino sottile, il bottone Menu
-   sfuma un attimo, i bottoni si stringono di poco, i link schiariscono. */
+   ed è lo stesso di Morgana). Ogni tocco ha un segno suo: sotto la voce del menu si disegna piano una linea sottile, il bottone
+   Menu sfuma un attimo, i bottoni si stringono di poco, i link schiariscono.
+   Terzo video (3/12 notte): il trattino che entrava prima della voce spingeva la parola a destra, al rilascio tornava e poi
+   ripartiva: sembrava che la voce si spezzasse. Ora la parola resta ferma e si muove solo la linea, lenta, senza :active. */
 html, a, button, summary, label, input, [role="button"] { -webkit-tap-highlight-color: transparent; }
 .menu-btn { transition: opacity .2s var(--morbido); }
 .menu-btn:active { opacity: .45; }
@@ -794,12 +796,13 @@ html, a, button, summary, label, input, [role="button"] { -webkit-tap-highlight-
 .link, .piede a, .prove a, .righe-piede a { transition: opacity .18s var(--morbido); }
 .link:active, .piede a:active, .prove a:active, .righe-piede a:active { opacity: .55; }
 @media (max-width: 899px) {
-  #nav a::before { content: ''; display: inline-block; vertical-align: middle; width: 0; height: 1px; margin-right: 0; background: currentColor; transition: width .2s var(--morbido), margin-right .2s var(--morbido); }
-  #nav a:active::before, #nav a.premuta::before { width: 18px; margin-right: 12px; }
+  #nav a { position: relative; }
+  #nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--nero); transform: scaleX(0); transform-origin: left center; transition: transform .45s cubic-bezier(.25, .1, .25, 1); }
+  #nav a.premuta::after { transform: scaleX(1); }
   /* voci più pronte all'apertura: «Preventivo sposa» arrivava per ultima con un ritardo che si notava (video del 3/12) */
   #nav.aperta a { transition-delay: calc(var(--i, 0) * 28ms + 40ms); }
 }
-@media (prefers-reduced-motion: reduce) { #nav a::before { transition: none; } .bottone:active { transform: none; } }
+@media (prefers-reduced-motion: reduce) { #nav a::after { transition: none; } .bottone:active { transform: none; } }
 
 /* Tastiera (3/12 notte, audit di accessibilità): link «Vai al contenuto», nascosto finché non arriva il focus */
 .salta { position: absolute; left: 12px; top: -80px; z-index: 100; background: var(--nero); color: #fff; padding: 12px 18px; border-radius: 999px; font: 500 15px var(--sans); text-decoration: none; transition: top .2s var(--morbido); }
@@ -809,7 +812,7 @@ main:focus { outline: none; }
 /* Dal menu a un'altra pagina (3/12 notte, secondo video di Giuseppe): il pannello del menu sale come un sipario mentre
    sotto entra la pagina nuova, come il velo dell'entrata in home. Prima il pannello restava bianco e vuoto per un attimo.
    Nei cambi pagina normali la testata vecchia e la nuova sono uguali: il sipario c'è ma non si vede. */
-::view-transition-old(testata) { animation: .42s var(--morbido) both testata-su; }
+::view-transition-old(testata) { animation: .6s cubic-bezier(.45, 0, .2, 1) both testata-su; }
 ::view-transition-new(testata) { animation: none; }
 /* il pannello aperto sta fuori dal riquadro della testata: il sipario parte da un taglio che lo comprende (-100vh sotto) */
 @keyframes testata-su { from { clip-path: inset(0 0 -100vh 0); } to { clip-path: inset(0 0 100% 0); } }
