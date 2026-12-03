@@ -782,3 +782,23 @@ html.lb-aperta, html.lb-aperta body { background: #0c0c0c; }
   .chi .lei img { width: min(100%, calc(86vh * var(--r))); max-height: none; }
   .pagina-apertura .intro-foto--alta img { width: min(100%, calc(82vh * var(--r))); max-height: none; }
 }
+
+/* Tocchi (3/12 notte, Giuseppe): niente riquadro grigio di Safari quando si tocca un link o un bottone (sembrava un errore,
+   ed è lo stesso di Morgana). Ogni tocco ha un segno suo: la voce del menu fa entrare un trattino sottile, il bottone Menu
+   sfuma un attimo, i bottoni si stringono di poco, i link schiariscono. */
+html, a, button, summary, label, input, [role="button"] { -webkit-tap-highlight-color: transparent; }
+.menu-btn { transition: opacity .2s var(--morbido); }
+.menu-btn:active { opacity: .45; }
+.bottone { transition: background .25s, color .25s, transform .18s var(--morbido); }
+.bottone:active { transform: scale(.97); }
+.link, .piede a, .prove a, .righe-piede a { transition: opacity .18s var(--morbido); }
+.link:active, .piede a:active, .prove a:active, .righe-piede a:active { opacity: .55; }
+@media (max-width: 899px) {
+  #nav a::before { content: ''; display: inline-block; vertical-align: middle; width: 0; height: 1px; margin-right: 0; background: currentColor; transition: width .26s var(--morbido), margin-right .26s var(--morbido); }
+  #nav a:active::before, #nav a.premuta::before { width: 18px; margin-right: 12px; }
+  /* voci più pronte all'apertura: «Preventivo sposa» arrivava per ultima con un ritardo che si notava (video del 3/12) */
+  #nav.aperta a { transition-delay: calc(var(--i, 0) * 28ms + 40ms); }
+  /* uscita verso un'altra pagina: le voci spariscono prima del cambio pagina */
+  #nav.aperta.esce a { opacity: 0; transform: none; transition: opacity .13s ease-out; transition-delay: 0s; }
+}
+@media (prefers-reduced-motion: reduce) { #nav a::before { transition: none; } .bottone:active { transform: none; } }

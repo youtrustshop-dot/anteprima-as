@@ -16,10 +16,20 @@
   if (menu && nav) {
     $$('a', nav).forEach((a, i) => a.style.setProperty('--i', i));
     const velo = document.createElement('div'); velo.className = 'velo-menu'; document.body.appendChild(velo);
-    const chiudi = () => { nav.classList.remove('aperta'); velo.classList.remove('su'); menu.setAttribute('aria-expanded', 'false'); menu.textContent = 'Menu'; };
+    const chiudi = () => { nav.classList.remove('aperta', 'esce'); $$('.premuta', nav).forEach((x) => x.classList.remove('premuta')); velo.classList.remove('su'); menu.setAttribute('aria-expanded', 'false'); menu.textContent = 'Menu'; };
     menu.addEventListener('click', () => { const a = !nav.classList.contains('aperta'); nav.classList.toggle('aperta', a); velo.classList.toggle('su', a); menu.setAttribute('aria-expanded', String(a)); menu.textContent = a ? 'Chiudi' : 'Menu'; });
     velo.addEventListener('click', chiudi);
-    $$('a', nav).forEach((a) => a.addEventListener('click', () => { if (new URL(a.href, location.href).pathname === location.pathname) chiudi(); }));
+    // Voce verso un'altra pagina (3/12 notte, video di Giuseppe): la voce toccata fa entrare il suo trattino, poi tutte le
+    // voci spariscono e solo allora la pagina cambia. Prima le voci sfumavano sopra il titolo della pagina nuova.
+    $$('a', nav).forEach((a) => a.addEventListener('click', (e) => {
+      if (new URL(a.href, location.href).pathname === location.pathname) { chiudi(); return; }
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || ridotto) return;
+      e.preventDefault(); a.classList.add('premuta');
+      setTimeout(() => nav.classList.add('esce'), 140);
+      setTimeout(() => { location.href = a.href; }, 270);
+    }));
+    // su iPhone lo stato «premuto» (:active) si vede solo se la pagina ascolta i tocchi
+    document.addEventListener('touchstart', () => {}, { passive: true });
     // tornando indietro, la pagina ripresa dalla memoria del browser non deve avere il menu ancora aperto
     addEventListener('pageshow', (e) => { if (!e.persisted || !nav.classList.contains('aperta')) return; const r = document.documentElement; r.classList.add('subito'); chiudi(); requestAnimationFrame(() => requestAnimationFrame(() => r.classList.remove('subito'))); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('aperta')) { chiudi(); menu.focus(); } });
@@ -169,8 +179,18 @@
       const da = mini(n).getBoundingClientRect();
       await pronta(foto[n].dataset.piena);
       [lb, grande, ...$$('.lb-alto, .lb-basso, .lb-freccia', lb)].forEach((el) => el.getAnimations?.().forEach((x) => x.cancel()));
-      scrivi(n); azzera(false); blocca();
+      scrivi(n);
+      // Tremolio alla prima apertura (3/12 notte): la foto grande non era ancora pronta nell'elemento quando se ne misurava
+      // la posizione, e lo zoom partiva da misure sbagliate. Tornando sulla pagina era già in memoria e non succedeva.
+      // Ora si aspetta che sia pronta (al massimo 400 ms) prima di misurare.
+      await Promise.race([grande.decode ? grande.decode().catch(() => {}) : 0, aspetta(400)]);
+      azzera(false); blocca();
+      // foto e fondo invisibili per due fotogrammi: su iPhone il blocco della pagina può muovere le barre di Safari e
+      // cambiare l'altezza dello schermo; si misura a schermo fermo e solo allora parte lo zoom
+      grande.style.opacity = '0'; lb.style.backgroundColor = 'rgba(12,12,12,0)';
       lb.hidden = false; lb.classList.add('entra');
+      await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
+      grande.style.opacity = ''; lb.style.backgroundColor = '';
       const a = grande.getBoundingClientRect();
       if (a.width && da.width) {
         const s = da.width / a.width, dx = da.left + da.width / 2 - (a.left + a.width / 2), dy = da.top + da.height / 2 - (a.top + a.height / 2);
@@ -209,9 +229,11 @@
       const uscitaDida = anima(dida, [{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' });
       await uscita.finished; await caricata;
       scala = 1; tx = 0; ty = 0; grande.style.transition = 'none'; grande.style.transform = ''; grande.style.opacity = '';
+      // la foto nuova entra quando è pronta nell'elemento, così non compare a metà corsa
+      scrivi(n); await Promise.race([grande.decode ? grande.decode().catch(() => {}) : 0, aspetta(300)]);
       const entrata = anima(grande, [{ transform: `translateX(${dir * 22}%)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 300 });
       anima(dida, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 60, fill: 'backwards' });
-      scrivi(n); uscita.cancel?.(); uscitaDida.cancel?.();
+      uscita.cancel?.(); uscitaDida.cancel?.();
       await entrata.finished;
       precarica(n); occupato = false;
     };
