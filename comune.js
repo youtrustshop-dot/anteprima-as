@@ -49,11 +49,26 @@
     if (!gruppi.has(bersaglio)) gruppi.set(bersaglio, []);
     gruppi.get(bersaglio).push(el);
   });
-  const io = new IntersectionObserver((v) => v.forEach((e) => { if (e.isIntersecting) { gruppi.get(e.target).forEach((el) => el.classList.add('visto')); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+  // Una foto che entra scorrendo si scopre quando è pronta (al massimo 450 ms di attesa): prima si scopriva il riquadro
+  // vuoto e la foto compariva dopo (Giuseppe, 3/12 notte, sposa e contatti).
+  const io = new IntersectionObserver((v) => v.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const els = gruppi.get(e.target); io.unobserve(e.target);
+    pronte(els).then(() => els.forEach((el) => el.classList.add('visto')));
+  }), { threshold: 0, rootMargin: '0px 0px -10% 0px' });
 
   // La pagina resta nascosta (classe «prepara» messa nell'head) finché le entrate e i caratteri non sono pronti:
   // su iPhone il titolo compariva col carattere di riserva e poi cambiava, e sembrava animarsi due volte.
   const aspetta = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  const pronte = (els) => {
+    const foto = els.flatMap((el) => (el.tagName === 'IMG' ? [el] : [...el.querySelectorAll('img')]));
+    if (!foto.length) return Promise.resolve();
+    return Promise.race([Promise.all(foto.map((i) => { if (i.loading === 'lazy') i.loading = 'eager'; return i.decode ? i.decode().catch(() => {}) : 0; })), aspetta(450)]);
+  };
+  // Le foto pigre partono quando mancano una schermata e mezza: su iPhone il caricamento pigro partiva tardi
+  // e la foto arrivava mentre ci si scorreva sopra.
+  const vicine = new IntersectionObserver((v) => v.forEach((e) => { if (e.isIntersecting) { e.target.loading = 'eager'; vicine.unobserve(e.target); } }), { rootMargin: '0px 0px 150% 0px' });
+  $$('img[loading="lazy"]').forEach((i) => vicine.observe(i));
   const caratteri = document.fonts && document.fonts.load
     ? Promise.all(['400 1em "Bodoni Moda"', '400 1em "Host Grotesk"'].map((f) => document.fonts.load(f))).catch(() => {})
     : Promise.resolve();

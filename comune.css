@@ -432,15 +432,17 @@ header { position: sticky; }
 .foto, .confronto, .coppia-foto img, .griglia img, .intro-foto, .intro-foto img, .chi .lei, .chi .lei img, .collage img, .servizio-foto, .striscia img, .montaggio img, .apertura figure { border-radius: var(--raggio); }
 .intro-foto { overflow: hidden; }
 .intro-foto img { height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-.intro-foto--alta img { aspect-ratio: auto; }
+/* «aspect-ratio: auto» da solo cancellava le misure width/height della foto: finché la foto non arrivava aveva altezza zero
+   e la pagina saltava (PageSpeed, sposa: CLS 0,383). --r è il rapporto della foto, scritto da rifinitura.cjs su ogni <img>. */
+.intro-foto--alta img { aspect-ratio: auto var(--r); }
 .intro-foto--larga img { aspect-ratio: 4 / 3; }
-.chi .lei img { aspect-ratio: auto; height: auto; object-fit: initial; }
-.chi .lei--grande img { aspect-ratio: auto; }
+.chi .lei img { aspect-ratio: auto var(--r); height: auto; object-fit: initial; }
+.chi .lei--grande img { aspect-ratio: auto var(--r); }
 
 /* Mosaico: colonne con le proporzioni vere delle foto, nessun ritaglio */
 .griglia { display: block; columns: 2; column-gap: 8px; }
 .griglia figure, .griglia figure:nth-child(3n) { break-inside: avoid; margin: 0 0 8px; grid-column: auto; }
-.griglia img, .griglia figure:nth-child(3n) img { aspect-ratio: auto; height: auto; object-fit: initial; width: 100%; }
+.griglia img, .griglia figure:nth-child(3n) img { aspect-ratio: auto var(--r); height: auto; object-fit: initial; width: 100%; }
 .griglia figcaption { font-size: 15px; color: var(--servizio); padding: 6px 2px 4px; }
 @media (min-width: 900px) { .griglia { columns: 3; column-gap: 14px; } .griglia figure { margin-bottom: 14px; } }
 
@@ -772,3 +774,11 @@ nav a[aria-current="page"] { text-underline-offset: 0.3em; text-decoration-thick
 /* Galleria aperta (Giuseppe, 3/12): su iPhone, con la pagina bloccata e le barre di Safari che cambiano altezza,
    restavano strisce bianche sopra e sotto il velo scuro. Mentre la galleria è aperta il fondo della pagina è scuro come il velo. */
 html.lb-aperta, html.lb-aperta body { background: #0c0c0c; }
+
+/* Computer (3/12 notte): le foto alte con «width: auto» e un'altezza massima avevano altezza zero finché non arrivavano,
+   e la pagina saltava. La larghezza ora si calcola dal rapporto della foto (--r) e dall'altezza massima, così lo spazio
+   è giusto dal primo fotogramma e la foto non si deforma. */
+@media (min-width: 900px) {
+  .chi .lei img { width: min(100%, calc(86vh * var(--r))); max-height: none; }
+  .pagina-apertura .intro-foto--alta img { width: min(100%, calc(82vh * var(--r))); max-height: none; }
+}
