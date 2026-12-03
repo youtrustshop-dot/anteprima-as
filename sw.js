@@ -1,7 +1,8 @@
-// Le pagine principali restano sul telefono: si aprono subito e intanto si aggiornano. Versione v=mx7cs870.
-const VERSIONE = 'v=mx7cs870', CACHE = 'as-' + VERSIONE, FOTO = 'as-foto';
-const PAGINE = ["./","index.html","sopracciglia.html","labbra.html","sposa.html","domande.html","contatti.html","guide.html"];
-self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PAGINE)).catch(() => {})); });
+// Le pagine principali restano sul telefono: si aprono subito e intanto si aggiornano. Versione v=mx7e8kjb.
+const VERSIONE = 'v=mx7e8kjb', CACHE = 'as-' + VERSIONE, FOTO = 'as-foto';
+const PAGINE = ["./","index.html","sopracciglia.html","labbra.html","sposa.html","domande.html","contatti.html","guide.html","offline.html","guida-guarigione.html","guida-guarigione-labbra.html","guida-ritocco.html"];
+// una pagina alla volta: se una manca, le altre restano salvate (addAll è tutto o niente)
+self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => Promise.all(PAGINE.map((p) => c.add(p).catch(() => {}))))); });
 self.addEventListener('activate', (e) => e.waitUntil((async () => { for (const k of await caches.keys()) if (k !== CACHE && k !== FOTO) await caches.delete(k); await self.clients.claim(); })()));
 const chiave = (u) => (u.pathname.endsWith('/') ? u.pathname + 'index.html' : u.pathname);
 self.addEventListener('fetch', (e) => {
@@ -13,7 +14,8 @@ self.addEventListener('fetch', (e) => {
       const salvata = await c.match(k, { ignoreSearch: true });
       const rete = fetch(q).then((r) => { if (r.ok && r.type === 'basic') c.put(k, r.clone()); return r; });
       if (salvata) { e.waitUntil(rete.catch(() => {})); return salvata; }
-      return rete;
+      // senza rete e pagina mai aperta: la pagina «Sei senza rete» con le guide che restano sul telefono
+      return rete.catch(async () => (await c.match('offline.html')) || Response.error());
     })());
   } else if (u.pathname.includes('/img/')) {
     e.respondWith(caches.open(FOTO).then(async (c) => (await c.match(q)) || fetch(q).then((r) => { if (r.ok) c.put(q, r.clone()); return r; })));
