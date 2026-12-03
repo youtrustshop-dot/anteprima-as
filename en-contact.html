@@ -131,11 +131,13 @@ Promise.race([document.fonts && document.fonts.load ? document.fonts.load('400 1
 setTimeout(alza, 3200);
 } else {
 ing?.remove();
+let arrivo = radice.classList.contains('senza-ingresso');
+try { const n = performance.getEntriesByType('navigation')[0]; if (n && n.type === 'reload') arrivo = false; } catch { /* niente */ }
 Promise.all([Promise.race([caratteri, aspetta(250)]), window.__arrivo || null]).then(([, vt]) => {
-if (vt && vt.finished) {
+if ((vt && vt.finished) || arrivo) {
 radice.classList.add('subito');
 const fine = () => setTimeout(() => radice.classList.remove('subito'), 80);
-vt.finished.then(fine, fine);
+if (vt && vt.finished) vt.finished.then(fine, fine); else setTimeout(fine, 700);
 }
 svela();
 });
@@ -339,9 +341,6 @@ aggiornaFisso();
 addEventListener('scroll', () => { if (!attesa) { attesa = true; requestAnimationFrame(aggiorna); } }, { passive: true });
 addEventListener('resize', aggiorna); aggiorna();
 if ('serviceWorker' in navigator && isSecureContext && location.protocol !== 'file:' && !(navigator.connection && navigator.connection.saveData)) {
-const daMemoria = !!navigator.serviceWorker.controller; let toccato = false;
-['pointerdown', 'keydown', 'scroll'].forEach((t) => addEventListener(t, () => { toccato = true; }, { once: true, passive: true }));
-navigator.serviceWorker.addEventListener('controllerchange', () => { if (daMemoria && !toccato && performance.now() < 6000) location.reload(); });
 addEventListener('load', () => setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => {}), 1200));
 }
 })();</script>

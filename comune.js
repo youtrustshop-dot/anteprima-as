@@ -76,11 +76,14 @@
     ing?.remove();
     // Arrivando da un'altra pagina con la dissolvenza: niente entrate per quello che è già in vista.
     // Safari, a fine dissolvenza, rifaceva da capo le animazioni partite durante la dissolvenza: il testo si vedeva salire due volte.
+    // L'arrivo si riconosce anche senza l'evento della dissolvenza (3/12 sera): seconda pagina della visita, e non una ricarica.
+    let arrivo = radice.classList.contains('senza-ingresso');
+    try { const n = performance.getEntriesByType('navigation')[0]; if (n && n.type === 'reload') arrivo = false; } catch { /* niente */ }
     Promise.all([Promise.race([caratteri, aspetta(250)]), window.__arrivo || null]).then(([, vt]) => {
-      if (vt && vt.finished) {
+      if ((vt && vt.finished) || arrivo) {
         radice.classList.add('subito');
         const fine = () => setTimeout(() => radice.classList.remove('subito'), 80);
-        vt.finished.then(fine, fine);
+        if (vt && vt.finished) vt.finished.then(fine, fine); else setTimeout(fine, 700);
       }
       svela();
     });
@@ -307,12 +310,10 @@
   addEventListener('scroll', () => { if (!attesa) { attesa = true; requestAnimationFrame(aggiorna); } }, { passive: true });
   addEventListener('resize', aggiorna); aggiorna();
 
-  // Memoria sul telefono (sw.js): dalla seconda pagina in poi tutto si apre dalla memoria. Se una pubblicazione nuova
-  // arriva mentre la pagina è appena aperta e mostrava la versione vecchia, si ricarica una volta, prima che si tocchi qualcosa.
+  // Memoria sul telefono (sw.js): dalla seconda pagina in poi tutto si apre dalla memoria e intanto si aggiorna.
+  // Niente ricarica automatica quando arriva una pubblicazione nuova (3/12 sera): ricaricando, il titolo saliva due volte.
+  // La versione nuova si vede dalla pagina dopo.
   if ('serviceWorker' in navigator && isSecureContext && location.protocol !== 'file:' && !(navigator.connection && navigator.connection.saveData)) {
-    const daMemoria = !!navigator.serviceWorker.controller; let toccato = false;
-    ['pointerdown', 'keydown', 'scroll'].forEach((t) => addEventListener(t, () => { toccato = true; }, { once: true, passive: true }));
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (daMemoria && !toccato && performance.now() < 6000) location.reload(); });
     addEventListener('load', () => setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => {}), 1200));
   }
 })();
