@@ -16,17 +16,17 @@
   if (menu && nav) {
     $$('a', nav).forEach((a, i) => a.style.setProperty('--i', i));
     const velo = document.createElement('div'); velo.className = 'velo-menu'; document.body.appendChild(velo);
-    const chiudi = () => { nav.classList.remove('aperta', 'esce'); $$('.premuta', nav).forEach((x) => x.classList.remove('premuta')); velo.classList.remove('su'); menu.setAttribute('aria-expanded', 'false'); menu.textContent = 'Menu'; };
+    const chiudi = () => { nav.classList.remove('aperta'); $$('.premuta', nav).forEach((x) => x.classList.remove('premuta')); velo.classList.remove('su'); menu.setAttribute('aria-expanded', 'false'); menu.textContent = 'Menu'; };
     menu.addEventListener('click', () => { const a = !nav.classList.contains('aperta'); nav.classList.toggle('aperta', a); velo.classList.toggle('su', a); menu.setAttribute('aria-expanded', String(a)); menu.textContent = a ? 'Chiudi' : 'Menu'; });
     velo.addEventListener('click', chiudi);
-    // Voce verso un'altra pagina (3/12 notte, video di Giuseppe): la voce toccata fa entrare il suo trattino, poi tutte le
-    // voci spariscono e solo allora la pagina cambia. Prima le voci sfumavano sopra il titolo della pagina nuova.
+    // Voce verso un'altra pagina (3/12 notte, due video di Giuseppe): la voce toccata fa entrare il suo trattino e poi la
+    // pagina cambia; nel cambio il pannello del menu sale come un sipario mentre entra la pagina nuova (CSS «testata-su»).
+    // Prima le voci sfumavano sul titolo nuovo, e poi il pannello restava bianco e vuoto per un attimo.
     $$('a', nav).forEach((a) => a.addEventListener('click', (e) => {
       if (new URL(a.href, location.href).pathname === location.pathname) { chiudi(); return; }
       if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || ridotto) return;
       e.preventDefault(); a.classList.add('premuta');
-      setTimeout(() => nav.classList.add('esce'), 140);
-      setTimeout(() => { location.href = a.href; }, 270);
+      setTimeout(() => { location.href = a.href; }, 160);
     }));
     // tastiera: se il focus esce dalla testata a menu aperto, il menu si chiude (non resta aperto sopra una pagina coperta)
     const testa = menu.closest('header');
