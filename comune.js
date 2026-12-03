@@ -61,7 +61,9 @@
   const svela = () => {
     if (svelata) return; svelata = true;
     radice.classList.add('pronto', 'caratteri'); radice.classList.remove('prepara');
-    gruppi.forEach((_, b) => io.observe(b));
+    // quello che è già in vista entra subito, senza aspettare il controllo che arriva un fotogramma dopo: la pagina si
+    // componeva in due tempi (prima foto e stelle, poi titolo e bottone) e si vedeva un lampo (video di Giuseppe, 3/12)
+    gruppi.forEach((els, b) => { const r = b.getBoundingClientRect(); if ((r.width || r.height) && r.bottom > 0 && r.top < innerHeight * 0.9) els.forEach((el) => el.classList.add('visto')); else io.observe(b); });
   };
   // Entrata col nome (solo home, prima visita della sessione): il nome si scrive, poi il velo sale e la pagina entra
   const ing = $('#ingresso');
@@ -79,16 +81,16 @@
     // Arrivando da un'altra pagina con la dissolvenza: niente entrate per quello che è già in vista.
     // Safari, a fine dissolvenza, rifaceva da capo le animazioni partite durante la dissolvenza: il testo si vedeva salire due volte.
     // L'arrivo si riconosce anche senza l'evento della dissolvenza (3/12 sera): seconda pagina della visita, e non una ricarica.
-    let arrivo = radice.classList.contains('senza-ingresso');
-    try { const n = performance.getEntriesByType('navigation')[0]; if (n && n.type === 'reload') arrivo = false; } catch { /* niente */ }
-    Promise.all([Promise.race([caratteri, aspetta(250)]), window.__arrivo || null]).then(([, vt]) => {
-      if ((vt && vt.finished) || arrivo) {
-        radice.classList.add('subito');
-        const fine = () => setTimeout(() => radice.classList.remove('subito'), 80);
-        if (vt && vt.finished) vt.finished.then(fine, fine); else setTimeout(fine, 700);
-      }
+    // Arrivo da un'altra pagina (classe «arrivo» messa nella testata, mai su una ricarica): niente pagina nascosta, niente
+    // attese, niente transizioni. Tutto quello che è in vista è già al suo posto al primo fotogramma; le entrate tornano
+    // per le parti che si scoprono scorrendo, dopo la dissolvenza tra le pagine.
+    if (radice.classList.contains('arrivo')) {
       svela();
-    });
+      const fine = () => setTimeout(() => radice.classList.remove('subito', 'arrivo'), 80);
+      Promise.resolve(window.__arrivo).then((vt) => { if (vt && vt.finished) vt.finished.then(fine, fine); else setTimeout(fine, 700); });
+    } else {
+      Promise.race([caratteri, aspetta(250)]).then(svela); // prima pagina della visita o ricarica: le entrate si vedono
+    }
   }
 
   // Prima e dopo: si trascina la linea; all'entrata la maniglia si muove da sola una volta per far capire il gesto

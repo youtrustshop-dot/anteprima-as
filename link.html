@@ -68,7 +68,7 @@ let svelata = false;
 const svela = () => {
 if (svelata) return; svelata = true;
 radice.classList.add('pronto', 'caratteri'); radice.classList.remove('prepara');
-gruppi.forEach((_, b) => io.observe(b));
+gruppi.forEach((els, b) => { const r = b.getBoundingClientRect(); if ((r.width || r.height) && r.bottom > 0 && r.top < innerHeight * 0.9) els.forEach((el) => el.classList.add('visto')); else io.observe(b); });
 };
 const ing = $('#ingresso');
 if (ing && !ridotto && !radice.classList.contains('senza-ingresso')) {
@@ -82,16 +82,13 @@ Promise.race([document.fonts && document.fonts.load ? document.fonts.load('400 1
 setTimeout(alza, 3200);
 } else {
 ing?.remove();
-let arrivo = radice.classList.contains('senza-ingresso');
-try { const n = performance.getEntriesByType('navigation')[0]; if (n && n.type === 'reload') arrivo = false; } catch { /* niente */ }
-Promise.all([Promise.race([caratteri, aspetta(250)]), window.__arrivo || null]).then(([, vt]) => {
-if ((vt && vt.finished) || arrivo) {
-radice.classList.add('subito');
-const fine = () => setTimeout(() => radice.classList.remove('subito'), 80);
-if (vt && vt.finished) vt.finished.then(fine, fine); else setTimeout(fine, 700);
-}
+if (radice.classList.contains('arrivo')) {
 svela();
-});
+const fine = () => setTimeout(() => radice.classList.remove('subito', 'arrivo'), 80);
+Promise.resolve(window.__arrivo).then((vt) => { if (vt && vt.finished) vt.finished.then(fine, fine); else setTimeout(fine, 700); });
+} else {
+Promise.race([caratteri, aspetta(250)]).then(svela); // prima pagina della visita o ricarica: le entrate si vedono
+}
 }
 $$('.confronto').forEach((c) => {
 const r = $('input', c);
