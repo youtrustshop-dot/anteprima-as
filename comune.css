@@ -512,13 +512,20 @@ button.zoomabile img { width: 100%; }
 .wa-fisso.su { opacity: 1; transform: none; pointer-events: auto; }
 .barra { display: none !important; }
 
-/* Contatti: prima lei, poi lo studio */
+/* Contatti: prima lei, poi lo studio. Parere Hormozi del 3/12: indirizzo, orari, bottone e stelle prima del ritratto;
+   sul telefono ritratto e racconto vengono dopo, sul computer il ritratto resta a sinistra accanto a tutti e due. */
 .contatto { display: grid; gap: 26px; padding: 40px 20px 8px; }
 .contatto .lei { margin: 0; overflow: hidden; border-radius: var(--raggio); max-width: 420px; }
 .contatto .lei img { width: 100%; height: auto; }
-.contatto-testo { display: grid; gap: 14px; align-content: start; }
+.contatto-testo, .contatto-racconto { display: grid; gap: 14px; align-content: start; }
 .contatto-testo .azioni-colonna { display: grid; gap: 10px; max-width: 380px; margin-top: 6px; }
-@media (min-width: 900px) { .contatto { grid-template-columns: minmax(280px, 40%) 1fr; gap: 64px; padding: 96px 56px 24px; align-items: center; } }
+.contatto-testo .prove { margin-top: 0; }
+@media (min-width: 900px) {
+  .contatto { grid-template-columns: minmax(280px, 40%) 1fr; column-gap: 64px; row-gap: 26px; padding: 96px 56px 24px; align-items: center; }
+  .contatto .lei { grid-column: 1; grid-row: 1 / span 2; }
+  .contatto-testo { grid-column: 2; grid-row: 1; align-self: end; }
+  .contatto-racconto { grid-column: 2; grid-row: 2; align-self: start; }
+}
 
 /* Preventivo sposa: due campi facoltativi che scrivono il messaggio WhatsApp */
 .preventivo-wa { display: grid; gap: 16px; max-width: 34rem; }
@@ -681,14 +688,16 @@ header { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none;
 @media (max-width: 899px) { section { padding: 56px 20px; } }
 .servizio h3 { font-size: 24px; }
 
-/* Pagine interne sul telefono: titolo, foto, poi testo e bottone (il volto nella prima schermata) */
+/* Pagine interne sul telefono: titolo, stelle e bottone nel primo schermo, come in home; poi la foto (se ne vede
+   l'inizio) e il testo. Parere Hormozi del 3/12: prima il bottone stava tra 660 e 970 px, fuori dalla prima schermata. */
 @media (max-width: 899px) {
   .pagina-apertura .intro { display: contents; }
   .pagina-apertura .intro > h1 { order: 1; padding: 36px 20px 0; }
-  .pagina-apertura .intro-foto { order: 2; margin: 22px 20px 0; }
-  .pagina-apertura .intro > p { order: 3; padding: 22px 20px 0; }
-  .pagina-apertura .intro > .azioni { order: 4; padding: 18px 20px 0; }
-  .pagina-apertura .intro > .da-confermare { order: 5; margin: 12px 20px 0; }
+  .pagina-apertura .intro > .prove { order: 2; margin: 0; padding: 6px 20px 0; }
+  .pagina-apertura .intro > .azioni { order: 3; padding: 4px 20px 0; }
+  .pagina-apertura .intro-foto { order: 4; margin: 22px 20px 0; }
+  .pagina-apertura .intro > p { order: 5; padding: 22px 20px 0; }
+  .pagina-apertura .intro > .da-confermare { order: 6; margin: 12px 20px 0; }
 }
 
 /* Preventivo sposa: riquadro tinta, anteprima del messaggio come una nuvoletta di WhatsApp */

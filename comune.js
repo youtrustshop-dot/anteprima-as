@@ -39,7 +39,7 @@
     el.style.setProperty('--i', [...el.parentElement.children].filter((c) => c.matches(sel)).indexOf(el));
   });
   segna('.confronto, .coppia, .griglia figure, .servizio-foto, .chi .lei, .collage img, .striscia figure, .studio-grande, .montaggio, .dove-foto, .contatto .lei', 'foto');
-  segna('main .testa > p, main .due-col .testa > p, .voce, .servizio > h3, .servizio > p, .servizio > .link, .domanda, .impegni li, .misure li, main .azioni, .pd-nota, .citazione, .dove-righe > :not(h2), .contatto-testo > :not(h1), .preventivo-wa > *', 'testo');
+  segna('main .testa > p, main .due-col .testa > p, .voce, .servizio > h3, .servizio > p, .servizio > .link, .domanda, .impegni li, .misure li, main .azioni, .pd-nota, .citazione, .dove-righe > :not(h2), .contatto-testo > :not(h1), .contatto-racconto > *, .preventivo-wa > *', 'testo');
 
   const gruppi = new Map();
   $$('[data-entra]').forEach((el) => {

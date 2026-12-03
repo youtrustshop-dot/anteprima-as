@@ -1,0 +1,183 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Direzioni visive | Alessandra Suppor</title><style>
+@font-face{font-family:B;src:url(../font/bodoni-moda-latin-400-normal.woff2)}
+@font-face{font-family:H;font-weight:400;src:url(../font/host-grotesk-latin-400-normal.woff2)}
+@font-face{font-family:H;font-weight:500;src:url(../font/host-grotesk-latin-500-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+body{background:#d9d6d2;padding:24px;display:flex;gap:24px;align-items:flex-start;font:400 16px/1.5 H,sans-serif;color:#121212}
+.tel{width:390px;height:1180px;background:#fff;position:relative;overflow:hidden;border-radius:28px;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+.nome-dir{position:absolute;top:0;left:0;right:0;z-index:9;background:#121212;color:#fff;font:500 13px H;letter-spacing:.06em;text-transform:uppercase;padding:9px 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:52px 20px 14px;border-bottom:1px solid #e6e2de}
+.marchio{font:400 21px B}
+.menu{font:500 14px H}
+.testo{padding:26px 20px 22px}
+h1{font:400 33px/1.08 B;margin-bottom:12px}
+.sotto{color:#4a4643;font-size:16px;margin-bottom:20px}
+.azioni{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.bot{display:inline-flex;align-items:center;gap:10px}
+.bot svg{width:20px;height:20px}
+.cfr{position:relative;margin:4px 20px 0;aspect-ratio:4/5;overflow:hidden}
+.cfr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cfr .dopo{clip-path:inset(0 0 0 50%)}
+.cfr .linea{position:absolute;top:0;bottom:0;left:50%;width:1px;background:#fff}
+.didascalia{margin:10px 20px 0;font-size:14px;color:#66615d}
+.rec{margin-top:22px;padding:30px 20px 34px}
+.rec h2{font:400 30px B;margin-bottom:16px}
+.rec blockquote{font:400 21px/1.35 B}
+.rec .chi{font-size:14px;margin-top:10px}
+.fisso{position:absolute;z-index:8}
+
+.d-0-oggi .bot--p{background:#121212;color:#fff;border-radius:999px;min-height:54px;padding:0 26px;font:500 16px H}
+.d-0-oggi .link{font:500 16px H;border-bottom:1px solid #121212}
+.d-0-oggi .etich{position:absolute;top:12px;background:rgba(255,255,255,.92);font:500 15px H;padding:5px 12px;border-radius:999px}
+.d-0-oggi .etich.p{left:12px}
+.d-0-oggi .etich.d{right:12px}
+.d-0-oggi .man{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fff;display:grid;place-items:center;font:500 15px H}
+.d-0-oggi .rec{background:#f6f2ef}
+.d-0-oggi .rec h2{border-bottom:1px solid #e6e2de;padding-bottom:14px}
+.d-0-oggi .fisso{right:16px;bottom:22px;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.d-0-oggi .fisso svg{width:32px;height:32px}
+
+.d-1-sartoria .bot--p{background:#121212;color:#fff;border-radius:0;min-height:52px;padding:0 22px;font:500 12.5px H;letter-spacing:.16em;text-transform:uppercase}
+.d-1-sartoria .bot--p svg{width:24px;height:12px}
+.d-1-sartoria .link{font:500 12.5px H;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid #121212;padding-bottom:3px}
+.d-1-sartoria .etich{position:absolute;top:14px;color:#fff;font:500 11.5px H;letter-spacing:.2em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.d-1-sartoria .etich.p{left:14px}
+.d-1-sartoria .etich.d{right:14px}
+.d-1-sartoria .man{position:absolute;top:50%;left:50%;width:9px;height:9px;margin:-4.5px;background:#fff;transform:rotate(45deg)}
+.d-1-sartoria .rec{background:#fff;border-top:1px solid #121212;border-bottom:1px solid #121212;margin-left:20px;margin-right:20px;padding-left:0;padding-right:0}
+.d-1-sartoria .rec h2{font:500 12.5px H;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px}
+.d-1-sartoria .rec blockquote{font-size:24px}
+.d-1-sartoria .rec blockquote::before{content:'“';display:block;font:400 64px/0.6 B;margin-bottom:6px}
+.d-1-sartoria .fisso{left:0;right:0;bottom:0;background:#fff;border-top:1px solid #121212;display:flex;justify-content:space-between;align-items:center;padding:14px 20px 26px;font:500 12px H;letter-spacing:.16em;text-transform:uppercase}
+.d-1-sartoria .fisso svg{width:20px;height:20px}
+
+.d-2-inchiostro .bot--p{background:#121212;color:#fff;border-radius:10px;min-height:54px;padding:0 22px;font:500 16px H}
+.d-2-inchiostro .link{font:500 16px H;display:inline-flex;gap:8px;align-items:center}
+.d-2-inchiostro .link svg{width:22px;height:11px}
+.d-2-inchiostro .etich{display:none}
+.d-2-inchiostro .man{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:50%;background:#121212;color:#fff;display:grid;place-items:center;font:500 15px H}
+.d-2-inchiostro .didascalia{display:flex;justify-content:space-between;color:#121212;font:500 13px H;letter-spacing:.12em;text-transform:uppercase}
+.d-2-inchiostro .rec{background:#121212;color:#fff}
+.d-2-inchiostro .rec .chi{color:#bdb8b3}
+.d-2-inchiostro .fisso{right:16px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#121212;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px #fff, 0 6px 18px rgba(0,0,0,.25)}
+.d-2-inchiostro .fisso svg{width:28px;height:28px}
+
+.d-3-porcellana .bot--p{background:#18181b;color:#fafafa;border-radius:8px;min-height:48px;padding:0 18px;font:500 15px H}
+.d-3-porcellana .bot--s{border:1px solid #e4e4e7;border-radius:8px;min-height:48px;padding:0 18px;font:500 15px H;background:#fff}
+.d-3-porcellana .etich{position:absolute;top:12px;background:rgba(24,24,27,.35);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35);font:500 13px H;padding:4px 10px;border-radius:6px}
+.d-3-porcellana .etich.p{left:12px}
+.d-3-porcellana .etich.d{right:12px}
+.d-3-porcellana .man{position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:rgba(255,255,255,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1.5px solid #fff;color:#fff;display:grid;place-items:center;font:500 14px H}
+.d-3-porcellana .rec{background:#f4f4f5}
+.d-3-porcellana .rec h2{margin-bottom:14px}
+.d-3-porcellana .rec blockquote{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:18px;font-size:19px}
+.d-3-porcellana .fisso{right:16px;bottom:22px;background:#fff;border:1px solid #e4e4e7;border-radius:999px;padding:10px 16px 10px 12px;display:flex;gap:8px;align-items:center;font:500 14px H;box-shadow:0 4px 16px rgba(24,24,27,.12)}
+.d-3-porcellana .fisso svg{width:22px;height:22px;color:#18181b}
+
+.d-4-firma .bot--p{font:400 24px/1.1 B;border-bottom:1px solid #121212;padding-bottom:6px;gap:12px}
+.d-4-firma .bot--p svg{width:26px;height:13px}
+.d-4-firma .link{font:500 14px H;color:#66615d}
+.d-4-firma .etich{display:none}
+.d-4-firma .man{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff;display:grid;place-items:center;font:400 17px B;letter-spacing:.02em}
+.d-4-firma .didascalia{display:flex;justify-content:space-between;font:400 18px B;color:#121212}
+.d-4-firma .rec{background:#fff;position:relative;overflow:hidden}
+.d-4-firma .rec::after{content:'AS';position:absolute;right:-10px;bottom:-60px;font:400 220px B;color:#f1f1f1;z-index:0}
+.d-4-firma .rec>*{position:relative;z-index:1}
+.d-4-firma .rec h2{text-align:left}
+.d-4-firma .fisso{left:12px;right:12px;bottom:18px;background:#121212;color:#fff;border-radius:4px;display:flex;justify-content:center;gap:10px;align-items:center;min-height:52px;font:500 15px H}
+.d-4-firma .fisso svg{width:20px;height:20px}
+
+.d-5-scelte-firma .bot--p{background:#121212;color:#fff;border-radius:999px;min-height:56px;padding:0 24px 0 6px;font:500 16px H;gap:12px}
+.d-5-scelte-firma .pastiglia{width:44px;height:44px;border-radius:50%;background:#fff;color:#121212;display:grid;place-items:center;flex:none}
+.d-5-scelte-firma .pastiglia svg{width:22px;height:22px}
+.d-5-scelte-firma .link{font:500 16px H;display:inline-flex;gap:8px;align-items:center}
+.d-5-scelte-firma .link svg{width:22px;height:11px}
+.d-5-scelte-firma .stelle{width:100%;font-size:14px;color:#4a4643;margin-top:2px}
+.d-5-scelte-firma .etich{display:none}
+.d-5-scelte-firma .man{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff;display:grid;place-items:center;font:400 17px B;letter-spacing:.02em;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.d-5-scelte-firma .didascalia{display:flex;justify-content:space-between;font:400 18px B;color:#121212}
+.d-5-scelte-firma .rec{position:relative;overflow:hidden;background:#fff}
+.d-5-scelte-firma .rec::after{content:'AS';position:absolute;right:-10px;bottom:-60px;font:400 220px B;color:#f1f1f1;z-index:0}
+.d-5-scelte-firma .rec>*{position:relative;z-index:1}
+.d-5-scelte-firma .rec .chi{color:#4a4643}
+.d-5-scelte-firma .fisso{right:16px;bottom:22px;background:#25d366;color:#fff;border-radius:999px;padding:12px 18px 12px 14px;display:flex;gap:8px;align-items:center;font:500 15px H;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.d-5-scelte-firma .fisso svg{width:22px;height:22px}
+
+.d-6-scelte-nero .bot--p{background:#121212;color:#fff;border-radius:999px;min-height:56px;padding:0 24px 0 6px;font:500 16px H;gap:12px}
+.d-6-scelte-nero .pastiglia{width:44px;height:44px;border-radius:50%;background:#fff;color:#121212;display:grid;place-items:center;flex:none}
+.d-6-scelte-nero .pastiglia svg{width:22px;height:22px}
+.d-6-scelte-nero .link{font:500 16px H;display:inline-flex;gap:8px;align-items:center}
+.d-6-scelte-nero .link svg{width:22px;height:11px}
+.d-6-scelte-nero .stelle{width:100%;font-size:14px;color:#4a4643;margin-top:2px}
+.d-6-scelte-nero .etich{display:none}
+.d-6-scelte-nero .man{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff;display:grid;place-items:center;font:400 17px B;letter-spacing:.02em;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.d-6-scelte-nero .didascalia{display:flex;justify-content:space-between;font:400 18px B;color:#121212}
+.d-6-scelte-nero .rec{position:relative;overflow:hidden;background:#121212;color:#fff}
+.d-6-scelte-nero .rec::after{content:'AS';position:absolute;right:-10px;bottom:-60px;font:400 220px B;color:#262626;z-index:0}
+.d-6-scelte-nero .rec>*{position:relative;z-index:1}
+.d-6-scelte-nero .rec .chi{color:#bdb8b3}
+.d-6-scelte-nero .fisso{right:16px;bottom:22px;background:#25d366;color:#fff;border-radius:999px;padding:12px 18px 12px 14px;display:flex;gap:8px;align-items:center;font:500 15px H;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.d-6-scelte-nero .fisso svg{width:22px;height:22px}.pannello{width:390px;background:#fff;border-radius:28px;padding:56px 20px 30px;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+.pannello h2{font:400 28px B;margin-bottom:14px}.pannello p{font-size:14px;color:#4a4643;margin:22px 0 10px}
+.bv{display:inline-flex;align-items:center;gap:10px;font:500 16px H;min-height:56px}.bv svg{width:20px;height:20px}
+.bv1{background:#121212;color:#fff;border-radius:999px;padding:0 24px 0 6px;gap:12px}.bv1 .pastiglia{width:44px;height:44px;border-radius:50%;background:#fff;color:#121212;display:grid;place-items:center}.bv1 .pastiglia svg{width:22px;height:22px}
+.bv2{border:1.5px solid #121212;border-radius:999px;padding:0 22px}.bv2 svg:last-child{width:22px;height:11px}
+.bv3{background:#121212;color:#fff;border-radius:16px;padding:0 22px}
+body{display:block;padding:20px 0 60px;background:#e9e6e2}.intro-pag{max-width:390px;margin:0 auto 18px;padding:0 16px}.intro-pag h1{font:400 30px/1.1 B;margin-bottom:8px}.intro-pag p{font-size:15px;color:#4a4643}
+.indice{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.indice a{font:500 13px H;color:#121212;background:#fff;border-radius:999px;padding:6px 12px;text-decoration:none}
+.blocco{margin:0 auto 34px;max-width:390px}.blocco>p{font-size:14px;color:#4a4643;padding:0 16px 10px}.tel,.pannello{margin:0 auto;max-width:100%}
+@media (max-width:420px){.tel,.pannello{border-radius:0}}</style></head><body>
+<div class="intro-pag"><h1>Direzioni visive</h1><p>Sette tavole, una sotto l'altra. In fondo, tre bottoni rotondi. Pagina privata dell'anteprima.</p><nav class="indice"><a href="#0-oggi">Oggi</a><a href="#1-sartoria">A</a><a href="#2-inchiostro">B</a><a href="#3-porcellana">C</a><a href="#4-firma">D</a><a href="#5-scelte-firma">E</a><a href="#6-scelte-nero">F</a><a href="#bottoni">Bottoni</a></nav></div>
+<section class="blocco" id="0-oggi"><p><b>Oggi: come Morgana</b>. Il sito di oggi: pillola nera, cerchio verde e slider uguali a quelli di Morgana.</p><div class="tel d-0-oggi"><div class="nome-dir">Oggi: come Morgana</div>
+<header><span class="marchio">Alessandra Suppor</span><span class="menu">Menu</span></header>
+<div class="testo"><h1>Trucco permanente di sopracciglia e labbra a Palermo</h1><p class="sotto">La forma la disegniamo sulle misure del tuo viso, e la approvi tu prima che io cominci.</p><div class="azioni"><a class="bot bot--p"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.43 1.3-1.97 1.38-.5.08-1.14.11-1.84-.12-.42-.13-.97-.32-1.66-.62-2.92-1.26-4.83-4.2-4.98-4.39-.14-.2-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.37z"/></svg>Prenota la consulenza gratuita</a><a class="link">Tutti i prima e dopo</a></div></div>
+<div class="cfr"><img src="../img/sopracciglia-1-prima.webp"><img class="dopo" src="../img/sopracciglia-1-dopo.webp"><span class="linea"></span><span class="etich p">Prima</span><span class="etich d">Dopo</span><span class="man">‹ ›</span></div>
+<p class="didascalia">Foto subito dopo la prima seduta: a guarigione il colore si schiarisce.</p>
+<section class="rec"><h2>Recensioni</h2><blockquote>Lavoro fantastico, naturale e studiato su di me.</blockquote><p class="chi">★★★★★ Federica, sopracciglia · Google</p></section>
+<a class="fisso"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.43 1.3-1.97 1.38-.5.08-1.14.11-1.84-.12-.42-.13-.97-.32-1.66-.62-2.92-1.26-4.83-4.2-4.98-4.39-.14-.2-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.37z"/></svg></a></div></section>
+<section class="blocco" id="1-sartoria"><p><b>A · Sartoria: angoli vivi e fili sottili</b>. Angoli vivi, maiuscoletto, fili sottili, barra fissa in basso.</p><div class="tel d-1-sartoria"><div class="nome-dir">A · Sartoria: angoli vivi e fili sottili</div>
+<header><span class="marchio">Alessandra Suppor</span><span class="menu">Menu</span></header>
+<div class="testo"><h1>Trucco permanente di sopracciglia e labbra a Palermo</h1><p class="sotto">La forma la disegniamo sulle misure del tuo viso, e la approvi tu prima che io cominci.</p><div class="azioni"><a class="bot bot--p">Scrivimi su WhatsApp <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a><a class="link">Prima e dopo</a></div></div>
+<div class="cfr"><img src="../img/sopracciglia-1-prima.webp"><img class="dopo" src="../img/sopracciglia-1-dopo.webp"><span class="linea"></span><span class="etich p">Prima</span><span class="etich d">Dopo</span><span class="man"></span></div>
+<p class="didascalia">Foto subito dopo la prima seduta: a guarigione il colore si schiarisce.</p>
+<section class="rec"><h2>Recensioni</h2><blockquote>Lavoro fantastico, naturale e studiato su di me.</blockquote><p class="chi">★★★★★ Federica, sopracciglia · Google</p></section>
+<div class="fisso"><span>Prima consulenza gratuita</span><span class="bot"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.43 1.3-1.97 1.38-.5.08-1.14.11-1.84-.12-.42-.13-.97-.32-1.66-.62-2.92-1.26-4.83-4.2-4.98-4.39-.14-.2-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.37z"/></svg>Scrivimi</span></div></div></section>
+<section class="blocco" id="2-inchiostro"><p><b>B · Inchiostro: nero e bianco deciso</b>. Recensioni su nero, cerchio nero, Prima e Dopo sotto la foto.</p><div class="tel d-2-inchiostro"><div class="nome-dir">B · Inchiostro: nero e bianco deciso</div>
+<header><span class="marchio">Alessandra Suppor</span><span class="menu">Menu</span></header>
+<div class="testo"><h1>Trucco permanente di sopracciglia e labbra a Palermo</h1><p class="sotto">La forma la disegniamo sulle misure del tuo viso, e la approvi tu prima che io cominci.</p><div class="azioni"><a class="bot bot--p"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.43 1.3-1.97 1.38-.5.08-1.14.11-1.84-.12-.42-.13-.97-.32-1.66-.62-2.92-1.26-4.83-4.2-4.98-4.39-.14-.2-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.37z"/></svg>Prenota la consulenza gratuita</a><a class="link">Prima e dopo <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></div></div>
+<div class="cfr"><img src="../img/sopracciglia-1-prima.webp"><img class="dopo" src="../img/sopracciglia-1-dopo.webp"><span class="linea"></span><span class="man">‹ ›</span></div>
+<p class="didascalia"><span>Prima</span><span>Dopo</span></p>
+<section class="rec"><h2>Recensioni</h2><blockquote>Lavoro fantastico, naturale e studiato su di me.</blockquote><p class="chi">★★★★★ Federica, sopracciglia · Google</p></section>
+<a class="fisso"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.43 1.3-1.97 1.38-.5.08-1.14.11-1.84-.12-.42-.13-.97-.32-1.66-.62-2.92-1.26-4.83-4.2-4.98-4.39-.14-.2-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.37z"/></svg></a></div></section>
+<section class="blocco" id="3-porcellana"><p><b>C · Porcellana: grigi freddi, stile shadcn</b>. Grigi freddi stile shadcn, etichette in vetro, pillola «Scrivimi».</p><div class="tel d-3-porcellana"><div class="nome-dir">C · Porcellana: grigi freddi, stile shadcn</div>
+<header><span class="marchio">Alessandra Suppor</span><span class="menu">Menu</span></header>
+<div class="testo"><h1>Trucco permanente di sopracciglia e labbra a Palermo</h1><p class="sotto">La forma la disegniamo sulle misure del tuo viso, e la approvi tu prima che io cominci.</p><div class="azioni"><a class="bot bot--p"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.43 1.3-1.97 1.38-.5.08-1.14.11-1.84-.12-.42-.13-.97-.32-1.66-.62-2.92-1.26-4.83-4.2-4.98-4.39-.14-.2-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.37z"/></svg>Prenota la consulenza</a><a class="bot bot--s">Prima e dopo</a></div></div>
+<div class="cfr"><img src="../img/sopracciglia-1-prima.webp"><img class="dopo" src="../img/sopracciglia-1-dopo.webp"><span class="linea"></span><span class="etich p">Prima</span><span class="etich d">Dopo</span><span class="man">‹ ›</span></div>
+<p class="didascalia">Foto subito dopo la prima seduta: a guarigione il colore si schiarisce.</p>
+<section class="rec"><h2>Recensioni</h2><blockquote>Lavoro fantastico, naturale e studiato su di me.</blockquote><p class="chi">★★★★★ Federica, sopracciglia · Google</p></section>
+<a class="fisso"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.43 1.3-1.97 1.38-.5.08-1.14.11-1.84-.12-.42-.13-.97-.32-1.66-.62-2.92-1.26-4.83-4.2-4.98-4.39-.14-.2-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.37z"/></svg>Scrivimi</a></div></section>
+<section class="blocco" id="4-firma"><p><b>D · Firma: il suo nome come segno</b>. Link grandi in Bodoni, maniglia con le iniziali, barra nera.</p><div class="tel d-4-firma"><div class="nome-dir">D · Firma: il suo nome come segno</div>
+<header><span class="marchio">Alessandra Suppor</span><span class="menu">Menu</span></header>
+<div class="testo"><h1>Trucco permanente di sopracciglia e labbra a Palermo</h1><p class="sotto">La forma la disegniamo sulle misure del tuo viso, e la approvi tu prima che io cominci.</p><div class="azioni"><a class="bot bot--p">Scrivimi su WhatsApp <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a><a class="link">Tutti i prima e dopo</a></div></div>
+<div class="cfr"><img src="../img/sopracciglia-1-prima.webp"><img class="dopo" src="../img/sopracciglia-1-dopo.webp"><span class="linea"></span><span class="man">AS</span></div>
+<p class="didascalia"><span>prima</span><span>dopo</span></p>
+<section class="rec"><h2>Recensioni</h2><blockquote>Lavoro fantastico, naturale e studiato su di me.</blockquote><p class="chi">★★★★★ Federica, sopracciglia · Google</p></section>
+<a class="fisso"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.43 1.3-1.97 1.38-.5.08-1.14.11-1.84-.12-.42-.13-.97-.32-1.66-.62-2.92-1.26-4.83-4.2-4.98-4.39-.14-.2-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.37z"/></svg>Prenota la consulenza gratuita</a></div></section>
+<section class="blocco" id="5-scelte-firma"><p><b>E · Le tue scelte: recensioni con la firma</b>. Le tue scelte: bottoni tondi con pastiglia, maniglia AS, «Scrivimi» verde in basso, recensioni con la firma. Le stelle sono subito sotto il bottone, come chiede Hormozi.</p><div class="tel d-5-scelte-firma"><div class="nome-dir">E · Le tue scelte: recensioni con la firma</div>
+<header><span class="marchio">Alessandra Suppor</span><span class="menu">Menu</span></header>
+<div class="testo"><h1>Trucco permanente di sopracciglia e labbra a Palermo</h1><p class="sotto">La forma la disegniamo sulle misure del tuo viso, e la approvi tu prima che io cominci.</p><div class="azioni"><a class="bot bot--p"><span class="pastiglia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.43 1.3-1.97 1.38-.5.08-1.14.11-1.84-.12-.42-.13-.97-.32-1.66-.62-2.92-1.26-4.83-4.2-4.98-4.39-.14-.2-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.37z"/></svg></span>Prenota la consulenza gratuita</a><a class="link">Tutti i prima e dopo <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a><p class="stelle">★★★★★ 5,0 su Google · 37 recensioni</p></div></div>
+<div class="cfr"><img src="../img/sopracciglia-1-prima.webp"><img class="dopo" src="../img/sopracciglia-1-dopo.webp"><span class="linea"></span><span class="man">AS</span></div>
+<p class="didascalia"><span>prima</span><span>dopo</span></p>
+<section class="rec"><h2>Recensioni</h2><blockquote>Lavoro fantastico, naturale e studiato su di me.</blockquote><p class="chi">★★★★★ Federica, sopracciglia · Google</p></section>
+<a class="fisso"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.43 1.3-1.97 1.38-.5.08-1.14.11-1.84-.12-.42-.13-.97-.32-1.66-.62-2.92-1.26-4.83-4.2-4.98-4.39-.14-.2-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.37z"/></svg>Scrivimi</a></div></section>
+<section class="blocco" id="6-scelte-nero"><p><b>F · Le tue scelte: recensioni su nero</b>. Le stesse scelte, con le recensioni su nero e la firma in filigrana.</p><div class="tel d-6-scelte-nero"><div class="nome-dir">F · Le tue scelte: recensioni su nero</div>
+<header><span class="marchio">Alessandra Suppor</span><span class="menu">Menu</span></header>
+<div class="testo"><h1>Trucco permanente di sopracciglia e labbra a Palermo</h1><p class="sotto">La forma la disegniamo sulle misure del tuo viso, e la approvi tu prima che io cominci.</p><div class="azioni"><a class="bot bot--p"><span class="pastiglia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.43 1.3-1.97 1.38-.5.08-1.14.11-1.84-.12-.42-.13-.97-.32-1.66-.62-2.92-1.26-4.83-4.2-4.98-4.39-.14-.2-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.37z"/></svg></span>Prenota la consulenza gratuita</a><a class="link">Tutti i prima e dopo <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a><p class="stelle">★★★★★ 5,0 su Google · 37 recensioni</p></div></div>
+<div class="cfr"><img src="../img/sopracciglia-1-prima.webp"><img class="dopo" src="../img/sopracciglia-1-dopo.webp"><span class="linea"></span><span class="man">AS</span></div>
+<p class="didascalia"><span>prima</span><span>dopo</span></p>
+<section class="rec"><h2>Recensioni</h2><blockquote>Lavoro fantastico, naturale e studiato su di me.</blockquote><p class="chi">★★★★★ Federica, sopracciglia · Google</p></section>
+<a class="fisso"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.43 1.3-1.97 1.38-.5.08-1.14.11-1.84-.12-.42-.13-.97-.32-1.66-.62-2.92-1.26-4.83-4.2-4.98-4.39-.14-.2-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.37z"/></svg>Scrivimi</a></div></section>
+<section class="blocco" id="bottoni"><div class="pannello"><h2>Bottoni rotondi, tre modi</h2>
+<p>Pillola con pastiglia: l'icona sta in un cerchio bianco dentro la pillola nera (nei misti E e F).</p><a class="bv bv1"><span class="pastiglia"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.43 1.3-1.97 1.38-.5.08-1.14.11-1.84-.12-.42-.13-.97-.32-1.66-.62-2.92-1.26-4.83-4.2-4.98-4.39-.14-.2-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.37z"/></svg></span>Prenota la consulenza gratuita</a>
+<p>Pillola a contorno: bianca, filo nero, freccia sottile.</p><a class="bv bv2"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.43 1.3-1.97 1.38-.5.08-1.14.11-1.84-.12-.42-.13-.97-.32-1.66-.62-2.92-1.26-4.83-4.2-4.98-4.39-.14-.2-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.37z"/></svg>Prenota la consulenza gratuita <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+<p>Morbido: angoli di 16 px, più pieno e moderno della pillola.</p><a class="bv bv3"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.43 1.3-1.97 1.38-.5.08-1.14.11-1.84-.12-.42-.13-.97-.32-1.66-.62-2.92-1.26-4.83-4.2-4.98-4.39-.14-.2-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.37z"/></svg>Prenota la consulenza gratuita</a></div></section></body></html>
