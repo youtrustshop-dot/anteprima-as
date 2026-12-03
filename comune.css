@@ -451,11 +451,13 @@ button.zoomabile img { width: 100%; }
 /* Prima e dopo (direzione F): niente etichette a pillola sulla foto. «prima» e «dopo» in Bodoni da 18 px, minuscole,
    sotto la foto: nello slider una a sinistra e una a destra, nelle coppie affiancate sotto ciascuna foto.
    La maniglia è un cerchio bianco da 48 px con le iniziali AS (misure in fondo al file, dopo la regola dei 15 px). */
-.pd { margin: 0; }
-.pd-dida { display: flex; justify-content: space-between; margin: 0; padding: 10px 0 4px; font: 400 18px/1.2 var(--serif); color: var(--nero); }
+.pd { margin: 0; position: relative; }
+/* «prima» e «dopo» dentro la foto, in basso, in Bodoni bianco su una sfumatura leggera (Giuseppe, 3/12 sera).
+   Restano diverse dalle pillole in alto di Morgana; non intercettano il dito, che trascina la linea. */
+.pd-dida { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; justify-content: space-between; margin: 0; padding: 48px 16px 12px; font: 400 18px/1.2 var(--serif); color: #fff; background: linear-gradient(to top, rgba(0,0,0,.42), rgba(0,0,0,0)); border-radius: 0 0 var(--raggio) var(--raggio); text-shadow: 0 1px 8px rgba(0,0,0,.25); pointer-events: none; }
 .coppia-foto { position: relative; }
 .coppia-foto > div { position: relative; }
-.coppia-foto .pd-sotto { margin: 0; padding: 10px 0 4px; font: 400 18px/1.2 var(--serif); color: var(--nero); }
+.coppia-foto .pd-sotto { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; margin: 0; padding: 40px 12px 10px; font: 400 18px/1.2 var(--serif); color: #fff; background: linear-gradient(to top, rgba(0,0,0,.42), rgba(0,0,0,0)); border-radius: 0 0 var(--raggio) var(--raggio); text-shadow: 0 1px 8px rgba(0,0,0,.25); pointer-events: none; }
 .coppia-foto > div:last-child .pd-sotto { text-align: right; }
 .pd-nota { font-size: 15px; color: var(--servizio); margin-top: 18px; max-width: 46ch; }
 .confronti, .coppie { display: grid; gap: 24px; }
