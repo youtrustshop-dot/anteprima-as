@@ -830,3 +830,7 @@ main:focus { outline: none; }
    Titolo con una parola lunga un filo più piccolo sul telefono; e nessuna colonna si allarga per una parola. */
 .intro h1.titolo-lungo { font-size: clamp(26px, 8.4vw, 72px); } /* 26 px sui telefoni piccoli (320 px, iPhone SE) */
 .pagina-apertura > *, .intro { min-width: 0; }
+
+/* SEO del 4/12: link alle guide sotto i servizi della home, «Leggi anche» in fondo a ogni guida */
+.servizi-guide { margin: 22px 0 0; }
+.leggi-anche h2 { margin-bottom: 0; }
