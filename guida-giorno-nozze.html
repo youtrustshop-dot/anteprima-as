@@ -47,7 +47,6 @@
   <div class="intro pagina-testo">
     <h1>Il giorno delle nozze, a casa o in location</h1>
     <p class="grigio" style="font-size:18px">Il giorno del matrimonio curo il make-up sposa a casa tua o in location, ovunque in Sicilia, isole comprese. Il trucco è per te e per la mamma o un'invitata a scelta. Qualche settimana prima facciamo la prova.</p>
-    <span class="da-confermare">Da confermare: a che ora arrivi rispetto alla cerimonia, quanto dura il trucco della sposa e se il giorno delle nozze segui una sola sposa. Senza questi dati la guida resta corta</span>
   </div>
   <section class="pagina-testo">
     <h2>Dove ti trucco</h2>
@@ -56,9 +55,8 @@
     <p class="grigio">Te e la mamma o un'invitata a scelta. Se siete di più, scrivimelo quando chiedi il preventivo. Alla prova e il giorno delle nozze ti trucco io.</p>
     <h2>La prova</h2>
     <p class="grigio">La facciamo qualche settimana prima delle nozze, quando hai già scelto l'abito. Scegliamo il trucco pensando al vestito e alla luce del giorno. Se c'è qualcosa da cambiare, dimmelo subito: la prova serve a questo. Fissi la data con un acconto, che vale anche come prova.</p>
-    <span class="da-confermare">Acconto che vale come prova: da confermare con Alessandra, come nella pagina sposa</span>
     <h2>Quella mattina</h2>
-    <p class="grigio">Arrivo puntuale, all'orario che fissiamo insieme in base a quando devi essere pronta. Preparo il trucco perché duri tutta la giornata, foto comprese.</p>
+    <p class="grigio">Il trucco della sposa dura circa un'ora e mezza. Appena sai a che ora arrivano i fotografi, dimmelo: così fissiamo insieme la scaletta della preparazione e arrivo all'orario giusto. Preparo il trucco perché duri tutta la giornata, foto comprese.</p>
     <ul class="grigio elenco">
       <li>Di solito aiuta un angolo tranquillo con una sedia e, se puoi, la luce di una finestra.</li>
       <li>Conviene avere il viso pulito, senza trucco.</li>
@@ -66,7 +64,7 @@
     </ul>
     <span class="da-confermare">Luce, sedia, viso pulito e camicia sono consigli generali: da confermare con Alessandra (cosa chiedi tu alla sposa per la mattina?)</span>
     <h2>Quando scrivermi</h2>
-    <p class="grigio">Seguo le spose soprattutto da aprile a ottobre. Scrivimi qualche mese prima, con la data e il luogo. Se pensi anche alle sopracciglia, conviene cominciare due o tre mesi prima delle nozze.</p>
+    <p class="grigio">Di solito le spose mi scrivono già un anno prima: scrivimi appena hai la data e il luogo. Seguo le spose soprattutto da aprile a ottobre. Se pensi anche alle sopracciglia, conviene cominciare due o tre mesi prima delle nozze.</p>
     <p class="azioni" style="margin-top:22px"><a class="link" href="sposa.html#preventivo">Richiedi il preventivo sposa</a><a class="link" href="guida-sposa.html">Le sopracciglia prima delle nozze</a></p>
   </section>
   <section class="pagina-testo leggi-anche"><h2>Leggi anche</h2><ul class="guide-raccolta"><li><a href="guida-sposa.html"><b>Ti sposi? Le sopracciglia vanno fatte prima</b></a></li><li><a href="guida-labbra-pallide.html"><b>Labbra pallide o con il contorno che sfuma</b></a></li><li><a href="guida-come-scegliere.html"><b>Come scegliere a chi affidare il trucco permanente</b></a></li></ul></section>
@@ -96,6 +94,7 @@ const numero = document.body.dataset.wa;
 const linkWa = (t) => 'https://wa.me/' + numero + '?text=' + encodeURIComponent(t);
 const curva = 'cubic-bezier(.2,.7,.1,1)';
 const anima = (el, k, o) => (ridotto || !el.animate ? { finished: Promise.resolve() } : el.animate(k, { easing: curva, fill: 'none', ...o }));
+$$('[data-fino]').forEach((el) => { if (new Date() > new Date(el.dataset.fino + 'T23:59:59')) el.remove(); });
 const menu = $('#menu'), nav = $('#nav');
 if (menu && nav) {
 $$('a', nav).forEach((a, i) => a.style.setProperty('--i', i));

@@ -12,6 +12,8 @@
   const anima = (el, k, o) => (ridotto || !el.animate ? { finished: Promise.resolve() } : el.animate(k, { easing: curva, fill: 'none', ...o }));
 
   // Menu del telefono: si apre e si chiude con una tendina morbida, le voci salgono una dopo l'altra
+  // sezioni a scadenza (buono regalo di Natale): dopo la data indicata spariscono anche da una pagina vecchia
+  $$('[data-fino]').forEach((el) => { if (new Date() > new Date(el.dataset.fino + 'T23:59:59')) el.remove(); });
   const menu = $('#menu'), nav = $('#nav');
   if (menu && nav) {
     $$('a', nav).forEach((a, i) => a.style.setProperty('--i', i));
