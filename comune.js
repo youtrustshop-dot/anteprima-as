@@ -160,6 +160,8 @@
   let aperta = false;
   if (lb && foto.length) {
     let i = 0, ritorno = null, yPagina = 0, occupato = false, inerti = [];
+    // colore delle barre del browser (theme-color): scuro con la galleria aperta, bianco alla chiusura
+    const tema = (c) => { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', c); };
     const centro = $('.lb-centro', lb), grande = $('img', lb), dida = $('.lb-dida', lb), conta = $('.lb-conta', lb);
     const mini = (n) => foto[n].querySelector('img');
     const pronta = (url) => new Promise((ok) => { const x = new Image(); x.onload = x.onerror = () => (x.decode ? x.decode().catch(() => {}).then(ok) : ok()); x.src = url; });
@@ -192,6 +194,9 @@
       // cambiare l'altezza dello schermo; si misura a schermo fermo e solo allora parte lo zoom
       grande.style.opacity = '0'; lb.style.backgroundColor = 'rgba(12,12,12,0)';
       lb.hidden = false; lb.classList.add('entra');
+      // fondo della pagina scuro da subito, sfumato insieme al velo (CSS): prima arrivava dopo 360 ms e su iPhone, mentre
+      // Safari muoveva le barre, si vedevano strisce bianche sopra e sotto per un attimo (video del 4/12 mattina)
+      radice.classList.add('lb-aperta'); tema('#0c0c0c');
       await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
       grande.style.opacity = ''; lb.style.backgroundColor = '';
       const a = grande.getBoundingClientRect();
@@ -202,7 +207,6 @@
         else anima(grande, [{ transform: `translate(${dx}px, ${dy}px) scale(${s})`, opacity: 0.6 }, { transform: 'none', opacity: 1 }], { duration: 420 });
       }
       anima(lb, [{ backgroundColor: 'rgba(12,12,12,0)' }, { backgroundColor: 'rgba(12,12,12,.94)' }], { duration: 320 });
-      setTimeout(() => { if (!lb.hidden) radice.classList.add('lb-aperta'); }, 360);
       // la pagina dietro diventa inerte: il tasto Tab e i lettori di schermo restano nella galleria (audit del 3/12 notte)
       inerti = [...document.body.children].filter((el) => el !== lb && !el.contains(lb) && !el.inert);
       inerti.forEach((el) => { el.inert = true; });
@@ -211,7 +215,7 @@
     };
     const chiudi = async () => {
       if (occupato || lb.hidden) return; occupato = true;
-      azzera(false); radice.classList.remove('lb-aperta');
+      azzera(false); radice.classList.remove('lb-aperta'); tema('#ffffff');
       const a = grande.getBoundingClientRect();
       sblocca();
       const da = mini(i).getBoundingClientRect();

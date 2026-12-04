@@ -774,6 +774,8 @@ nav a[aria-current="page"] { text-underline-offset: 0.3em; text-decoration-thick
 /* Galleria aperta (Giuseppe, 3/12): su iPhone, con la pagina bloccata e le barre di Safari che cambiano altezza,
    restavano strisce bianche sopra e sotto il velo scuro. Mentre la galleria è aperta il fondo della pagina è scuro come il velo. */
 html.lb-aperta, html.lb-aperta body { background: #0c0c0c; }
+/* 4/12: il fondo scuro parte con la galleria e sfuma insieme al velo (0,32 s), così le strisce non sono mai bianche */
+html, body { transition: background-color .32s var(--morbido); }
 
 /* Computer (3/12 notte): le foto alte con «width: auto» e un'altezza massima avevano altezza zero finché non arrivavano,
    e la pagina saltava. La larghezza ora si calcola dal rapporto della foto (--r) e dall'altezza massima, così lo spazio
