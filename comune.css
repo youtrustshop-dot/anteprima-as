@@ -408,10 +408,13 @@ a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !im
 .bottone { border-radius: 999px; gap: 10px; font: 500 16px var(--sans); padding: 0 26px; min-height: 54px; }
 .bottone svg { width: 20px; height: 20px; flex: none; fill: currentColor; }
 .bottone:has(> svg) { min-height: 56px; padding: 0 24px 0 6px; gap: 12px; justify-content: flex-start; } /* anche nei bottoni larghi quanto la colonna (contatti) la pastiglia resta sul bordo sinistro */
-.bottone > svg { width: 44px; height: 44px; padding: 11px; border-radius: 50%; background: #fff; fill: var(--nero); transition: background .25s, fill .25s; }
-@media (hover: hover) { .bottone:hover > svg { background: var(--nero); fill: #fff; } .bottone--chiaro:hover > svg { background: #fff; fill: var(--nero); } }
+/* 5/12: il cerchio non è più border-radius sull'svg (Safari ritagliava la punta del fumetto anche con overflow visible): è un cerchio
+   disegnato dentro l'svg (viewBox -12 -12 48 48), nitido in ogni browser. Il colore del cerchio sta in --disco. */
+.bottone > svg { width: 44px; height: 44px; padding: 0; --disco: #fff; fill: var(--nero); transition: fill .25s; }
+.bottone > svg .disco, .wa-fisso svg .disco { fill: var(--disco, transparent); transition: fill .25s; }
+@media (hover: hover) { .bottone:hover > svg { --disco: var(--nero); fill: #fff; } .bottone--chiaro:hover > svg { --disco: #fff; fill: var(--nero); } }
 /* Bottoni chiari (fascia scura, sopra la foto della home): pastiglia nera con icona bianca */
-.bottone--chiaro > svg, .dove .bottone > svg { background: var(--nero); fill: #fff; }
+.bottone--chiaro > svg, .dove .bottone > svg { --disco: var(--nero); fill: #fff; }
 .bottone > span { line-height: 1.25; }
 .bottone--chiaro { border-color: var(--nero); }
 .cta-sposa { border-radius: 999px; }
@@ -425,7 +428,7 @@ a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !im
 header { position: sticky; }
 .testata-destra .bottone { min-height: 44px; padding: 0 18px; font-size: 14px; }
 .testata-destra .bottone:has(> svg) { min-height: 48px; padding: 0 18px 0 5px; gap: 10px; }
-.testata-destra .bottone > svg { width: 38px; height: 38px; padding: 10px; }
+.testata-destra .bottone > svg { width: 38px; height: 38px; padding: 0; }
 @media (max-width: 899px) { .testata-destra .bottone { display: none; } }
 
 /* Foto: angoli arrotondati, proporzioni vere. Un taglio toglie al massimo lo scarto tra 2:3 e 4:5. */
@@ -490,7 +493,7 @@ button.zoomabile img { width: 100%; }
   .apertura .testo-sopra { grid-area: foto; align-self: end; position: relative; z-index: 2; padding: 0 20px 24px; color: #fff; }
   .apertura .testo-sopra h1 { color: #fff; text-shadow: 0 1px 18px rgba(0,0,0,.25); }
   .apertura .testo-sopra .bottone { background: #fff; color: var(--nero); border-color: #fff; }
-  .apertura .testo-sopra .bottone > svg { background: var(--nero); fill: #fff; }
+  .apertura .testo-sopra .bottone > svg { --disco: var(--nero); fill: #fff; }
   .apertura .testo-sopra .prove, .apertura .testo-sopra .prove a, .apertura .testo-sopra .stelle { color: #fff; }
   /* Riga di risultato e «Studio al Politeama» (3/12 sera): il blocco sopra la foto resta basso, sotto la bocca della
      modella. La riga sta su una riga sola; «Studio al Politeama» va a capo dentro lo stesso link delle stelle (44 px). */
@@ -549,7 +552,7 @@ button.zoomabile img { width: 100%; }
    Direzione F (3/12 sera): pillola in basso a destra con «Scrivimi», al posto del cerchio verde da 60 px uguale a quello
    di Morgana. Nera con la pastiglia bianca come i bottoni (Giuseppe, 3/12: il verde stonava con la palette). Stesse regole per comparire e sparire (comune.js), stessa safe area. */
 .wa-fisso { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 30; display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 20px 0 5px; border-radius: 999px; background: var(--nero); color: #fff; font: 500 16px/1 var(--sans); text-decoration: none; white-space: nowrap; box-shadow: 0 0 0 1px rgba(255,255,255,.22), 0 8px 24px rgba(0,0,0,.24); opacity: 0; transform: translateY(14px) scale(.9); transform-origin: 100% 100%; pointer-events: none; transition: opacity .35s var(--morbido), transform .45s var(--morbido); }
-.wa-fisso svg { width: 42px; height: 42px; padding: 10px; box-sizing: border-box; border-radius: 50%; background: #fff; flex: none; fill: var(--nero); }
+.wa-fisso svg { width: 42px; height: 42px; padding: 0; box-sizing: border-box; --disco: #fff; flex: none; fill: var(--nero); }
 .wa-fisso.su { opacity: 1; transform: none; pointer-events: auto; }
 .barra { display: none !important; }
 
