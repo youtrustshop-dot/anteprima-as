@@ -276,13 +276,16 @@ if (!fisso) return;
 const su = !primoVisto && !piedeVisto && !aperta && !campo && !sopraBottone && (primo || scrollY > innerHeight * 0.4);
 fisso.classList.toggle('su', !!su);
 }
-const sottoFisso = $$('main .bottone, main .link, main .pd-dida span, main .pd-sotto');
+const sottoFisso = $$('main .bottone');
+let sottoTimer = 0;
 const controllaSotto = () => {
 if (!fisso || !sottoFisso.length) return;
 const cs = getComputedStyle(fisso), m = 8;
 const destra = innerWidth - parseFloat(cs.right) + m, basso = innerHeight - parseFloat(cs.bottom) + m;
 const sinistra = destra - fisso.offsetWidth - 2 * m, alto = basso - fisso.offsetHeight - 2 * m;
-sopraBottone = sottoFisso.some((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > sinistra && r.left < destra && r.bottom > alto && r.top < basso; });
+const sotto = sottoFisso.some((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > sinistra && r.left < destra && r.bottom > alto && r.top < basso; });
+if (sotto) { clearTimeout(sottoTimer); sottoTimer = 0; sopraBottone = true; }
+else if (sopraBottone && !sottoTimer) sottoTimer = setTimeout(() => { sottoTimer = 0; sopraBottone = false; controllaSotto(); aggiornaFisso(); }, 450);
 };
 if (fisso) {
 if (primo) new IntersectionObserver((v) => { primoVisto = v[0].isIntersecting || v[0].boundingClientRect.top > 0; aggiornaFisso(); }).observe(primo);

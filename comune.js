@@ -322,13 +322,18 @@
   }
   // La pillola «Scrivimi» è più larga del cerchio di prima (3/12 sera): si fa da parte mentre sotto passa un bottone
   // o un link della pagina, o le parole prima e dopo sotto le foto, così non ne copre mai la scritta. La zona si misura sul posto fisso, non sull'animazione.
-  const sottoFisso = $$('main .bottone, main .link, main .pd-dida span, main .pd-sotto');
+  // 5/12 (Giuseppe: scorrendo compariva e spariva di continuo): si fa da parte solo sopra i bottoni, non più sopra link e parole delle foto,
+  // e ricompare solo dopo 450 ms senza bottoni sotto, così passando da un bottone all'altro non lampeggia.
+  const sottoFisso = $$('main .bottone');
+  let sottoTimer = 0;
   const controllaSotto = () => {
     if (!fisso || !sottoFisso.length) return;
     const cs = getComputedStyle(fisso), m = 8;
     const destra = innerWidth - parseFloat(cs.right) + m, basso = innerHeight - parseFloat(cs.bottom) + m;
     const sinistra = destra - fisso.offsetWidth - 2 * m, alto = basso - fisso.offsetHeight - 2 * m;
-    sopraBottone = sottoFisso.some((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > sinistra && r.left < destra && r.bottom > alto && r.top < basso; });
+    const sotto = sottoFisso.some((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > sinistra && r.left < destra && r.bottom > alto && r.top < basso; });
+    if (sotto) { clearTimeout(sottoTimer); sottoTimer = 0; sopraBottone = true; }
+    else if (sopraBottone && !sottoTimer) sottoTimer = setTimeout(() => { sottoTimer = 0; sopraBottone = false; controllaSotto(); aggiornaFisso(); }, 450);
   };
   if (fisso) {
     if (primo) new IntersectionObserver((v) => { primoVisto = v[0].isIntersecting || v[0].boundingClientRect.top > 0; aggiornaFisso(); }).observe(primo);
