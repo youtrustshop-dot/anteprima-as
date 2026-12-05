@@ -63,11 +63,16 @@
   });
 
   // Le altre due entrate: testi che salgono di poco, foto che si scoprono dal basso
-  const segna = (sel, tipo) => $$(sel).forEach((el) => {
-    if (el.dataset.entra || el.hidden || el.matches('.da-confermare')) return; // gli elementi nascosti (come il calcolo della data) compaiono senza entrata
-    el.dataset.entra = tipo;
-    el.style.setProperty('--i', [...el.parentElement.children].filter((c) => c.matches(sel)).indexOf(el));
-  });
+  const segna = (sel, tipo) => {
+    const indici = new Map();
+    for (const el of $$(sel)) {
+      const indice = indici.get(el.parentElement) || 0;
+      indici.set(el.parentElement, indice + 1);
+      if (el.dataset.entra || el.hidden || el.matches('.da-confermare')) continue;
+      el.dataset.entra = tipo;
+      el.style.setProperty('--i', indice);
+    }
+  };
   segna('.pd, .coppia, .griglia figure, .servizio-foto, .chi .lei, .collage img, .striscia figure, .studio-grande, .montaggio, .dove-foto, .contatto .lei', 'foto');
   segna('main .testa > p, main .due-col .testa > p, .voce, .servizio > h3, .servizio > p, .servizio > .link, .domanda, .impegni li, .misure li, main .azioni, .pd-nota, .citazione, .dove-righe > :not(h2), .contatto-testo > :not(h1), .contatto-racconto > *, .preventivo-wa > *', 'testo');
 
@@ -97,13 +102,12 @@
   // e la foto arrivava mentre ci si scorreva sopra.
   const vicine = new IntersectionObserver((v) => v.forEach((e) => { if (e.isIntersecting) { e.target.loading = 'eager'; vicine.unobserve(e.target); } }), { rootMargin: '0px 0px 150% 0px' });
   $$('img[loading="lazy"]').forEach((i) => vicine.observe(i));
-  const caratteri = document.fonts && document.fonts.load
-    ? Promise.all(['400 1em "Bodoni Moda"', '400 1em "Host Grotesk"'].map((f) => document.fonts.load(f))).catch(() => {})
-    : Promise.resolve();
+  const carattere = (f) => document.fonts?.load(f).catch(() => {});
+  const bodoni = carattere('400 1em "Bodoni Moda"');
+  const caratteri = Promise.all([bodoni, carattere('400 1em "Host Grotesk"'), carattere('500 1em "Host Grotesk"')]);
   let svelata = false;
   const svela = () => {
     if (svelata) return; svelata = true;
-    radice.classList.add('pronto', 'caratteri'); radice.classList.remove('prepara');
     // quello che è già in vista entra subito, senza aspettare il controllo che arriva un fotogramma dopo: la pagina si
     // componeva in due tempi (prima foto e stelle, poi titolo e bottone) e si vedeva un lampo (video di Giuseppe, 3/12)
     const soglia = innerHeight * 0.9;
@@ -112,6 +116,7 @@
       const r = bersaglio.getBoundingClientRect();
       if ((r.width || r.height) && r.bottom > 0 && r.top < soglia) inVista.add(bersaglio);
     }
+    radice.classList.add('pronto', 'caratteri'); radice.classList.remove('prepara');
     for (const [bersaglio, elementi] of gruppi) {
       if (inVista.has(bersaglio)) elementi.forEach((el) => el.classList.add('visto'));
       else io.observe(bersaglio);
@@ -125,7 +130,7 @@
     let via = false;
     const alza = () => { if (via) return; via = true; svela(); ing.classList.add('via'); setTimeout(() => ing.remove(), 900); };
     ing.addEventListener('click', alza);
-    Promise.race([document.fonts && document.fonts.load ? document.fonts.load('400 1em "Bodoni Moda"').catch(() => {}) : null, aspetta(250)])
+    Promise.race([bodoni, aspetta(250)])
       .then(() => { radice.classList.add('caratteri'); return aspetta(1150); }).then(alza);
     setTimeout(alza, 3200);
   } else {
@@ -141,7 +146,8 @@
       const fine = () => setTimeout(() => radice.classList.remove('subito', 'arrivo'), 80);
       Promise.resolve(window.__arrivo).then((vt) => { if (vt && vt.finished) vt.finished.then(fine, fine); else setTimeout(fine, 700); });
     } else {
-      Promise.race([caratteri, aspetta(250)]).then(svela); // prima pagina della visita o ricarica: le entrate si vedono
+      // I caratteri cambiano la disposizione dei testi, anche se font-display ne nasconde le lettere.
+      Promise.race([caratteri, aspetta(2500)]).then(svela);
     }
   }
 
@@ -411,7 +417,9 @@
     }
   };
   addEventListener('scroll', () => { if (!attesa) { attesa = true; requestAnimationFrame(aggiorna); } }, { passive: true });
-  addEventListener('resize', aggiorna); aggiorna();
+  addEventListener('resize', aggiorna);
+  // La geometria iniziale può aspettare il primo fotogramma, dopo il completamento del markup.
+  requestAnimationFrame(aggiorna);
 
   // Prova «tutto in Bodoni» (?bodoni): un avviso piccolo in basso a sinistra per tornare al normale (?sans)
   if (radice.classList.contains('tutto-bodoni')) {

@@ -1,5 +1,10 @@
 <!doctype html><html lang="it"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'none'; script-src-attr 'none'; style-src 'sha256-65aFpYK7HOPO7Pj3sVe4S9QexGB2G86Le6fZblkTfRo='; style-src-attr 'none'; img-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Direzioni visive | Alessandra Suppor</title><link rel="icon" href="../favicon.svg" type="image/svg+xml"><style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-d7VQnaqJurnwh+g6abYJKsZqtYd0Y2ITVP8EqjWoe7I='; script-src-attr 'none'; style-src 'sha256-7nmEgZUU4VLoUwjl2duIpAtGFnnt60G/WUfwfcMuhyQ='; style-src-attr 'none'; img-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Direzioni visive | Alessandra Suppor</title><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="../img/sopracciglia-1-prima.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="../font/bodoni-moda-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../font/host-grotesk-latin-400-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../font/host-grotesk-latin-500-normal.woff2" crossorigin>
+<style>
 @font-face{font-family:B;src:url(../font/bodoni-moda-latin-400-normal.woff2)}
 @font-face{font-family:H;font-weight:400;src:url(../font/host-grotesk-latin-400-normal.woff2)}
 @font-face{font-family:H;font-weight:500;src:url(../font/host-grotesk-latin-500-normal.woff2)}
@@ -127,12 +132,27 @@ h1{font:400 33px/1.08 B;margin-bottom:12px}
 body{display:block;padding:20px 0 60px;background:#e9e6e2}.intro-pag{max-width:390px;margin:0 auto 18px;padding:0 16px}.intro-pag h1{font:400 30px/1.1 B;margin-bottom:8px}.intro-pag p{font-size:15px;color:#4a4643}
 .indice{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.indice a{font:500 13px H;color:#121212;background:#fff;border-radius:999px;padding:6px 12px;text-decoration:none}
 .blocco{margin:0 auto 34px;max-width:390px}.blocco>p{font-size:14px;color:#4a4643;padding:0 16px 10px}.tel,.pannello{margin:0 auto;max-width:100%}
-@media (max-width:420px){.tel,.pannello{border-radius:0}}</style></head><body><main>
+@media (max-width:420px){.tel,.pannello{border-radius:0}}
+.attendi-font main{visibility:hidden}</style>
+<script>
+if (document.fonts) {
+  const classi = document.documentElement.classList;
+  const mostra = () => classi.remove('attendi-font');
+  classi.add('attendi-font');
+  const attesa = setTimeout(mostra, 2500);
+  addEventListener('DOMContentLoaded', () => {
+    Promise.allSettled(['400 1em B', '400 1em H', '500 1em H'].map((font) => document.fonts.load(font))).then(() => {
+      clearTimeout(attesa);
+      mostra();
+    });
+  }, { once: true });
+}
+</script></head><body><main>
 <div class="intro-pag"><h1>Direzioni visive</h1><p>Sette tavole, una sotto l'altra. In fondo, tre bottoni rotondi. Pagina privata dell'anteprima.</p><nav class="indice"><a href="#0-oggi">Oggi</a><a href="#1-sartoria">A</a><a href="#2-inchiostro">B</a><a href="#3-porcellana">C</a><a href="#4-firma">D</a><a href="#5-scelte-firma">E</a><a href="#6-scelte-nero">F</a><a href="#bottoni">Bottoni</a></nav></div>
 <section class="blocco" id="0-oggi"><p><b>Oggi: come Morgana</b>. Il sito di oggi: pillola nera, cerchio verde e slider uguali a quelli di Morgana.</p><div class="tel d-0-oggi"><div class="nome-dir">Oggi: come Morgana</div>
 <header><span class="marchio">Alessandra Suppor</span><span class="menu">Menu</span></header>
 <div class="testo"><h1>Trucco permanente di sopracciglia e labbra a Palermo</h1><p class="sotto">La forma la disegniamo sulle misure del tuo viso, e la approvi tu prima che io cominci.</p><div class="azioni"><a class="bot bot--p"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.43 1.3-1.97 1.38-.5.08-1.14.11-1.84-.12-.42-.13-.97-.32-1.66-.62-2.92-1.26-4.83-4.2-4.98-4.39-.14-.2-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.37z"/></svg>Prenota la consulenza gratuita</a><a class="link">Tutti i prima e dopo</a></div></div>
-<div class="cfr"><img src="../img/sopracciglia-1-prima.webp" width="900" height="1125" alt="Sopracciglia prima del trattamento"><img class="dopo" src="../img/sopracciglia-1-dopo.webp" width="900" height="1125" alt="Sopracciglia dopo del trattamento"><span class="linea"></span><span class="etich p">Prima</span><span class="etich d">Dopo</span><span class="man">‹ ›</span></div>
+<div class="cfr"><img src="../img/sopracciglia-1-prima.webp" width="900" height="1125" alt="Sopracciglia prima del trattamento" fetchpriority="high"><img class="dopo" src="../img/sopracciglia-1-dopo.webp" width="900" height="1125" alt="Sopracciglia dopo del trattamento"><span class="linea"></span><span class="etich p">Prima</span><span class="etich d">Dopo</span><span class="man">‹ ›</span></div>
 <p class="didascalia">Foto subito dopo la prima seduta: a guarigione il colore si schiarisce.</p>
 <section class="rec"><h2>Recensioni</h2><blockquote>Lavoro fantastico, naturale e studiato su di me.</blockquote><p class="chi">★★★★★ Federica, sopracciglia · Google</p></section>
 <a class="fisso"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.68-1.43 1.3-1.97 1.38-.5.08-1.14.11-1.84-.12-.42-.13-.97-.32-1.66-.62-2.92-1.26-4.83-4.2-4.98-4.39-.14-.2-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.83 2.01.9 2.16.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.14-.3.3-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.45.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.2-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.14.49.22.56.34.07.12.07.7-.17 1.37z"/></svg></a></div></section>
