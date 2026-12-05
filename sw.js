@@ -1,5 +1,5 @@
-// Le pagine principali restano sul telefono: si aprono subito e intanto si aggiornano. Versione v=mxaeenyd.
-const VERSIONE = 'v=mxaeenyd', CACHE = 'as-' + VERSIONE, FOTO = 'as-foto';
+// Le pagine principali restano sul telefono per quando manca la rete; con la rete si apre sempre la versione nuova. Versione v=mxaew5ah.
+const VERSIONE = 'v=mxaew5ah', CACHE = 'as-' + VERSIONE, FOTO = 'as-foto';
 const PAGINE = ["./","index.html","sopracciglia.html","labbra.html","sposa.html","domande.html","contatti.html","guide.html","offline.html","guida-guarigione.html","guida-guarigione-labbra.html","guida-ritocco.html"];
 // una pagina alla volta: se una manca, le altre restano salvate (addAll è tutto o niente)
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => Promise.all(PAGINE.map((p) => c.add(p).catch(() => {}))))); });
@@ -11,9 +11,15 @@ self.addEventListener('fetch', (e) => {
   if (q.mode === 'navigate') {
     e.respondWith((async () => {
       const c = await caches.open(CACHE), k = chiave(u);
+      // 5/12 (Giuseppe vedeva la versione vecchia dopo ogni pubblicazione): prima la rete, senza la cache del browser;
+      // la copia salvata solo se la rete manca o tarda più di 3 secondi.
       const salvata = await c.match(k, { ignoreSearch: true });
-      const rete = fetch(q).then((r) => { if (r.ok && r.type === 'basic') c.put(k, r.clone()); return r; });
-      if (salvata) { e.waitUntil(rete.catch(() => {})); return salvata; }
+      const rete = fetch(u.href, { cache: 'no-cache', credentials: 'same-origin' }).then((r) => { if (r.ok && r.type === 'basic') c.put(k, r.clone()); return r; });
+      if (salvata) {
+        e.waitUntil(rete.catch(() => {}));
+        const tardi = new Promise((ok) => setTimeout(() => ok(salvata), 3000));
+        return Promise.race([rete.then((r) => (r.ok ? r : salvata), () => salvata), tardi]);
+      }
       // senza rete e pagina mai aperta: la pagina «Sei senza rete» con le guide che restano sul telefono
       return rete.catch(async () => (await c.match('offline.html')) || Response.error());
     })());
