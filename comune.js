@@ -46,7 +46,20 @@
     if (h.closest('.righe')) return;
     const testo = h.textContent.trim();
     h.setAttribute('aria-label', testo); h.dataset.entra = 'parole';
-    h.innerHTML = testo.split(/ +/).map((w, j) => '<span class="p" aria-hidden="true"><i style="--j:' + j + '">' + w + '</i></span>').join(' ');
+    const parole = testo.split(/ +/);
+    const frammento = document.createDocumentFragment();
+    parole.forEach((parola, i) => {
+      if (i) frammento.append(' ');
+      const span = document.createElement('span');
+      span.className = 'p';
+      span.setAttribute('aria-hidden', 'true');
+      const lettera = document.createElement('i');
+      lettera.style.setProperty('--j', i);
+      lettera.textContent = parola;
+      span.append(lettera);
+      frammento.append(span);
+    });
+    h.replaceChildren(frammento);
   });
 
   // Le altre due entrate: testi che salgono di poco, foto che si scoprono dal basso
@@ -93,7 +106,16 @@
     radice.classList.add('pronto', 'caratteri'); radice.classList.remove('prepara');
     // quello che è già in vista entra subito, senza aspettare il controllo che arriva un fotogramma dopo: la pagina si
     // componeva in due tempi (prima foto e stelle, poi titolo e bottone) e si vedeva un lampo (video di Giuseppe, 3/12)
-    gruppi.forEach((els, b) => { const r = b.getBoundingClientRect(); if ((r.width || r.height) && r.bottom > 0 && r.top < innerHeight * 0.9) els.forEach((el) => el.classList.add('visto')); else io.observe(b); });
+    const soglia = innerHeight * 0.9;
+    const inVista = new Set();
+    for (const bersaglio of gruppi.keys()) {
+      const r = bersaglio.getBoundingClientRect();
+      if ((r.width || r.height) && r.bottom > 0 && r.top < soglia) inVista.add(bersaglio);
+    }
+    for (const [bersaglio, elementi] of gruppi) {
+      if (inVista.has(bersaglio)) elementi.forEach((el) => el.classList.add('visto'));
+      else io.observe(bersaglio);
+    }
   };
   // Entrata col nome (solo home, prima visita della sessione): il nome si scrive, poi il velo sale e la pagina entra
   const ing = $('#ingresso');
@@ -397,10 +419,14 @@
     document.body.appendChild(a);
   }
 
-  // Memoria sul telefono (sw.js): dalla seconda pagina in poi tutto si apre dalla memoria e intanto si aggiorna.
+  // Memoria sul telefono (sw.js): prima la rete, memoria per le visite senza rete.
   // Niente ricarica automatica quando arriva una pubblicazione nuova (3/12 sera): ricaricando, il titolo saliva due volte.
   // La versione nuova si vede dalla pagina dopo.
   if ('serviceWorker' in navigator && isSecureContext && location.protocol !== 'file:' && !(navigator.connection && navigator.connection.saveData)) {
-    addEventListener('load', () => setTimeout(() => navigator.serviceWorker.register('sw.js').catch(() => {}), 1200));
+    addEventListener('load', () => setTimeout(() => {
+      const registra = () => navigator.serviceWorker.register('sw.js').catch(() => {});
+      if ('requestIdleCallback' in window) requestIdleCallback(registra, { timeout: 1500 });
+      else registra();
+    }, 1200), { once: true });
   }
 })();
