@@ -788,3 +788,8 @@ main:focus { outline: none; }
 }
 /* 5/12: «Come funziona» in home, meno bianco sopra e sotto sul computer (era 120 px per lato) */
 @media (min-width: 900px) { .due-col.come-funziona { padding-top: 64px; padding-bottom: 64px; } }
+
+/* 5/12 (Giuseppe: sul computer la foto aperta era troppo zoomata). Dentro la griglia della galleria max-height: 100% non vale,
+   e una foto alta (1069 x 1600) usciva dallo schermo tagliata. L'altezza si lega allo schermo: spazio per conta, chiudi e didascalia. */
+.lb-centro img { width: auto; height: auto; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); }
+@media (min-width: 900px) { .lb-centro img { max-height: calc(100vh - 190px); max-height: calc(100dvh - 190px); } }
