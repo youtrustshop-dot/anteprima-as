@@ -397,6 +397,8 @@ button.zoomabile img { width: 100%; }
 .pd-nota { font-size: 15px; color: var(--servizio); margin-top: 18px; max-width: 46ch; }
 .confronti, .coppie { display: grid; gap: 24px; }
 @media (min-width: 900px) { .confronti, .coppie { grid-template-columns: 1fr 1fr; gap: 36px; max-width: 1040px; } }
+/* 6/12: con un numero dispari di coppie l'ultima sta al centro, non sola a sinistra */
+@media (min-width: 900px) { .confronti > :last-child:nth-child(odd), .coppie > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 18px); } }
 
 /* Servizi in home: due carte con la foto */
 .servizi { display: grid; gap: 28px; }
