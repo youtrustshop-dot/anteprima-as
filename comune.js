@@ -1,11 +1,36 @@
 // Comportamenti comuni a tutte le pagine. Ogni parte controlla che i suoi elementi esistano.
 // Revisione del 3/12 e rifiniture del 4/12: tre sole entrate senza doppio caricamento, menu e domande che si aprono morbidi,
 // zoom con frecce a metà, scorrimento animato, pizzico stabile e pagina ferma sotto, cerchio WhatsApp con il messaggio della sezione.
-(() => {
+(async () => {
   const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const radice = document.documentElement;
+  // Memoria sul telefono (sw.js): prima la rete, memoria per le visite senza rete.
+  // Niente ricarica automatica quando arriva una pubblicazione nuova (3/12 sera): ricaricando, il titolo saliva due volte.
+  // La versione nuova si vede dalla pagina dopo.
+  if ('serviceWorker' in navigator && isSecureContext && location.protocol !== 'file:' && !(navigator.connection && navigator.connection.saveData)) {
+    addEventListener('load', () => setTimeout(() => {
+      const registra = () => navigator.serviceWorker.register('sw.js').catch(() => {});
+      if ('requestIdleCallback' in window) requestIdleCallback(registra, { timeout: 1500 });
+      else registra();
+    }, 1200), { once: true });
+  }
+
+  const aspetta = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  const carattere = (f) => document.fonts?.load(f).catch(() => {});
+  const bodoni = carattere('400 1em "Bodoni Moda"');
+  const caratteri = Promise.all([bodoni, carattere('400 1em "Host Grotesk"'), carattere('500 1em "Host Grotesk"')]);
+
+  // Terser elimina i comportamenti assenti nella pagina generata. Il sorgente
+  // autonomo riconosce la stessa pagina dal markup.
+  if (typeof PAGINA_LINK === 'boolean' ? PAGINA_LINK : document.body.classList.contains('pagina-link')) {
+    Promise.race([caratteri, aspetta(2500)]).then(() => {
+      radice.classList.add('pronto', 'caratteri');
+      radice.classList.remove('prepara');
+    });
+    return;
+  }
   const numero = document.body.dataset.wa;
   const linkWa = (t) => 'https://wa.me/' + numero + '?text=' + encodeURIComponent(t);
   const curva = 'cubic-bezier(.2,.7,.1,1)';
@@ -41,26 +66,14 @@
     document.addEventListener('click', (e) => { if (nav.classList.contains('aperta') && !e.target.closest('header')) chiudi(); });
   }
 
+  // Alla prima visita il menu è già utilizzabile. Lascia terminare il parsing e
+  // dà al browser una prima occasione di disegnare prima di preparare le entrate.
+  if (!radice.classList.contains('arrivo')) {
+    if (globalThis.scheduler?.yield) await scheduler.yield();
+    else await aspetta(0);
+  }
   // Titoli che salgono parola per parola da una maschera: il testo intero resta leggibile dai lettori di schermo
-  $$('main section h2, main .intro h1, main .contatto h1').forEach((h) => {
-    if (h.closest('.righe')) return;
-    const testo = h.textContent.trim();
-    h.setAttribute('aria-label', testo); h.dataset.entra = 'parole';
-    const parole = testo.split(/ +/);
-    const frammento = document.createDocumentFragment();
-    parole.forEach((parola, i) => {
-      if (i) frammento.append(' ');
-      const span = document.createElement('span');
-      span.className = 'p';
-      span.setAttribute('aria-hidden', 'true');
-      const lettera = document.createElement('i');
-      lettera.style.setProperty('--j', i);
-      lettera.textContent = parola;
-      span.append(lettera);
-      frammento.append(span);
-    });
-    h.replaceChildren(frammento);
-  });
+  $$('[data-parole]').forEach((h) => { h.dataset.entra = 'parole'; });
 
   // Le altre due entrate: testi che salgono di poco, foto che si scoprono dal basso
   const segna = (sel, tipo) => {
@@ -77,6 +90,8 @@
   segna('main .testa > p, main .due-col .testa > p, .voce, .servizio > h3, .servizio > p, .servizio > .link, .domanda, .impegni li, .misure li, main .azioni, .pd-nota, .citazione, .dove-righe > :not(h2), .contatto-testo > :not(h1), .contatto-racconto > *, .preventivo-wa > *', 'testo');
 
   const gruppi = new Map();
+  const fisso = $('#wa-fisso');
+  const primo = $('main .bottone[data-wa]');
   $$('[data-entra]').forEach((el) => {
     const bersaglio = el.closest('.confronti, .coppie, .griglia, .servizi, .collage, .striscia, .lista, .domande, .impegni, .misure') || el;
     if (!gruppi.has(bersaglio)) gruppi.set(bersaglio, []);
@@ -84,15 +99,20 @@
   });
   // Una foto che entra scorrendo si scopre quando è pronta (al massimo 450 ms di attesa): prima si scopriva il riquadro
   // vuoto e la foto compariva dopo (Giuseppe, 3/12 notte, sposa e contatti).
-  const io = new IntersectionObserver((v) => v.forEach((e) => {
-    if (!e.isIntersecting) return;
-    const els = gruppi.get(e.target); io.unobserve(e.target);
-    pronte(els).then(() => els.forEach((el) => el.classList.add('visto')));
-  }), { threshold: 0, rootMargin: '0px 0px -10% 0px' });
+  let primoControllo = !radice.classList.contains('arrivo');
+  const io = new IntersectionObserver((voci) => {
+    for (const voce of voci) {
+      if (!voce.isIntersecting) continue;
+      const elementi = gruppi.get(voce.target);
+      io.unobserve(voce.target);
+      const mostra = () => elementi.forEach((el) => el.classList.add('visto'));
+      if (primoControllo) mostra();
+      else pronte(elementi).then(mostra);
+    }
+    primoControllo = false;
+  }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
 
-  // La pagina resta nascosta (classe «prepara» messa nell'head) finché le entrate e i caratteri non sono pronti:
-  // su iPhone il titolo compariva col carattere di riserva e poi cambiava, e sembrava animarsi due volte.
-  const aspetta = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  // Le entrate attendono i caratteri per evitare che un titolo si muova due volte.
   const pronte = (els) => {
     const foto = els.flatMap((el) => (el.tagName === 'IMG' ? [el] : [...el.querySelectorAll('img')]));
     if (!foto.length) return Promise.resolve();
@@ -102,21 +122,25 @@
   // e la foto arrivava mentre ci si scorreva sopra.
   const vicine = new IntersectionObserver((v) => v.forEach((e) => { if (e.isIntersecting) { e.target.loading = 'eager'; vicine.unobserve(e.target); } }), { rootMargin: '0px 0px 150% 0px' });
   $$('img[loading="lazy"]').forEach((i) => vicine.observe(i));
-  const carattere = (f) => document.fonts?.load(f).catch(() => {});
-  const bodoni = carattere('400 1em "Bodoni Moda"');
-  const caratteri = Promise.all([bodoni, carattere('400 1em "Host Grotesk"'), carattere('500 1em "Host Grotesk"')]);
   let svelata = false;
   const svela = () => {
     if (svelata) return; svelata = true;
-    // quello che è già in vista entra subito, senza aspettare il controllo che arriva un fotogramma dopo: la pagina si
-    // componeva in due tempi (prima foto e stelle, poi titolo e bottone) e si vedeva un lampo (video di Giuseppe, 3/12)
-    const soglia = innerHeight * 0.9;
+    // Durante il cambio pagina il nuovo documento deve essere già composto al primo
+    // fotogramma. Alla prima visita è il browser a fornire le intersezioni dopo il layout.
     const inVista = new Set();
-    for (const bersaglio of gruppi.keys()) {
-      const r = bersaglio.getBoundingClientRect();
-      if ((r.width || r.height) && r.bottom > 0 && r.top < soglia) inVista.add(bersaglio);
+    if (radice.classList.contains('arrivo')) {
+      const soglia = innerHeight * 0.9;
+      for (const bersaglio of gruppi.keys()) {
+        const r = bersaglio.getBoundingClientRect();
+        if ((r.width || r.height) && r.bottom > 0 && r.top < soglia) inVista.add(bersaglio);
+      }
     }
     radice.classList.add('pronto', 'caratteri'); radice.classList.remove('prepara');
+    // Il primo bottone può trovarsi in una sezione il cui layout era rinviato.
+    if (fisso && primo) new IntersectionObserver(([voce]) => {
+      primoVisto = voce.isIntersecting || voce.boundingClientRect.top > 0;
+      aggiornaFisso();
+    }).observe(primo);
     for (const [bersaglio, elementi] of gruppi) {
       if (inVista.has(bersaglio)) elementi.forEach((el) => el.classList.add('visto'));
       else io.observe(bersaglio);
@@ -188,7 +212,7 @@
   const lb = $('#galleria-piena');
   const foto = $$('[data-piena]');
   let aperta = false;
-  if (lb && foto.length) {
+  if ((typeof FOTO_APRIBILI === 'undefined' || FOTO_APRIBILI) && lb && foto.length) {
     let i = 0, ritorno = null, yPagina = 0, occupato = false, inerti = [];
     // colore delle barre del browser (theme-color): scuro con la galleria aperta, bianco alla chiusura
     const tema = (c) => { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', c); };
@@ -339,14 +363,13 @@
 
   // Contatto WhatsApp fisso (pillola «Scrivimi» dal 3/12 sera): compare quando il bottone della prima schermata esce dallo schermo, sparisce sul piede,
   // con la tastiera aperta e nella galleria; porta il messaggio della sezione che si sta guardando.
-  const fisso = $('#wa-fisso');
-  const primo = $('main .bottone[data-wa]');
   const piedePag = $('.piede');
   let primoVisto = !!primo, piedeVisto = false, campo = false, sopraBottone = false;
+  const fissoNascosto = () => primoVisto || piedeVisto || aperta || campo;
   function aggiornaFisso() {
     if (!fisso) return;
-    const su = !primoVisto && !piedeVisto && !aperta && !campo && !sopraBottone && (primo || scrollY > innerHeight * 0.4);
-    fisso.classList.toggle('su', !!su);
+    if (fissoNascosto()) fisso.classList.remove('su');
+    else programmaAggiornamento();
   }
   // La pillola «Scrivimi» è più larga del cerchio di prima (3/12 sera): si fa da parte mentre sotto passa un bottone
   // o un link della pagina, o le parole prima e dopo sotto le foto, così non ne copre mai la scritta. La zona si misura sul posto fisso, non sull'animazione.
@@ -361,10 +384,9 @@
     const sinistra = destra - fisso.offsetWidth - 2 * m, alto = basso - fisso.offsetHeight - 2 * m;
     const sotto = sottoFisso.some((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > sinistra && r.left < destra && r.bottom > alto && r.top < basso; });
     if (sotto) { clearTimeout(sottoTimer); sottoTimer = 0; sopraBottone = true; }
-    else if (sopraBottone && !sottoTimer) sottoTimer = setTimeout(() => { sottoTimer = 0; sopraBottone = false; controllaSotto(); aggiornaFisso(); }, 450);
+    else if (sopraBottone && !sottoTimer) sottoTimer = setTimeout(() => { sottoTimer = 0; sopraBottone = false; programmaAggiornamento(); }, 450);
   };
   if (fisso) {
-    if (primo) new IntersectionObserver((v) => { primoVisto = v[0].isIntersecting || v[0].boundingClientRect.top > 0; aggiornaFisso(); }).observe(primo);
     if (piedePag) new IntersectionObserver((v) => { piedeVisto = v[0].isIntersecting; aggiornaFisso(); }).observe(piedePag);
     addEventListener('focusin', (e) => { if (e.target.matches('input, textarea, select')) { campo = true; aggiornaFisso(); } });
     addEventListener('focusout', (e) => { if (e.target.matches('input, textarea, select')) { campo = false; aggiornaFisso(); } });
@@ -375,6 +397,14 @@
     const s = sezioni.find((el) => { const r = el.getBoundingClientRect(); return r.top <= y && r.bottom >= y; });
     return s ? s.dataset.waSezione : document.body.dataset.waPagina;
   };
+  const aggiornaMessaggio = (m) => {
+    if (m && m !== fisso.dataset.wa) { fisso.href = linkWa(m); fisso.dataset.wa = m; }
+  };
+  if (fisso) {
+    const preparaLink = () => aggiornaMessaggio(messaggioInVista());
+    fisso.addEventListener('focus', preparaLink);
+    fisso.addEventListener('click', preparaLink);
+  }
 
   // Preventivo sposa: data e luogo scrivono il messaggio; sotto la data compare quando fare le sopracciglia
   const pData = $('#p-data'), pLuogo = $('#p-luogo'), pBtn = $('#wa-preventivo'), sEsito = $('#s-esito'), pAnteprima = $('#anteprima-messaggio');
@@ -403,23 +433,30 @@
     scriviMsg();
   }
 
-  // Scorrimento: collage della sposa e messaggio del cerchio WhatsApp. Un solo ascoltatore.
+  // La geometria serve solo vicino al collage o quando la pillola può comparire.
   const collage = $('#collage');
-  let attesa = false, ultimo = '';
+  let collageVicino = false, attesa = false;
   const aggiorna = () => {
     attesa = false;
-    if (!ridotto && collage) collage.style.setProperty('--s', (-(collage.getBoundingClientRect().top - innerHeight / 2) / innerHeight).toFixed(3));
-    if (fisso && !aperta) {
-      const m = messaggioInVista();
-      if (m && m !== ultimo) { ultimo = m; fisso.href = linkWa(m); fisso.dataset.wa = m; }
-      controllaSotto();
-      aggiornaFisso();
-    }
+    const puoComparire = fisso && !fissoNascosto() && (primo || scrollY > innerHeight * 0.4);
+    const m = puoComparire ? messaggioInVista() : '';
+    if (puoComparire) controllaSotto();
+    const posizione = collageVicino ? (0.5 - collage.getBoundingClientRect().top / innerHeight).toFixed(3) : null;
+    if (posizione !== null) collage.style.setProperty('--s', posizione);
+    if (m) aggiornaMessaggio(m);
+    fisso?.classList.toggle('su', !!puoComparire && !sopraBottone);
   };
-  addEventListener('scroll', () => { if (!attesa) { attesa = true; requestAnimationFrame(aggiorna); } }, { passive: true });
-  addEventListener('resize', aggiorna);
-  // La geometria iniziale può aspettare il primo fotogramma, dopo il completamento del markup.
-  requestAnimationFrame(aggiorna);
+  function programmaAggiornamento() {
+    if (!attesa) { attesa = true; requestAnimationFrame(aggiorna); }
+  }
+  if (collage && !ridotto) {
+    new IntersectionObserver(([voce]) => {
+      collageVicino = voce.isIntersecting;
+      if (collageVicino) programmaAggiornamento();
+    }, { rootMargin: '100% 0px' }).observe(collage);
+  }
+  addEventListener('scroll', programmaAggiornamento, { passive: true });
+  addEventListener('resize', programmaAggiornamento);
 
   // Prova «tutto in Bodoni» (?bodoni): un avviso piccolo in basso a sinistra per tornare al normale (?sans)
   if (radice.classList.contains('tutto-bodoni')) {
@@ -427,14 +464,4 @@
     document.body.appendChild(a);
   }
 
-  // Memoria sul telefono (sw.js): prima la rete, memoria per le visite senza rete.
-  // Niente ricarica automatica quando arriva una pubblicazione nuova (3/12 sera): ricaricando, il titolo saliva due volte.
-  // La versione nuova si vede dalla pagina dopo.
-  if ('serviceWorker' in navigator && isSecureContext && location.protocol !== 'file:' && !(navigator.connection && navigator.connection.saveData)) {
-    addEventListener('load', () => setTimeout(() => {
-      const registra = () => navigator.serviceWorker.register('sw.js').catch(() => {});
-      if ('requestIdleCallback' in window) requestIdleCallback(registra, { timeout: 1500 });
-      else registra();
-    }, 1200), { once: true });
-  }
 })();

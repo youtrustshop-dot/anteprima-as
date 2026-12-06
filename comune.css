@@ -373,6 +373,9 @@ header { position: sticky; }
 .griglia { display: block; columns: 2; column-gap: 8px; }
 .griglia figure, .griglia figure:nth-child(3n) { break-inside: avoid; margin: 0 0 8px; grid-column: auto; }
 .griglia img, .griglia figure:nth-child(3n) img { aspect-ratio: auto var(--r); height: auto; object-fit: initial; width: 100%; }
+/* Le colonne conoscono l'altezza di ogni miniatura già prima di disporre
+   il bottone e la foto. Il rapporto viene dalle dimensioni dell'originale. */
+.prepara .griglia figure { aspect-ratio: var(--r); contain: size layout; content-visibility: auto; }
 .griglia figcaption { font-size: 15px; color: var(--servizio); padding: 6px 2px 4px; }
 @media (min-width: 900px) { .griglia { columns: 3; column-gap: 14px; } .griglia figure { margin-bottom: 14px; } }
 
@@ -572,8 +575,11 @@ header { view-transition-name: testata; }
 
 /* ===== Rifiniture del 4/12 ===== */
 
-/* La pagina compare una volta sola: resta nascosta finché le entrate non sono pronte (classe messa nell'head, tolta da comune.js) */
+/* I titoli animati aspettano i caratteri. Il testo di lettura e le foto di apertura
+   possono essere dipinti dal browser appena disponibili. */
 .prepara main, .prepara .piede { visibility: hidden; }
+.prepara .intro > p.grigio:not(:has(a.link)), .prepara .pagina-testo > p.grigio:not(:has(a.link)),
+.prepara .apertura > figure, .prepara .intro-foto, .prepara .biglietto picture { visibility: visible; }
 /* Entrata col nome: solo sulla home e solo alla prima visita. La firma parte quando il carattere è pronto, così non cambia a metà. */
 .senza-ingresso .ingresso { display: none; }
 /* Arrivo da un'altra pagina con la dissolvenza: quello che è in vista compare già al suo posto (vedi comune.js) */
