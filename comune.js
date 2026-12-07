@@ -218,9 +218,22 @@
     const tema = (c) => { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', c); };
     const centro = $('.lb-centro', lb), grande = $('img', lb), dida = $('.lb-dida', lb), conta = $('.lb-conta', lb);
     const mini = (n) => foto[n].querySelector('img');
-    const pronta = (url) => new Promise((ok) => { const x = new Image(); x.onload = x.onerror = () => (x.decode ? x.decode().catch(() => {}).then(ok) : ok()); x.src = url; });
+    const pronta = (url) => new Promise((ok) => { const x = new Image(); x.onload = x.onerror = () => (x.decode ? x.decode().catch(() => {}).then(() => ok(x)) : ok(x)); x.src = url; });
     const precarica = (n) => { [n - 1, n + 1].forEach((k) => pronta(foto[(k + foto.length) % foto.length].dataset.piena)); };
-    const scrivi = (n) => { i = (n + foto.length) % foto.length; const f = foto[i]; grande.src = f.dataset.piena; grande.alt = mini(i)?.alt || ''; dida.textContent = f.dataset.dida || ''; conta.textContent = (i + 1) + ' / ' + foto.length; };
+    const scrivi = (n, url) => { i = (n + foto.length) % foto.length; const f = foto[i]; grande.src = url || f.dataset.piena; grande.alt = mini(i)?.alt || ''; dida.textContent = f.dataset.dida || ''; conta.textContent = (i + 1) + ' / ' + foto.length; };
+    // Prima apertura a scatti (7/12 sera, Giuseppe, ritratto in home): la miniatura mostra l'AVIF, lo zoom usava il WebP mai caricato.
+    // Al primo tocco il telefono lo scaricava, lo decodificava e lo passava alla scheda grafica proprio mentre partiva l'animazione
+    // (traccia di Chrome: 88 ms fermi a metà corsa; dal secondo tocco era già in memoria). Ora lo zoom parte con la stessa immagine
+    // già sullo schermo; se il WebP ha più definizione la sostituisce a zoom finito, con le stesse proporzioni.
+    const vista = (n) => mini(n)?.currentSrc || foto[n].dataset.piena;
+    const definisci = (n) => {
+      const url = foto[n].dataset.piena;
+      if (new URL(url, location.href).href === grande.currentSrc) return;
+      // la miniatura è già alla larghezza piena della foto (telefoni): niente da scaricare
+      const piena = +mini(n)?.getAttribute('width') || 0;
+      if (piena && grande.naturalWidth >= piena) return;
+      pronta(url).then((x) => { if (i === n && !lb.hidden && x.naturalWidth > grande.naturalWidth) grande.src = url; });
+    };
 
     // ingrandimento con le dita
     let scala = 1, tx = 0, ty = 0;
@@ -236,9 +249,10 @@
       if (occupato) return; occupato = true;
       ritorno = document.activeElement; aperta = true; aggiornaFisso();
       const da = mini(n).getBoundingClientRect();
-      await pronta(foto[n].dataset.piena);
+      const prima = vista(n);
+      await pronta(prima);
       [lb, grande, ...$$('.lb-alto, .lb-basso, .lb-freccia', lb)].forEach((el) => el.getAnimations?.().forEach((x) => x.cancel()));
-      scrivi(n);
+      scrivi(n, prima);
       // Tremolio alla prima apertura (3/12 notte): la foto grande non era ancora pronta nell'elemento quando se ne misurava
       // la posizione, e lo zoom partiva da misure sbagliate. Tornando sulla pagina era già in memoria e non succedeva.
       // Ora si aspetta che sia pronta (al massimo 400 ms) prima di misurare.
@@ -265,7 +279,9 @@
       inerti = [...document.body.children].filter((el) => el !== lb && !el.contains(lb) && !el.inert);
       inerti.forEach((el) => { el.inert = true; });
       $('.lb-chiudi', lb).focus({ preventScroll: true });
-      precarica(n); occupato = false;
+      occupato = false;
+      // foto più definita e vicine solo a zoom finito: scaricarle durante l'animazione la faceva andare a scatti
+      setTimeout(() => { if (!lb.hidden && i === n) { definisci(n); precarica(n); } }, 460);
     };
     const chiudi = async () => {
       if (occupato || lb.hidden) return; occupato = true;
