@@ -286,8 +286,12 @@
     const chiudi = async () => {
       if (occupato || lb.hidden) return; occupato = true;
       azzera(false); radice.classList.remove('lb-aperta'); tema('#ffffff');
-      const a = grande.getBoundingClientRect();
       sblocca();
+      // Foto doppia in chiusura (7/12 sera, video di Giuseppe): la foto grande si misurava prima di sbloccare la pagina; su iPhone
+      // lo sblocco cambia l'altezza delle barre di Safari, la galleria si ridimensiona e la foto atterrava più in alto della
+      // miniatura (due facce sfalsate per un terzo di secondo). Ora si misurano tutte e due a schermo fermo, un fotogramma dopo.
+      await new Promise((ok) => requestAnimationFrame(ok));
+      const a = grande.getBoundingClientRect();
       const da = mini(i).getBoundingClientRect();
       const dentro = da.bottom > 0 && da.top < innerHeight;
       const k = dentro && a.width ? [{ transform: 'none', opacity: 1 }, { transform: `translate(${da.left + da.width / 2 - (a.left + a.width / 2)}px, ${da.top + da.height / 2 - (a.top + a.height / 2)}px) scale(${da.width / a.width})`, opacity: 0.5 }] : [{ transform: 'none', opacity: 1 }, { transform: 'scale(.94)', opacity: 0 }];

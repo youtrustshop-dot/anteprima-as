@@ -603,7 +603,9 @@ header { view-transition-name: testata; }
 @media (prefers-reduced-motion: reduce) { .ingresso { display: none; } }
 
 /* Zoom a tutto schermo: frecce tonde a metà altezza, chiudi tondo, foto stabile mentre si ingrandisce */
-.lb { position: fixed; inset: 0; z-index: 60; background: rgba(12,12,12,.94); display: grid; grid-template-rows: auto 1fr auto; color: #fff; padding-top: env(safe-area-inset-top, 0px); overscroll-behavior: contain; touch-action: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.lb { position: fixed; inset: 0; z-index: 60; background: rgba(12,12,12,.94); display: grid; grid-template-rows: auto 1fr auto; color: #fff; padding-top: env(safe-area-inset-top, 0px); overscroll-behavior: contain; touch-action: none; }
+/* 7/12 sera, video di Giuseppe: niente sfocatura dietro la galleria. Con lo sfondo che sfuma, la pagina restava sfocata
+   in chiusura e tornava nitida di colpo, e all'apertura si sfocava in un fotogramma; sotto lo sfondo al 94% non si vedeva comunque. */
 .lb-alto { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; font-size: 15px; }
 .lb-centro { display: grid; place-items: center; overflow: hidden; padding: 0 12px; min-height: 0; touch-action: none; user-select: none; -webkit-user-select: none; }
 .lb-centro img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: var(--raggio); will-change: transform; -webkit-user-drag: none; user-select: none; transform-origin: center center; }
