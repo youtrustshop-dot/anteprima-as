@@ -187,7 +187,8 @@
     o.observe(c);
   });
 
-  // Domande a fisarmonica: la risposta si apre e si chiude con un'animazione leggera; ne resta aperta una per gruppo
+  // Domande a fisarmonica: la risposta si apre e si chiude con un'animazione leggera.
+  // Se ne possono tenere aperte quante si vuole (Giuseppe, 8/12): aprirne una non chiude le altre.
   const apriDomanda = (d, aperta) => {
     const r = $('.risposta', d); if (!r || d.dataset.muove) return;
     if (aperta === d.open) return;
@@ -201,9 +202,7 @@
   $$('.domande').forEach((g) => $$('details', g).forEach((d) => {
     $('summary', d).addEventListener('click', (e) => {
       e.preventDefault();
-      const apri = !d.open;
-      if (apri) $$('details[open]', g).forEach((x) => { if (x !== d) apriDomanda(x, false); });
-      apriDomanda(d, apri);
+      apriDomanda(d, !d.open);
     });
   }));
 
