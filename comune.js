@@ -41,7 +41,7 @@
     return;
   }
   const numero = document.body.dataset.wa;
-  const linkWa = (t) => 'https://wa.me/' + numero + '?text=' + encodeURIComponent(t);
+  const linkWa = (t) => 'https://wa.me/' + numero + '?text=' + encodeURIComponent(t).replace(/'/g, '%27');
   const curva = 'cubic-bezier(.2,.7,.1,1)';
   const anima = (el, k, o) => (ridotto || !el.animate ? { finished: Promise.resolve() } : el.animate(k, { easing: curva, fill: 'none', ...o }));
 
