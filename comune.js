@@ -9,7 +9,16 @@
   // Memoria sul telefono (sw.js): prima la rete, memoria per le visite senza rete.
   // Niente ricarica automatica quando arriva una pubblicazione nuova (3/12 sera): ricaricando, il titolo saliva due volte.
   // La versione nuova si vede dalla pagina dopo.
-  if ('serviceWorker' in navigator && isSecureContext && location.protocol !== 'file:' && !(navigator.connection && navigator.connection.saveData)) {
+  // Memoria spenta (SW=spento, docs/SERVICE_WORKER.md): niente registrazione; si toglie quella di questo sito
+  // (solo se lo scope è proprio questa cartella: sull'indirizzo dell'anteprima vivono altri siti) e le sue memorie.
+  if (typeof SW_SPENTO === 'boolean' && SW_SPENTO) {
+    const qui = new URL('./', location.href).href;
+    if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistration('./').then((r) => r && r.scope === qui && r.unregister()).catch(() => {});
+    // di nuovo a pagina caricata: finché la pagina aperta resta sotto il sw.js vecchio, le foto possono riscrivere la memoria
+    const pulisci = () => typeof caches !== 'undefined' && caches.keys().then((k) => k.forEach((n) => n.startsWith('as-') && caches.delete(n))).catch(() => {});
+    pulisci();
+    addEventListener('load', () => setTimeout(pulisci, 1500), { once: true });
+  } else if ('serviceWorker' in navigator && isSecureContext && location.protocol !== 'file:' && !(navigator.connection && navigator.connection.saveData)) {
     addEventListener('load', () => setTimeout(() => {
       const registra = () => navigator.serviceWorker.register('sw.js').catch(() => {});
       if ('requestIdleCallback' in window) requestIdleCallback(registra, { timeout: 1500 });

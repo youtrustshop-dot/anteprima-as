@@ -1,9 +1,10 @@
-// Le pagine principali restano sul telefono per quando manca la rete; con la rete si apre sempre la versione nuova. Versione v=mxg4nois.
-const VERSIONE = 'v=mxg4nois', CACHE = 'as-' + VERSIONE, FOTO = 'as-foto';
-const PAGINE = ["index.html","sopracciglia.html","labbra.html","sposa.html","domande.html","contatti.html","guide.html","offline.html","guida-guarigione.html","guida-guarigione-labbra.html","guida-ritocco.html"], FONT = ["font/ridotto-bodoni-400.woff2?ca770704d5d6","font/ridotto-grotesk-400.woff2?0f2d60a09c5a","font/ridotto-grotesk-500.woff2?eb0e7833954e"];
+// Le pagine principali restano sul telefono per quando manca la rete; con la rete si apre sempre la versione nuova. Versione v=mxgivgrq.
+const VERSIONE = 'v=mxgivgrq', CACHE = 'as-' + VERSIONE, FOTO = 'as-foto-66488f10c4ee';
+const PAGINE = ["index.html","sopracciglia.html","labbra.html","sposa.html","domande.html","contatti.html","guide.html","offline.html","guida-guarigione.html","guida-guarigione-labbra.html","guida-ritocco.html"], FONT = ["font/ridotto-bodoni-400.woff2?2d357b7d6c1b","font/ridotto-grotesk-400.woff2?f65f8ab607b0","font/ridotto-grotesk-500.woff2?0948e80bfabf"];
 // una pagina alla volta: se una manca, le altre restano salvate (addAll è tutto o niente)
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => Promise.all([...PAGINE, ...FONT].map((p) => c.add(p).catch(() => {}))))); });
-self.addEventListener('activate', (e) => e.waitUntil((async () => { for (const k of await caches.keys()) if (k !== CACHE && k !== FOTO) await caches.delete(k); await self.clients.claim(); })()));
+// a ogni versione si cancellano le memorie vecchie di questo sito (pagine e foto); quelle di altri siti sullo stesso indirizzo restano
+self.addEventListener('activate', (e) => e.waitUntil((async () => { for (const k of await caches.keys()) if (k.startsWith('as-') && k !== CACHE && k !== FOTO) await caches.delete(k); await self.clients.claim(); })()));
 const chiave = (u) => (u.pathname.endsWith('/') ? u.pathname + 'index.html' : u.pathname);
 self.addEventListener('fetch', (e) => {
   const q = e.request; if (q.method !== 'GET') return;
