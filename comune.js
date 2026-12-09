@@ -216,7 +216,10 @@
   }));
 
   // Zoom delle foto: la miniatura cresce fino a tutto schermo (solo dopo che la foto grande è pronta), frecce a metà altezza,
-  // scorrimento laterale animato, pizzico e doppio tocco per ingrandire senza scatti, pagina sotto ferma.
+  // scorrimento laterale animato, pizzico con due dita per ingrandire senza scatti, pagina sotto ferma.
+  // 9/12 notte (video di Giuseppe, «zoom pazzo»): via il doppio tocco, che a tocchi veloci faceva saltare la foto dentro e fuori.
+  // Ora un tocco sulla foto a sinistra o a destra cambia foto; lo zoom si fa solo con due dita; con la foto ingrandita un tocco
+  // la riporta alla misura normale. Il tocco sul fondo scuro fuori dalla foto chiude, come prima.
   const lb = $('#galleria-piena');
   const foto = $$('[data-piena]');
   let aperta = false;
@@ -334,15 +337,17 @@
     $('.lb-chiudi', lb).addEventListener('click', chiudi);
     $('.lb-prec', lb).addEventListener('click', (e) => { e.stopPropagation(); vai(-1); });
     $('.lb-succ', lb).addEventListener('click', (e) => { e.stopPropagation(); vai(1); });
-    centro.addEventListener('click', (e) => { if (e.target === centro && scala === 1) chiudi(); });
+    let azzerataOra = 0; // tocco che ha appena riportato la foto alla misura normale: non chiude anche la galleria
+    centro.addEventListener('click', (e) => { if (e.target === centro && scala === 1 && Date.now() - azzerataOra > 400) chiudi(); });
     addEventListener('keydown', (e) => {
       if (lb.hidden) return; if (e.key === 'Escape') chiudi(); if (e.key === 'ArrowLeft') vai(-1); if (e.key === 'ArrowRight') vai(1);
       // Tab gira dentro la galleria: dall'ultimo bottone si torna al primo, e viceversa
       if (e.key === 'Tab') { const b = $$('button', lb).filter((x) => x.offsetParent); if (!b.length) return; const p = b[0], u = b[b.length - 1]; if (e.shiftKey && document.activeElement === p) { e.preventDefault(); u.focus(); } else if (!e.shiftKey && document.activeElement === u) { e.preventDefault(); p.focus(); } }
     });
 
-    // gesti: un dito scorre (o sposta la foto ingrandita), due dita ingrandiscono, doppio tocco ingrandisce o torna indietro
-    const dita = new Map(); let inizio = null, ultimoTocco = 0;
+    // gesti: un dito scorre (o sposta la foto ingrandita), due dita ingrandiscono, un tocco a lato cambia foto
+    const dita = new Map(); let inizio = null;
+    const sullaFoto = (e) => { const r = grande.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom; };
     centro.addEventListener('pointerdown', (e) => {
       if (e.target.closest('button')) return;
       centro.setPointerCapture(e.pointerId); dita.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -368,19 +373,20 @@
       if (!dita.has(e.pointerId)) return;
       dita.delete(e.pointerId);
       if (!inizio) return;
-      if (inizio.tipo === 'pizzico') { if (dita.size === 0) { if (scala < 1.05) azzera(true); inizio = null; } else { const [p] = [...dita.values()]; inizio = { tipo: 'sposta', x: p.x, y: p.y, tx, ty }; } return; }
+      if (inizio.tipo === 'pizzico') { if (dita.size === 0) { if (scala < 1.05) azzera(true); inizio = null; } else { const [p] = [...dita.values()]; inizio = { tipo: 'sposta', x: p.x, y: p.y, tx, ty, daPizzico: true }; } return; }
       if (inizio.tipo === 'scorri') {
         const dx = e.clientX - inizio.x, dy = e.clientY - inizio.y;
         grande.style.opacity = '';
-        const ora = Date.now();
-        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) { // tocco: doppio tocco ingrandisce
-          if (ora - ultimoTocco < 300) { const c = centro.getBoundingClientRect(); scala = 2.5; tx = (e.clientX - c.left - c.width / 2) * (1 - scala); ty = (e.clientY - c.top - c.height / 2) * (1 - scala); limita(); applica(true); ultimoTocco = 0; } else { ultimoTocco = ora; applica(true); }
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) { // tocco sulla foto: metà sinistra foto precedente, metà destra successiva
+          applica(true);
+          if (sullaFoto(e)) vai(e.clientX < innerWidth / 2 ? -1 : 1);
         } else if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) { vai(dx < 0 ? 1 : -1); }
         else if (dy > 110 && Math.abs(dy) > Math.abs(dx)) { grande.style.transform = ''; grande.style.opacity = ''; chiudi(); }
         else applica(true);
       } else if (inizio.tipo === 'sposta') {
-        const ora = Date.now();
-        if (Math.abs(e.clientX - inizio.x) < 8 && Math.abs(e.clientY - inizio.y) < 8 && ora - ultimoTocco < 300) { azzera(true); ultimoTocco = 0; } else ultimoTocco = ora;
+        // foto ingrandita: un tocco (senza spostarla) la riporta alla misura normale
+        // il dito rimasto dopo un pizzico non vale come tocco: alzandolo la foto resta ingrandita
+        if (!inizio.daPizzico && Math.abs(e.clientX - inizio.x) < 8 && Math.abs(e.clientY - inizio.y) < 8) { azzera(true); azzerataOra = Date.now(); }
       }
       if (dita.size === 0) inizio = null;
     };
