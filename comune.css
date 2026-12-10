@@ -133,6 +133,7 @@
     .carte { margin: 0; padding: 0; }
     .carta { flex-basis: 31%; }
     .recensioni .lista { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+    .recensioni .voce--grande { grid-column: 1 / -1; }
     .sposa { display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: center; }
     .collage { height: 720px; }
   }
