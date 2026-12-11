@@ -804,3 +804,17 @@ main:focus { outline: none; }
    e una foto alta (1069 x 1600) usciva dallo schermo tagliata. L'altezza si lega allo schermo: spazio per conta, chiudi e didascalia. */
 .lb-centro img { width: auto; height: auto; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); }
 @media (min-width: 900px) { .lb-centro img { max-height: calc(100vh - 190px); max-height: calc(100dvh - 190px); } }
+
+/* 11/12 sera (Alessandra e Gabriele): logo vero nella testata e nei prima e dopo, colori dal verde menta del logo (#78abab).
+   Per i bottoni il menta scuro #3d7272: con il testo bianco il contrasto è 5,5:1 (il menta del logo da solo è 2,6:1). */
+:root { --menta: #78abab; --menta-scuro: #3d7272; --tinta: #eef4f4; }
+.marchio img { display: block; width: 170px; height: auto; }
+@media (max-width: 420px) { .marchio img { width: 140px; } }
+.confronto .maniglia img { display: block; width: 26px; height: auto; }
+.recensioni::after { content: ''; right: -20px; bottom: -40px; width: 230px; height: 252px; font: inherit; background: url(img/monogramma.svg) center / contain no-repeat; opacity: .35; }
+.bottone { background: var(--menta-scuro); border-color: var(--menta-scuro); }
+@media (hover: hover) { .bottone:hover { background: #fff; color: var(--menta-scuro); } .bottone:hover > svg { --disco: var(--menta-scuro); } }
+.bottone > svg { fill: var(--menta-scuro); }
+.bottone--chiaro { background: #fff; color: var(--menta-scuro); border-color: #fff; }
+.bottone--chiaro > svg, .dove .bottone > svg { --disco: var(--menta-scuro); fill: #fff; }
+.link { text-decoration-color: var(--menta); }
