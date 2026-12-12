@@ -818,3 +818,10 @@ main:focus { outline: none; }
 .bottone--chiaro { background: #fff; color: var(--menta-scuro); border-color: #fff; }
 .bottone--chiaro > svg, .dove .bottone > svg { --disco: var(--menta-scuro); fill: #fff; }
 .link { text-decoration-color: var(--menta); }
+/* 12/12 (Giuseppe, versione B): tutto menta. Anche la pillola fissa «Scrivimi», i bottoni pieni della pagina dei link e il
+   bottone bianco sulla fascia scura «Dove» seguono il menta scuro; le fasce scure (recensioni, Dove) restano nere. */
+.wa-fisso { background: var(--menta-scuro); }
+.wa-fisso svg { --disco: #fff; fill: var(--menta-scuro); }
+.link-voce--piena { background: var(--menta-scuro); border-color: var(--menta-scuro); }
+@media (hover: hover) { .link-voce:hover { background: var(--menta-scuro); border-color: var(--menta-scuro); } }
+.dove .bottone { color: var(--menta-scuro); }
