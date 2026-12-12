@@ -163,9 +163,21 @@
     let via = false;
     const alza = () => { if (via) return; via = true; svela(); ing.classList.add('via'); setTimeout(() => ing.remove(), 900); };
     ing.addEventListener('click', alza);
-    Promise.race([bodoni, aspetta(250)])
-      .then(() => { radice.classList.add('caratteri'); return aspetta(1150); }).then(alza);
-    setTimeout(alza, 3200);
+    // 12/12 (video di Giuseppe, Chrome su iPhone): aperta dalla barra degli indirizzi la home si caricava in anticipo, nascosta,
+    // e il nome si scriveva prima di essere visto: compariva per un quarto di secondo. Il tempo ora parte solo dal primo
+    // fotogramma disegnato con la pagina visibile (niente pre-caricamento, niente scheda in secondo piano).
+    const parti = () => {
+      Promise.race([bodoni, aspetta(250)])
+        .then(() => { radice.classList.add('caratteri'); return aspetta(1150); }).then(alza);
+      setTimeout(alza, 3200);
+    };
+    const visibile = () => !document.prerendering && document.visibilityState === 'visible';
+    const alPrimoFotogramma = () => requestAnimationFrame(() => requestAnimationFrame(parti));
+    if (visibile()) alPrimoFotogramma();
+    else {
+      const quando = () => { if (!visibile()) return; document.removeEventListener('visibilitychange', quando); document.removeEventListener('prerenderingchange', quando); alPrimoFotogramma(); };
+      document.addEventListener('visibilitychange', quando); document.addEventListener('prerenderingchange', quando);
+    }
   } else {
     ing?.remove();
     // Arrivando da un'altra pagina con la dissolvenza: niente entrate per quello che è già in vista.

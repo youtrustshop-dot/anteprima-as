@@ -1,5 +1,5 @@
-// Le pagine principali restano sul telefono per quando manca la rete; con la rete si apre sempre la versione nuova. Versione v=mxjgkagv.
-const VERSIONE = 'v=mxjgkagv', CACHE = 'as-' + VERSIONE, FOTO = 'as-foto-6c680aa76a56';
+// Le pagine principali restano sul telefono per quando manca la rete; con la rete si apre sempre la versione nuova. Versione v=mxk8dot2.
+const VERSIONE = 'v=mxk8dot2', CACHE = 'as-' + VERSIONE, FOTO = 'as-foto-be9bedcf54e8';
 const PAGINE = ["index.html","sopracciglia.html","labbra.html","sposa.html","domande.html","contatti.html","guide.html","offline.html","guida-guarigione.html","guida-guarigione-labbra.html","guida-ritocco.html"], FONT = ["font/ridotto-bodoni-400.woff2?2d357b7d6c1b","font/ridotto-grotesk-400.woff2?f65f8ab607b0","font/ridotto-grotesk-500.woff2?0948e80bfabf"];
 // una pagina alla volta: se una manca, le altre restano salvate (addAll è tutto o niente)
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => Promise.all([...PAGINE, ...FONT].map((p) => c.add(p).catch(() => {}))))); });
