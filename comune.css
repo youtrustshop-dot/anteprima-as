@@ -825,3 +825,5 @@ main:focus { outline: none; }
 .link-voce--piena { background: var(--menta-scuro); border-color: var(--menta-scuro); }
 @media (hover: hover) { .link-voce:hover { background: var(--menta-scuro); border-color: var(--menta-scuro); } }
 .dove .bottone { color: var(--menta-scuro); }
+/* 13/12: «Dermopigmentazione» sforava sulla foto nei computer: il titolo dell'apertura non supera mai la sua colonna */
+@media (min-width: 900px) { .apertura .testo, .pagina-apertura .intro { container-type: inline-size; } .apertura h1 { font-size: min(clamp(48px, 5.2vw, 76px), 9.6cqi); } .pagina-apertura .intro h1.titolo-lungo { font-size: min(72px, 9.6cqi); } }
