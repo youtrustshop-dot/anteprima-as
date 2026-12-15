@@ -827,3 +827,52 @@ main:focus { outline: none; }
 .dove .bottone { color: var(--menta-scuro); }
 /* 13/12: «Dermopigmentazione» sforava sulla foto nei computer: il titolo dell'apertura non supera mai la sua colonna */
 @media (min-width: 900px) { .apertura .testo, .pagina-apertura .intro { container-type: inline-size; } .apertura h1 { font-size: min(clamp(48px, 5.2vw, 76px), 9.6cqi); } .pagina-apertura .intro h1.titolo-lungo { font-size: min(72px, 9.6cqi); } }
+
+/* 15/12, chiamata con Alessandra (registrazione 129): in apertura lei, con un riquadro bianco sopra la foto.
+   Righe del riquadro dettate da lei: Alessandra Suppor, Trucco permanente, Permanent Makeup & Makeup Artist, Studio professionale. */
+.apertura--lei figure { background: #1c1a1b; }
+.apertura--lei figure img { object-position: 50% 16%; }
+.apertura--lei h1 { display: grid; gap: 2px; }
+.apertura--lei h1 .nome i { font-size: 1em; }
+.apertura--lei h1 .mestiere i { font-family: var(--sans); font-weight: 400; font-size: max(16px, .38em); letter-spacing: .22em; text-transform: uppercase; color: var(--menta-scuro, #3d7272); padding-top: .5em; }
+.apertura--lei .ruoli { display: grid; gap: 2px; margin: 0; padding-top: 12px; border-top: 1px solid var(--filo); font-size: 16px; letter-spacing: .02em; color: var(--grigio); }
+.apertura--lei .risultato { font-family: var(--serif); font-size: 21px; line-height: 1.3; color: var(--nero); }
+@media (max-width: 899px) {
+  .apertura--lei figure::after { display: none; }
+  .apertura--lei .testo-sopra { margin: 0 12px 12px; padding: 20px 20px 10px; gap: 10px; color: var(--nero); background: rgba(255,255,255,.96); border-radius: var(--raggio); box-shadow: 0 10px 40px rgba(0,0,0,.28); }
+  .apertura--lei .testo-sopra h1 { color: var(--nero); text-shadow: none; font-size: clamp(34px, 9.6vw, 42px); }
+  .apertura--lei .testo-sopra .risultato { color: var(--nero); text-shadow: none; font-size: 18px; margin-top: 0; }
+  .apertura--lei .testo-sopra .bottone { background: var(--menta-scuro, #3d7272); color: #fff; border-color: var(--menta-scuro, #3d7272); }
+  .apertura--lei .testo-sopra .bottone > svg { --disco: #fff; fill: var(--menta-scuro, #3d7272); }
+  .apertura--lei .testo-sopra .prove, .apertura--lei .testo-sopra .prove a, .apertura--lei .testo-sopra .stelle { color: var(--nero); }
+  .apertura--lei .ruoli { font-size: 15px; padding-top: 10px; }
+}
+@media (min-width: 900px) {
+  .apertura--lei { grid-template-columns: 1fr; }
+  .apertura--lei figure { order: 0; grid-area: 1 / 1; border-radius: 0; }
+  .apertura--lei figure img { position: absolute; top: 0; right: max(4%, calc((100% - 1240px) / 2)); width: auto; height: 100%; max-width: none; object-fit: contain;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 82%, transparent); mask-image: linear-gradient(to right, transparent, #000 22%, #000 82%, transparent); }
+  .apertura--lei .testo { grid-area: 1 / 1; z-index: 2; align-content: center; justify-items: start; padding: 40px max(56px, calc((100% - 1240px) / 2)); }
+  .apertura--lei .testo-sopra { background: #fff; padding: 48px 52px 30px; max-width: 540px; gap: 18px; border-radius: var(--raggio); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+  .apertura--lei h1 { font-size: clamp(46px, 4.4vw, 68px); }
+}
+
+/* Dermopigmentazione: i quattro settori, nello stile delle misure */
+.settori { margin: 18px 0; }
+.settori b a { color: inherit; display: inline-flex; align-items: center; min-height: 44px; text-decoration-thickness: 1px; text-decoration-skip-ink: none; text-underline-offset: .3em; }
+
+/* Sopracciglia: invito alla consulenza dentro «A chi è adatto» */
+.invito { margin-top: 26px; padding: 26px 24px; border-radius: var(--raggio); background: var(--tinta); display: grid; gap: 10px; }
+.invito-titolo { margin: 0; font: 400 clamp(24px, 2.6vw, 30px)/1.2 var(--serif); color: var(--nero); }
+.invito .azioni { margin-top: 6px; }
+
+/* Sposa: il percorso della brochure, italiano e inglese */
+.passi { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--filo); }
+.passi li { display: grid; grid-template-columns: 64px 1fr; gap: 14px; padding: 24px 0; border-bottom: 1px solid var(--filo); }
+.passo-num { font: 400 34px/1 var(--serif); color: var(--menta-scuro, #3d7272); }
+.passi h3 { margin: 0 0 8px; font: 400 26px/1.15 var(--serif); color: var(--nero); }
+.passi h3 span { color: var(--grigio); font-size: .7em; }
+.passi p { margin: 0 0 8px; }
+.in-inglese { font-style: italic; color: var(--grigio); font-size: 15px; line-height: 1.5; }
+@media (min-width: 900px) { .passi { grid-template-columns: repeat(3, 1fr); gap: 40px; border-top: 0; } .passi li { grid-template-columns: 1fr; border-top: 1px solid var(--filo); border-bottom: 0; } }
+.apertura--lei .prove .luogo { flex-basis: 100%; } .apertura--lei .prove .luogo::before { content: none; }
