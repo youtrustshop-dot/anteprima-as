@@ -44,7 +44,7 @@
   .apertura .testo { padding: 20px 20px 40px; display: grid; gap: 14px; }
   .frase { font-family: var(--serif); font-size: clamp(30px, 4.4vw, 60px); line-height: 1.14; letter-spacing: -0.015em; max-width: 22ch; }
   .frase .w { color: #8f8984; transition: color .35s; } /* grigio spento con contrasto 3,4:1 (testo grande), dal controllo Lighthouse del 30/11 */
-  .righe span { display: block; overflow: hidden; padding-bottom: 0.06em; }
+  .righe span { display: block; overflow: hidden; padding-bottom: 0.24em; margin-bottom: -0.18em; }
   .righe span i { display: block; font-style: normal; transform: translateY(105%); transition: transform 1s var(--morbido); }
   .pronto .righe span i { transform: none; }
   .righe span:nth-child(2) i { transition-delay: .08s; } .righe span:nth-child(3) i { transition-delay: .16s; }
@@ -96,7 +96,7 @@
 
   /* Entrate diverse per ogni tipo di contenuto: --i e l'ordine nel gruppo, per la cascata */
   [data-entra] { transition-timing-function: var(--morbido); transition-delay: calc(var(--i, 0) * 90ms); }
-  [data-entra="parole"] .p { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+  [data-entra="parole"] .p { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.24em; margin-bottom: -0.24em; } /* 16/12: con 0.08em si tagliava la coda di g, p, q in Bodoni */
   [data-entra="parole"] .p i { display: inline-block; font-style: normal; transform: translateY(110%); transition: transform .9s var(--morbido); transition-delay: calc(var(--j, 0) * 45ms); }
   [data-entra="parole"].visto .p i { transform: none; }
   [data-entra="cascata"] { opacity: 0; transform: translateY(14px); transition-property: opacity, transform; transition-duration: .8s; }
@@ -815,7 +815,8 @@ main:focus { outline: none; }
 .bottone { background: var(--menta-scuro); border-color: var(--menta-scuro); }
 @media (hover: hover) { .bottone:hover { background: #fff; color: var(--menta-scuro); } .bottone:hover > svg { --disco: var(--menta-scuro); } }
 .bottone > svg { fill: var(--menta-scuro); }
-.bottone--chiaro { background: #fff; color: var(--menta-scuro); border-color: #fff; }
+/* 16/12: il bordo bianco rendeva «Chiama» invisibile sul fondo bianco di Contatti */
+.bottone--chiaro { background: #fff; color: var(--menta-scuro); border-color: var(--menta-scuro); }
 .bottone--chiaro > svg, .dove .bottone > svg { --disco: var(--menta-scuro); fill: #fff; }
 .link { text-decoration-color: var(--menta); }
 /* 12/12 (Giuseppe, versione B): tutto menta. Anche la pillola fissa «Scrivimi», i bottoni pieni della pagina dei link e il
