@@ -52,8 +52,9 @@
   if (menu && nav) {
     $$('a', nav).forEach((a, i) => a.style.setProperty('--i', i));
     const velo = document.createElement('div'); velo.className = 'velo-menu'; document.body.appendChild(velo);
+    const en = document.documentElement.lang === 'en';
     const chiudi = () => { nav.classList.remove('aperta'); $$('.premuta', nav).forEach((x) => x.classList.remove('premuta')); velo.classList.remove('su'); menu.setAttribute('aria-expanded', 'false'); menu.textContent = 'Menu'; };
-    menu.addEventListener('click', () => { const a = !nav.classList.contains('aperta'); nav.classList.toggle('aperta', a); velo.classList.toggle('su', a); menu.setAttribute('aria-expanded', String(a)); menu.textContent = a ? 'Chiudi' : 'Menu'; });
+    menu.addEventListener('click', () => { const a = !nav.classList.contains('aperta'); nav.classList.toggle('aperta', a); velo.classList.toggle('su', a); menu.setAttribute('aria-expanded', String(a)); menu.textContent = a ? (en ? 'Close' : 'Chiudi') : 'Menu'; });
     velo.addEventListener('click', chiudi);
     // Voce verso un'altra pagina (3/12 notte, due video di Giuseppe): sotto la voce toccata si disegna piano una linea e poi la
     // pagina cambia; nel cambio il pannello del menu sale come un sipario mentre entra la pagina nuova (CSS «testata-su»).
