@@ -891,3 +891,28 @@ main:focus { outline: none; }
   #nav .lingue a:first-child { justify-content: flex-start; min-width: 40px; }
 }
 .apertura--lei .prove .luogo { flex-basis: 100%; } .apertura--lei .prove .luogo::before { content: none; }
+
+/* 15/12 sera, scelta di Giuseppe (audit/direzioni-dermopigmentazione.jpg, direzione B): sul computer «Dermopigmentazione»
+   su tre righe, titolo e introduzione, i quattro settori in riga, poi durata e link. Sul telefono resta com'era. */
+@media (min-width: 900px) {
+  .due-col.come-funziona { grid-template-columns: 1fr 1fr; column-gap: 80px; row-gap: 44px; align-items: end; }
+  .come-funziona > .testa:first-child { grid-column: 1; grid-row: 1; margin: 0; }
+  .come-funziona > .testa:last-child { display: contents; }
+  .come-funziona > .testa:last-child > p:nth-of-type(1) { grid-column: 2; grid-row: 1; margin: 0; }
+  .come-funziona .settori { grid-column: 1 / -1; grid-row: 2; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; border-top: 0; }
+  .come-funziona .settori li { border-top: 1px solid var(--nero, #111); border-bottom: 0; padding-top: 20px; align-content: start; }
+  .come-funziona > .testa:last-child > p:nth-of-type(2) { grid-column: 1; grid-row: 3; margin: 0; align-self: start; }
+  .come-funziona > .testa:last-child > p.azioni { grid-column: 2; grid-row: 3; margin: 0; align-self: start; }
+}
+
+/* 15/12 sera: foto dell'areola (consenso scritto confermato da Giuseppe, ritagli approvati da lui; RIMANDATE R21) */
+.areola-home .testa { display: grid; gap: 14px; align-content: start; }
+@media (min-width: 900px) { .areola-home .testa { margin: 0; } .come-funziona .settori b { display: flex; align-items: center; min-height: 44px; } }
+.areola-griglia { display: grid; gap: 24px; margin-top: 20px; }
+.areola-una { margin: 0; }
+.areola-una img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; border-radius: var(--raggio); }
+@media (min-width: 900px) {
+  .areola-home { align-items: center; }
+  .areola-griglia { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .areola-una img { max-height: 520px; }
+}
