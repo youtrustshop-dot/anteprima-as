@@ -916,3 +916,10 @@ main:focus { outline: none; }
   .areola-griglia { grid-template-columns: 1fr 1fr; gap: 32px; }
   .areola-una img { max-height: 520px; }
 }
+/* 16/12, Giuseppe: al telefono la sfumatura copriva le braccia e la giacca. La foto si ferma sotto le braccia,
+   una sfumatura corta la unisce al nero e il testo sta sul nero. Computer invariato. */
+@media (max-width: 899px) {
+  .apertura--lei figure img { height: max(55%, calc(100% - 300px)); }
+  .apertura--lei figure::after { display: block; content: ''; position: absolute; left: 0; right: 0; top: calc(max(55%, calc(100% - 300px)) - 70px); height: 70px; inset-inline: 0; bottom: auto; background: linear-gradient(to bottom, rgba(28,26,27,0), #1c1a1b); }
+  .apertura--lei .testo-sopra { padding-top: 0; background: none; }
+}
