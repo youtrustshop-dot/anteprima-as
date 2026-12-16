@@ -935,3 +935,36 @@ main:focus { outline: none; }
     -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); }
   .apertura--lei .testo-sopra { padding-top: 0; background: none; }
 }
+
+/* 16/12, Giuseppe: «vestire bene gli spazi» sul computer. Regole uniche per tutto il sito:
+   1) nelle aperture a due colonne titolo e foto partono dalla stessa riga in alto (prima il titolo era centrato sulla foto e partiva basso);
+   2) l'introduzione di una pagina usa tutta la larghezza, così i bottoni di Domande stanno su una riga;
+   3) fra l'introduzione e la prima sezione niente vuoto doppio (120 px di sezione sopra i 16 dell'introduzione). */
+@media (min-width: 900px) {
+  .pagina-apertura { align-items: start; }
+  main > .intro:has(.salti) { max-width: none; }
+  main > .intro + section:not(.apertura) { padding-top: 56px; }
+  main > .intro.pagina-testo { padding-bottom: 0; }
+  main > .intro.pagina-testo + section.pagina-testo { padding-top: 40px; }
+}
+/* 16/12 (segnalato da Codex, verificato): aprendo un link con # (sposa.html#preventivo, le domande) il menu fisso copriva il titolo. */
+main[id] { scroll-margin-top: calc(84px + env(safe-area-inset-top, 0px)); }
+main section[id] { scroll-margin-top: calc(48px + env(safe-area-inset-top, 0px)); }
+@media (min-width: 421px) {
+  main[id] { scroll-margin-top: calc(100px + env(safe-area-inset-top, 0px)); }
+  main section[id] { scroll-margin-top: calc(64px + env(safe-area-inset-top, 0px)); }
+}
+@media (min-width: 900px) {
+  main[id] { scroll-margin-top: calc(110px + env(safe-area-inset-top, 0px)); }
+  main section[id] { scroll-margin-top: calc(12px + env(safe-area-inset-top, 0px)); }
+}
+/* 16/12 (segnalato da Codex, verificato in WebKit): sui telefoni bassi o stretti (iPhone SE, 320 px) il nome finiva sul viso
+   o sulla manica bianca. Lì la foto si accorcia e il testo va sotto, sul nero, appoggiato alla sfumatura; testa e mani restano intere. */
+@media (max-width: 899px) and (max-height: 700px), (max-width: 359px) {
+  .apertura--lei figure { height: clamp(280px, calc(100svh - 400px), 460px); min-height: 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 90px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 90px), transparent); }
+  .apertura--lei figure img { height: 160%; }
+  .apertura--lei .testo-sopra { grid-area: sotto; margin-top: -56px; }
+}
+/* 16/12 (Codex): sul computer stretto (900-1100 px) la frase finiva sulla giacca bianca: la colonna di testo resta nella parte scura. */
+@media (min-width: 900px) { .apertura--lei .testo-sopra { max-width: min(520px, calc(50vw - 106px)); } }
