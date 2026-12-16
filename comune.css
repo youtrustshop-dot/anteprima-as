@@ -928,7 +928,7 @@ main:focus { outline: none; }
 @media (max-width: 899px) {
   .apertura--lei figure { -webkit-mask-image: linear-gradient(to bottom, #000 calc(max(55%, calc(100% - 300px)) - 90px), transparent max(55%, calc(100% - 300px)));
     mask-image: linear-gradient(to bottom, #000 calc(max(55%, calc(100% - 300px)) - 90px), transparent max(55%, calc(100% - 300px))); }
-  .apertura--lei figure img { position: absolute; left: 50%; top: 14px; translate: -50% 0; width: auto; max-width: none; height: calc(max(55%, calc(100% - 300px)) * 1.6); object-fit: fill;
+  .apertura--lei figure img { position: absolute; left: 50%; top: -8px; translate: -50% 0; width: auto; max-width: none; height: calc(max(55%, calc(100% - 300px)) * 1.6); object-fit: fill;
     -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); }
   .apertura--lei .testo-sopra { padding-top: 0; background: none; }
 }
