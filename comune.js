@@ -456,24 +456,52 @@
   // Preventivo sposa: data e luogo scrivono il messaggio; sotto la data compare quando fare le sopracciglia
   const pData = $('#p-data'), pLuogo = $('#p-luogo'), pBtn = $('#wa-preventivo'), sEsito = $('#s-esito'), pAnteprima = $('#anteprima-messaggio');
   if (pBtn && pData) {
-    const f = (d) => d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+    const richiestaSposa = pBtn.dataset.wa;
+    const giorno = (d, anno = true) => {
+      const g = d.getDate();
+      const articolo = g === 8 || g === 11 ? "l'" : 'il ';
+      const mese = d.toLocaleDateString('it-IT', { month: 'long' });
+      return articolo + (g === 1 ? '1°' : g) + ' ' + mese + (anno ? ' ' + d.getFullYear() : '');
+    };
+    const dove = (testo) => {
+      const luogo = testo.trim().replace(/[\s.,;:!?]+$/, '');
+      if (!luogo || /^(?:(?:a|ad|in|al|alla|allo|ai|agli|alle|nel|nella|nello|nei|nelle|negli|presso|da|dal|dalla)(?:\s|$)|(?:all|nell|dall)['’])/i.test(luogo)) return luogo;
+      if (/^(via|viale|piazza|piazzetta|corso|vicolo|contrada|largo)\s/i.test(luogo)) return 'in ' + luogo;
+      if (/^(hotel|villa|palazzo|baglio|castello|resort|tenuta|b&b)\s/i.test(luogo)) return 'presso ' + luogo;
+      return 'a ' + luogo;
+    };
+    // Il giorno 31 può non esistere nel mese di destinazione. Mantieni la fine di quel mese.
+    const prima = (d, mesi) => {
+      const ultimo = new Date(d.getFullYear(), d.getMonth() - mesi + 1, 0);
+      ultimo.setDate(Math.min(d.getDate(), ultimo.getDate()));
+      return ultimo;
+    };
+    const estate = (d) => d.getMonth() === 6 || d.getMonth() === 7;
+    const consiglio = (d, oggi) => {
+      if (d < oggi) return 'La data che hai inserito è già passata. Controlla giorno, mese e anno.';
+      const dal = prima(d, 3), al = prima(d, 2);
+      if (al < oggi) return "Se stai pensando anche alle sopracciglia, scrivimi. Vediamo insieme se c'è tempo per le due sedute e per la guarigione.";
+      const inizio = dal < oggi ? oggi : dal;
+      const intro = 'Per il trucco permanente delle sopracciglia ti consiglio di iniziare ';
+      if (estate(inizio) && estate(al)) {
+        return 'Per le sopracciglia di solito consiglio di iniziare due o tre mesi prima delle nozze. A luglio e agosto preferisco aspettare per via del sole. Scrivimi e scegliamo insieme quando iniziare.';
+      }
+      if (estate(al)) return 'Per le sopracciglia possiamo valutare insieme una data a giugno. A luglio e agosto preferisco aspettare per via del sole. Scrivimi e ne parliamo.';
+      if (estate(inizio)) return intro + 'a settembre, entro ' + giorno(al) + '. A luglio e agosto preferisco aspettare per via del sole.';
+      if (dal < oggi) return intro + 'entro ' + giorno(al) + '.';
+      return intro + 'tra ' + giorno(dal, dal.getFullYear() !== al.getFullYear()) + ' e ' + giorno(al) + '.';
+    };
     const scriviMsg = () => {
       const oggi = new Date(); oggi.setHours(0, 0, 0, 0);
       const d = pData.value ? new Date(pData.value + 'T00:00:00') : null;
-      const luogo = (pLuogo?.value || '').trim();
-      let t = 'Ciao Alessandra, vorrei il make-up sposa.' + (luogo ? ' Mi preparo a ' + luogo + '.' : '') + ' Mi dici se la mia data è libera?';
-      if (d && d >= oggi) t = 'Ciao Alessandra, mi sposo il ' + f(d) + (luogo ? ' e mi preparo a ' + luogo : '') + ': la data è libera per il make-up sposa?';
+      const luogo = dove(pLuogo?.value || '');
+      let t = richiestaSposa + (luogo ? ' Mi preparo ' + luogo + '.' : '');
+      if (d && d >= oggi) t = 'Ciao Alessandra, mi sposo ' + giorno(d) + (luogo ? ' e mi preparo ' + luogo : '') + '. Sei disponibile per il trucco sposa?';
       pBtn.href = linkWa(t); pBtn.dataset.wa = t; if (pAnteprima) pAnteprima.textContent = t;
       const sez = pBtn.closest('[data-wa-sezione]'); if (sez) sez.dataset.waSezione = t;
       if (!sEsito) return;
-      if (!d) { sEsito.hidden = true; return; }
-      const meno = (m) => { const x = new Date(d); x.setMonth(x.getMonth() - m); return x; };
-      const dal = meno(3), al = meno(2);
-      if (d < oggi) sEsito.textContent = 'La data è già passata: controlla l\'anno.';
-      else if (al < oggi) sEsito.textContent = 'Per le sopracciglia permanenti prima delle nozze il tempo è poco: scrivimi e vediamo insieme.';
-      else if (dal < oggi) sEsito.textContent = 'Se pensi alle sopracciglia permanenti, la prima seduta va fissata entro il ' + f(al) + '.';
-      else sEsito.textContent = 'Se pensi alle sopracciglia permanenti, la prima seduta va fissata tra il ' + f(dal) + ' e il ' + f(al) + '.';
-      sEsito.hidden = false;
+      sEsito.hidden = !d;
+      sEsito.textContent = d ? consiglio(d, oggi) : '';
     };
     [pData, pLuogo].forEach((c) => c && ['input', 'change'].forEach((ev) => c.addEventListener(ev, scriviMsg)));
     pData.min = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
