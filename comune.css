@@ -499,9 +499,12 @@ button.zoomabile img { width: 100%; }
 .contatto-testo .azioni-colonna { display: grid; gap: 10px; max-width: 380px; margin-top: 6px; }
 .contatto-testo .prove { margin-top: 0; }
 @media (min-width: 900px) {
-  .contatto { grid-template-columns: minmax(280px, 40%) 1fr; column-gap: 64px; row-gap: 26px; padding: 96px 56px 24px; align-items: center; }
-  .contatto .lei { grid-column: 1; grid-row: 1 / span 2; }
-  .contatto-testo { grid-column: 2; grid-row: 1; align-self: end; }
+  .contatto { grid-template-columns: minmax(280px, 40%) 1fr; column-gap: 64px; row-gap: 26px; padding: 56px 56px 24px; align-items: start; }
+  /* 16/12, Giuseppe: sul computer il ritratto partiva a metà pagina (centrato sull'altezza di titolo + racconto).
+     Ora sta in alto accanto al titolo, si vede subito, e resta fermo mentre si legge il racconto. */
+  .contatto .lei { grid-column: 1; grid-row: 1 / span 2; align-self: start; position: sticky; top: 110px; }
+  .contatto .lei img { max-height: calc(100vh - 220px); width: auto; max-width: 100%; }
+  .contatto-testo { grid-column: 2; grid-row: 1; align-self: start; }
   .contatto-racconto { grid-column: 2; grid-row: 2; align-self: start; }
 }
 
