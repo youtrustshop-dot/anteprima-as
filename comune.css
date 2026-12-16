@@ -142,6 +142,9 @@
     .apertura figure img, .righe span i { transform: none !important; transition: none; }
     .collage img { transform: none !important; }
     [data-entra], [data-entra] *, [data-entra]::before { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
+    /* 16/12: la riga sopra toglieva il taglio alla foto «dopo» e mostrava il cursore nascosto: col «Riduci movimento» dell'iPhone il prima e dopo diventava dopo e dopo con una barra blu. */
+    [data-entra] .confronto .dopo { clip-path: inset(0 0 0 var(--x, 50%)) !important; }
+    [data-entra] .confronto input { opacity: 0 !important; }
   }
 
 /* Testata con menu e preventivo sposa */
