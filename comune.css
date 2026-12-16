@@ -249,7 +249,7 @@ nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 
 .pagina-link { padding-bottom: 0; }
 .link-bio { max-width: 440px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top, 0px)) 20px calc(40px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 10px; justify-items: center; text-align: center; }
 .link-foto { width: 132px; height: 132px; border-radius: 50%; overflow: hidden; margin: 0 0 8px; }
-.link-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+.link-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; } /* 16/12, Giuseppe: con 28% la testa era tagliata in alto nel tondo */
 .link-nome { font-size: 40px; }
 .link-lista { display: grid; gap: 10px; width: 100%; margin-top: 14px; }
 .link-voce { display: flex; align-items: center; justify-content: center; min-height: 56px; border: 1px solid var(--nero); color: var(--nero); text-decoration: none; font: 400 16px var(--sans); border-radius: 2px; opacity: 0; transform: translateY(10px); animation: voce .6s var(--morbido) forwards; animation-delay: calc(var(--i) * 70ms + 150ms); }
