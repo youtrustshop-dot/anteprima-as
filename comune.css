@@ -503,7 +503,8 @@ button.zoomabile img { width: 100%; }
   /* 16/12, Giuseppe: sul computer il ritratto partiva a metà pagina (centrato sull'altezza di titolo + racconto).
      Ora sta in alto accanto al titolo, si vede subito, e resta fermo mentre si legge il racconto. */
   .contatto .lei { grid-column: 1; grid-row: 1 / span 2; align-self: start; position: sticky; top: 110px; }
-  .contatto .lei img { max-height: calc(100vh - 220px); width: auto; max-width: 100%; }
+  /* Riserva lo spazio del ritratto anche mentre la foto arriva, con la stessa altezza massima. */
+  .contatto .lei img { width: min(100%, calc((100vh - 220px) * var(--r))); aspect-ratio: auto var(--r); }
   .contatto-testo { grid-column: 2; grid-row: 1; align-self: start; }
   .contatto-racconto { grid-column: 2; grid-row: 2; align-self: start; }
 }
