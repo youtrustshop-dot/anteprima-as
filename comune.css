@@ -784,13 +784,13 @@ main:focus { outline: none; }
    Sugli schermi larghi il contenuto delle sezioni sta in una colonna centrata di 1240 px (i fondi restano a tutta larghezza)
    e le griglie di foto riempiono la colonna invece di fermarsi a 1040 px. La prima schermata della home resta a tutta larghezza. */
 @media (min-width: 1200px) {
-  section:not(.apertura):not(.pagina-testo), .piede, .pagina-apertura, .contatto, main > .intro:not(.pagina-testo) { padding-left: max(56px, calc((100% - 1240px) / 2)); padding-right: max(56px, calc((100% - 1240px) / 2)); }
+  section:not(.apertura):not(.pagina-testo), .piede, .pagina-apertura, .contatto, main > .intro:not(.pagina-testo) { padding-left: var(--lato); padding-right: var(--lato); }
   .confronti, .coppie, .servizi, .striscia { max-width: none; }
-  .pagina-testo { margin-left: max(0px, calc((100% - 1240px) / 2 - 56px)); } /* guide: colonna di lettura stretta, allineata alla colonna centrata */
+  .pagina-testo { margin-left: max(0px, calc(var(--lato) - 56px)); } /* guide: colonna di lettura stretta, allineata alla colonna centrata */
 }
 /* Pagina Guide sul computer: schede in tre colonne a tutta larghezza (5/12), non più una colonna stretta con il bianco a destra */
 @media (min-width: 900px) {
-  .pagina-testo:has(.guide-raccolta) { max-width: none; margin-left: 0; padding-left: max(56px, calc((100% - 1240px) / 2)); padding-right: max(56px, calc((100% - 1240px) / 2)); }
+  .pagina-testo:has(.guide-raccolta) { max-width: none; margin-left: 0; padding-left: var(--lato); padding-right: var(--lato); }
   .guide-raccolta { grid-template-columns: repeat(3, 1fr); gap: 16px; }
 }
 
@@ -896,8 +896,8 @@ header:has(+ main > .apertura--lei) .marchio img { width: clamp(170px, 14.2vw, 2
   .apertura--lei::before { inset: -20px -20px -20px 34%; background-image: url("img/studio-attesa.webp"); background-position: 50% 54%; filter: blur(3px) saturate(.52); opacity: .89; -webkit-mask-image: linear-gradient(90deg, transparent, #000 42%); mask-image: linear-gradient(90deg, transparent, #000 42%); }
   .apertura--lei::after { inset: 0; background: linear-gradient(104deg, #fdfbf7 14%, #fdfbf7ce 39%, #faedd916 75%), linear-gradient(to top, #dbcebb20, transparent 65%); }
   .apertura--lei figure { order: 0; grid-area: 1 / 1; height: clamp(545px, min(calc(100svh - 105px), 85vw), 910px); max-height: none; }
-  .apertura--lei figure img { position: absolute; top: 0; right: max(4%, calc((100% - 1240px) / 2)); width: auto; height: 100%; max-width: none; object-fit: contain; }
-  .apertura--lei .testo { grid-area: 1 / 1; z-index: 2; align-content: center; justify-items: start; padding: 40px max(56px, calc((100% - 1240px) / 2)); }
+  .apertura--lei figure img { position: absolute; top: 0; right: 4%; width: auto; height: 100%; max-width: none; object-fit: contain; }
+  .apertura--lei .testo { grid-area: 1 / 1; z-index: 2; align-content: center; justify-items: start; padding: 40px var(--lato); }
   .apertura--lei .testo-sopra { padding: 0; gap: 18px; max-width: min(620px, calc(50vw - 56px)); }
   .apertura--lei .testo-sopra .luogoc { font-size: clamp(15px, 1.56cqi, 20px); letter-spacing: .015em; }
   .apertura--lei .testo-sopra h1 { font-size: clamp(31px, 4.55cqi, 56px); line-height: 1.14; }
@@ -978,4 +978,27 @@ main section[id] { scroll-margin-top: calc(48px + env(safe-area-inset-top, 0px))
 @media (min-width: 900px) {
   main[id] { scroll-margin-top: calc(110px + env(safe-area-inset-top, 0px)); }
   main section[id] { scroll-margin-top: calc(12px + env(safe-area-inset-top, 0px)); }
+}
+
+/* 23/12 (Giuseppe: sul computer il testo è troppo al centro, troppi vuoti ai lati). Scelta la versione C fra quattro disegnate.
+   --lato è il margine laterale unico di testata, sezioni e piede: colonna di 1240 px, che da 1480 px di schermo in su arriva a 1480 px.
+   Allargare e basta spostava il vuoto fra foto e testo: per questo cambiano anche le colonne. Sotto i 1200 px non cambia niente. */
+:root { --lato: max(56px, calc((100% - 1240px) / 2)); }
+@media (min-width: 1480px) { :root { --lato: max(7vw, calc((100% - 1480px) / 2)); } }
+@media (min-width: 1200px) {
+  header { padding-left: var(--lato); padding-right: var(--lato); }
+  .apertura--lei figure img { right: var(--lato); }
+  .due-col:not(.areola-home):not(.come-funziona) { grid-template-columns: 1fr 1.45fr; gap: 64px; }
+  .due-col:not(.areola-home):not(.come-funziona) > * { max-width: none; }
+  .due-col:not(.areola-home):not(.come-funziona) p { max-width: 54ch; }
+  .chi, .chi:has(.lei--grande) { grid-template-columns: min(42%, 57.4vh) minmax(0, 1fr); gap: 72px; } /* 57.4vh: larghezza della foto 2:3 alta 86vh, così il testo le resta accanto */
+  .chi .lei--grande, .chi > .testa { max-width: none; }
+  .chi > .testa p:not(.frase-lei) { max-width: 54ch; }
+  /* il prima e dopo più grande deve restare tutto dentro lo schermo */
+  .confronto { width: 100%; max-height: max(640px, calc(100vh - 190px)); }
+}
+@media (min-width: 1600px) {
+  main section:not(.apertura):not(.pagina-testo) p:not([class]), main section:not(.apertura):not(.pagina-testo) p.grigio, .domanda .risposta, .impegni li { font-size: 20px; }
+  main section:not(.apertura):not(.pagina-testo) h2 { font-size: 62px; }
+  .chi .frase-lei { font-size: 38px; max-width: none; }
 }
